@@ -30,7 +30,15 @@ Prior art: [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouett
 
 ## Languages
 
-English and Ukrainian.
+English and Ukrainian. The extension follows Inkscape's interface language.
+
+Translations live in `po/` (gettext domain `kroy`). After changing a message:
+
+```
+python tools/i18n.py update    # add new strings to po/*.po
+# translate the empty msgstr entries
+python tools/i18n.py compile   # build extension/locale/<lang>/LC_MESSAGES/kroy.mo
+```
 
 ## License
 

@@ -1,0 +1,307 @@
+# Kroy: strings to translate. Made by tools/i18n.py extract.
+msgid ""
+msgstr ""
+"Project-Id-Version: kroy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension/kroy_send.inx
+msgid "Send to Cutter"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Cut"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Material:"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:15
+msgid "Copy paper, 80 g/m²"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:16
+msgid "Cardstock, 200-250 g/m²"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:17
+msgid "Sticker paper (kiss cut)"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:18
+msgid "Oracal 651 vinyl (kiss cut)"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:19
+msgid "Oracal 641 vinyl (kiss cut)"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:20
+msgid "Pen (draw)"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Cut only the selected objects (when something is selected)"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Show a preview before cutting"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Preview only, do not cut"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Position on the mat"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "The top-left corner of the page is the top-left corner of the mat."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Move right (mm):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Move down (mm):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Every visible object with an outline (stroke) is cut. Fill is ignored. Convert text to paths first."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Advanced"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Use these settings instead of the material preset"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Force (1-33):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Speed (1-30):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Blade depth (1-10, 0 = leave as set):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Passes:"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Curve accuracy (mm):"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Cutter"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "When you click Apply on this tab:"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Show cutter information"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Cut a 20 mm test square (uses the Cut tab material)"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Close Silhouette Studio before using the cutter from Inkscape."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "About"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Kroy 0.2 (working name)"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "\"Silhouette\" and \"Portrait\" are trademarks of Silhouette America, Inc. Not affiliated with them."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:166
+msgid "Writing to the cutter timed out."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:132
+msgid "The cutter is busy. Close Silhouette Studio (and any other cutting program), then try again."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:135
+msgid "Windows denied access to the cutter. This PC's policy may block direct USB access."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:137
+msgid "Could not open the cutter (Windows error %d)."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:159 cutter_engine/_win32usb.py:150
+msgid "USB I/O failed (Windows error %d)."
+msgstr ""
+
+#: cutter_engine/_win32usb.py:168
+msgid "Short write to the cutter (%d of %d bytes)."
+msgstr ""
+
+#: cutter_engine/cutter.py:55
+msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
+msgstr ""
+
+#: cutter_engine/cutter.py:145 extension/kroy_send.py:239
+msgid "Nothing to cut."
+msgstr ""
+
+#: cutter_engine/cutter.py:60
+msgid "Found a Silhouette device with product id %s, which this version does not support yet (supported: Portrait 3, Portrait 4)."
+msgstr ""
+
+#: cutter_engine/cutter.py:103
+msgid "Load the cutting mat into the cutter..."
+msgstr ""
+
+#: cutter_engine/cutter.py:116
+msgid "Note: USB id says %s but firmware says %r."
+msgstr ""
+
+#: cutter_engine/cutter.py:106
+msgid "The cutter did not become ready (last status: %s)."
+msgstr ""
+
+#: cutter_engine/cutter.py:134
+msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
+msgstr ""
+
+#: extension/kroy_preview.py:86
+msgid "this edge goes into the cutter first"
+msgstr ""
+
+#: extension/kroy_preview.py:197
+msgid "Cancel"
+msgstr ""
+
+#: extension/kroy_preview.py:199
+msgid "Cut now"
+msgstr ""
+
+#: extension/kroy_preview.py:206
+msgid "Close"
+msgstr ""
+
+#: extension/kroy_preview.py:181
+msgid "cut line"
+msgstr ""
+
+#: extension/kroy_preview.py:181
+msgid "first cut"
+msgstr ""
+
+#: extension/kroy_preview.py:181
+msgid "move (blade up)"
+msgstr ""
+
+#: extension/kroy_preview.py:181
+msgid "Inkscape page"
+msgstr ""
+
+#: extension/kroy_send.py:31
+msgid "To take the mat out, press the unload button on the cutter."
+msgstr ""
+
+#: extension/kroy_send.py:35
+msgid "ready"
+msgstr ""
+
+#: extension/kroy_send.py:35
+msgid "moving"
+msgstr ""
+
+#: extension/kroy_send.py:35
+msgid "unloaded"
+msgstr ""
+
+#: extension/kroy_send.py:243
+msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
+msgstr ""
+
+#: extension/kroy_send.py:277
+msgid "custom"
+msgstr ""
+
+#: extension/kroy_send.py:278
+msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
+msgstr ""
+
+#: extension/kroy_send.py:52
+msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
+msgstr ""
+
+#: extension/kroy_send.py:55
+msgid "%d text object(s) were skipped. Convert text to paths first (Path > Object to Path)."
+msgstr ""
+
+#: extension/kroy_send.py:58
+msgid "%d clone(s) were skipped. Unlink them first (Edit > Clone > Unlink Clone)."
+msgstr ""
+
+#: extension/kroy_send.py:61
+msgid "%d hidden object(s) were skipped."
+msgstr ""
+
+#: extension/kroy_send.py:279
+msgid "keep"
+msgstr ""
+
+#: extension/kroy_send.py:248
+msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
+msgstr ""
+
+#: extension/kroy_send.py:260
+msgid "Kroy: cut preview (%s)"
+msgstr ""
+
+#: extension/kroy_send.py:265
+msgid "Canceled. Nothing was sent to the cutter."
+msgstr ""
+
+#: extension/kroy_send.py:288
+msgid ""
+"Model: %s\n"
+"Firmware: %s\n"
+"Status: %s\n"
+"Cutting width: %.0f mm, mat %g x %g in"
+msgstr ""
+
+#: extension/kroy_send.py:273
+msgid "Done."
+msgstr ""
+
+#: extension/kroy_send.py:293
+msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
+msgstr ""
+
+#: extension/kroy_send.py:268
+msgid "Check only, nothing was sent."
+msgstr ""

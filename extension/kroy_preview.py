@@ -9,6 +9,12 @@ from __future__ import annotations
 import math
 from typing import List, Optional, Sequence, Tuple
 
+try:
+    from cutter_engine.i18n import _
+except ImportError:  # used on its own
+    def _(message: str) -> str:
+        return message
+
 Point = Tuple[float, float]
 
 # Colors (r, g, b)
@@ -77,7 +83,7 @@ def draw_preview(ctx, width: float, height: float, paths: Sequence[Sequence[Poin
     ctx.select_font_face("Sans", 0, 0)
     ctx.set_font_size(10)
     ctx.move_to(X(0), Y(0) - 8)
-    ctx.show_text("\u2191 this edge goes into the cutter first")
+    ctx.show_text("\u2191 " + _("this edge goes into the cutter first"))
 
     # Cutting width limit
     if cut_w_mm < mat_w_mm:
@@ -145,7 +151,7 @@ def show_preview(paths: Sequence[Sequence[Point]], mat_w_mm: float, mat_h_mm: fl
     """Show the preview window. Returns True if the user clicked Cut."""
     import gi
     gi.require_version("Gtk", "3.0")
-    from gi.repository import Gtk
+    from gi.repository import GLib, Gtk
 
     result = {"cut": False}
 
@@ -167,10 +173,12 @@ def show_preview(paths: Sequence[Sequence[Point]], mat_w_mm: float, mat_h_mm: fl
 
     legend = Gtk.Label()
     legend.set_markup(
-        '<span foreground="#cc1a1a">━ cut line</span>    '
-        '<span foreground="#1a9933">●</span> first cut    '
-        '<span foreground="#8c8c8c">┅ move (blade up)</span>    '
-        '<span foreground="#4d80d9">▭ Inkscape page</span>')
+        '<span foreground="#cc1a1a">━ %s</span>    '
+        '<span foreground="#1a9933">●</span> %s    '
+        '<span foreground="#8c8c8c">┅ %s</span>    '
+        '<span foreground="#4d80d9">▭ %s</span>' % tuple(
+            GLib.markup_escape_text(t) for t in (
+                _("cut line"), _("first cut"), _("move (blade up)"), _("Inkscape page"))))
     box.pack_start(legend, False, False, 0)
 
     text = Gtk.Label(label=summary + ("\n" + "\n".join(notes) if notes else ""))
@@ -186,16 +194,16 @@ def show_preview(paths: Sequence[Sequence[Point]], mat_w_mm: float, mat_h_mm: fl
         win.destroy()
 
     if can_cut:
-        cancel = Gtk.Button(label="Cancel")
+        cancel = Gtk.Button(label=_("Cancel"))
         cancel.connect("clicked", lambda *_: finish(False))
-        go = Gtk.Button(label="Cut now")
+        go = Gtk.Button(label=_("Cut now"))
         go.get_style_context().add_class("suggested-action")
         go.connect("clicked", lambda *_: finish(True))
         buttons.pack_end(go, False, False, 0)
         buttons.pack_end(cancel, False, False, 0)
         go.grab_focus()
     else:
-        close = Gtk.Button(label="Close")
+        close = Gtk.Button(label=_("Close"))
         close.connect("clicked", lambda *_: finish(False))
         buttons.pack_end(close, False, False, 0)
 

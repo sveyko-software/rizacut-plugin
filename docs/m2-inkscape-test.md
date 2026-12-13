@@ -40,8 +40,16 @@ Inner shapes are cut before the shapes around them, so pieces stay in place.
 The **Cutter** tab can show cutter information or cut the 20 mm test square.
 To take the mat out, press the unload button on the cutter. The **Advanced** tab sets force, speed, depth and passes by hand.
 
+## Ukrainian interface
+
+The extension follows Inkscape's interface language. To try it in Ukrainian:
+Edit > Preferences > Interface > Language > Ukrainian (uk), then restart
+Inkscape. The dialog, the preview window and the messages are then in
+Ukrainian. With any other language (German too) they stay in English.
+
 ## What to report back
 
 - Did the menu item appear, and did the dialog open?
 - Did the cut land where the shapes are on the page, at the right size?
 - Anything confusing in the dialog or the messages.
+- In Ukrainian: any wording that sounds wrong or unnatural.

@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inkex  # noqa: E402
 from inkex import bezier  # noqa: E402
 
-from cutter_engine import Cutter, CutterError  # noqa: E402
+from cutter_engine import Cutter, CutterError, i18n  # noqa: E402
+from cutter_engine.i18n import N_, _  # noqa: E402
 from cutter_engine.geometry import bbox_all, order_for_cutting, translate  # noqa: E402
 from cutter_engine.gpgl import CutSettings  # noqa: E402
 from cutter_engine.presets import PRESETS, get_preset  # noqa: E402
@@ -23,6 +24,15 @@ from cutter_engine.profiles import PORTRAIT_3, profile_for_product_id  # noqa: E
 from cutter_engine.transport import TransportError, find_devices  # noqa: E402
 
 import kroy_preview  # noqa: E402
+
+LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locale")
+
+def UNLOAD_HINT() -> str:
+    return _("To take the mat out, press the unload button on the cutter.")
+
+
+# Statuses, translated where they are shown.
+_STATUS_WORDS = (N_("ready"), N_("moving"), N_("unloaded"))
 
 # Elements whose content is never drawn directly.
 NON_RENDERED = ("defs", "clipPath", "mask", "marker", "pattern", "symbol", "metadata")
@@ -39,16 +49,16 @@ class CollectReport:
     def notes(self):
         out = []
         if self.no_stroke:
-            out.append("%d object(s) without an outline (stroke) were skipped. "
-                       "Only objects with a stroke are cut." % self.no_stroke)
+            out.append(_("%d object(s) without an outline (stroke) were skipped. "
+                         "Only objects with a stroke are cut.") % self.no_stroke)
         if self.text:
-            out.append("%d text object(s) were skipped. Convert text to paths first "
-                       "(Path > Object to Path)." % self.text)
+            out.append(_("%d text object(s) were skipped. Convert text to paths first "
+                         "(Path > Object to Path).") % self.text)
         if self.clones:
-            out.append("%d clone(s) were skipped. Unlink them first "
-                       "(Edit > Clone > Unlink Clone)." % self.clones)
+            out.append(_("%d clone(s) were skipped. Unlink them first "
+                         "(Edit > Clone > Unlink Clone).") % self.clones)
         if self.hidden:
-            out.append("%d hidden object(s) were skipped." % self.hidden)
+            out.append(_("%d hidden object(s) were skipped.") % self.hidden)
         return out
 
 
@@ -211,6 +221,7 @@ class SendToCutter(inkex.EffectExtension):
                            pen=base.pen, passes=max(base.passes, 1))
 
     def effect(self):
+        i18n.setup(LOCALE_DIR)
         tab = (self.options.tab or "cut").strip('"')
         try:
             if tab == "machine":
@@ -225,17 +236,17 @@ class SendToCutter(inkex.EffectExtension):
         paths, report = collect_paths(self.svg, self.options.selection_only, self.options.tolerance)
         notes = report.notes()
         if not paths:
-            raise inkex.AbortExtension("Nothing to cut.\n" + "\n".join(notes))
+            raise inkex.AbortExtension(_("Nothing to cut.") + "\n" + "\n".join(notes))
         paths = translate(paths, self.options.x_offset, self.options.y_offset)
         paths = order_for_cutting(paths)
         box = bbox_all(paths)
-        summary = ("%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, "
-                   "from %.1f mm right and %.1f mm down of the mat corner."
+        summary = (_("%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, "
+                     "from %.1f mm right and %.1f mm down of the mat corner.")
                    % (report.cut, len(paths), box[2] - box[0], box[3] - box[1], box[0], box[1]))
         if box[0] < 0 or box[1] < 0:
             raise inkex.AbortExtension(
-                "Part of the drawing is above or left of the page corner (top-left of the mat). "
-                "Move it onto the page, or use the offsets.\n" + summary)
+                _("Part of the drawing is above or left of the page corner (top-left of the mat). "
+                  "Move it onto the page, or use the offsets.") + "\n" + summary)
         settings = self.settings()
         details = summary + "\n" + self._settings_text(settings)
         check_only = self.options.preview
@@ -246,26 +257,26 @@ class SendToCutter(inkex.EffectExtension):
                 mat_h = prof.mat_size_in[1] * 25.4
                 go = self.preview_window(
                     paths, mat_w, mat_h, prof.width_mm, self.page_size_mm(),
-                    "Kroy: cut preview (%s)" % prof.name, details, notes,
+                    _("Kroy: cut preview (%s)") % prof.name, details, notes,
                     can_cut=not check_only)
                 if check_only:
                     return
                 if not go:
-                    self.msg("Canceled. Nothing was sent to the cutter.")
+                    self.msg(_("Canceled. Nothing was sent to the cutter."))
                     return
             elif check_only:
-                self.msg("Check only, nothing was sent.\n" + details +
+                self.msg(_("Check only, nothing was sent.") + "\n" + details +
                          ("\n" + "\n".join(notes) if notes else ""))
                 return
         with self.connect(notify=self.msg) as cutter:
             cutter.cut(paths, settings)
-        self.msg("Done. " + summary + ("\n" + "\n".join(notes) if notes else "") +
-                 "\nTo take the mat out, press the unload button on the cutter.")
+        self.msg(_("Done.") + " " + summary + ("\n" + "\n".join(notes) if notes else "") +
+                 "\n" + UNLOAD_HINT())
 
     def _settings_text(self, s: CutSettings) -> str:
-        name = "custom" if self.options.custom else PRESETS[self.options.material][0]
-        return "Settings: %s (force %d, speed %d, depth %s, passes %d)." % (
-            name, s.force, s.speed, "keep" if s.depth is None else s.depth, s.passes)
+        name = _("custom") if self.options.custom else _(PRESETS[self.options.material][0])
+        return _("Settings: %s (force %d, speed %d, depth %s, passes %d).") % (
+            name, s.force, s.speed, _("keep") if s.depth is None else s.depth, s.passes)
 
     # -------------------------------------------------------------- machine tab
     def machine_action(self):
@@ -274,12 +285,13 @@ class SendToCutter(inkex.EffectExtension):
             if action == "info":
                 cutter.initialize()
                 fw = cutter.firmware()
-                self.msg("Model: %s\nFirmware: %s\nStatus: %s\nCutting width: %.0f mm, mat %g x %g in"
-                         % (cutter.profile.name, fw, cutter.status(), cutter.profile.width_mm,
+                self.msg(_("Model: %s\nFirmware: %s\nStatus: %s\nCutting width: %.0f mm, mat %g x %g in")
+                         % (cutter.profile.name, fw, _(cutter.status()), cutter.profile.width_mm,
                             cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1]))
             elif action == "test":
                 cutter.cut(test_square(), self.settings())
-                self.msg("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.\nTo take the mat out, press the unload button on the cutter.")
+                self.msg(_("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
+                         + "\n" + UNLOAD_HINT())
 
 
 if __name__ == "__main__":

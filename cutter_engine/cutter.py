@@ -10,6 +10,7 @@ import time
 from typing import Callable, Iterable, List, Optional, Sequence
 
 from . import gpgl
+from .i18n import _
 from .gpgl import CutSettings, Path
 from .profiles import MachineProfile, profile_for_product_id, profile_from_firmware
 from .transport import Transport, TransportError, find_devices, open_device
@@ -51,13 +52,13 @@ class Cutter:
         devices = find_devices()
         if not devices:
             raise CutterNotFoundError(
-                "No Silhouette cutter found. Is it switched on and connected by USB?")
+                _("No Silhouette cutter found. Is it switched on and connected by USB?"))
         dev = devices[0]
         profile = profile_for_product_id(dev.product_id)
         if profile is None:
             raise UnsupportedMachineError(
-                "Found a Silhouette device with product id %s, which this version "
-                "does not support yet (supported: Portrait 3, Portrait 4)."
+                _("Found a Silhouette device with product id %s, which this version "
+                  "does not support yet (supported: Portrait 3, Portrait 4).")
                 % ("%04X" % dev.product_id if dev.product_id is not None else "unknown"))
         return cls(open_device(dev.path), profile, notify)
 
@@ -99,10 +100,10 @@ class Cutter:
             if state == "ready":
                 return
             if state == "unloaded" and not told_to_load:
-                self.notify("Load the cutting mat into the cutter...")
+                self.notify(_("Load the cutting mat into the cutter..."))
                 told_to_load = True
             if time.monotonic() > deadline:
-                raise CutterError("The cutter did not become ready (last status: %s)." % state)
+                raise CutterError(_("The cutter did not become ready (last status: %s).") % state)
             time.sleep(self.poll_interval_s)
 
     # ------------------------------------------------------------ jobs
@@ -112,7 +113,7 @@ class Cutter:
             return
         fw_profile = profile_from_firmware(self.firmware_version)
         if fw_profile is not None and fw_profile != self.profile:
-            self.notify("Note: USB id says %s but firmware says %r."
+            self.notify(_("Note: USB id says %s but firmware says %r.")
                         % (self.profile.name, self.firmware_version))
 
     def setup(self, settings: CutSettings, media_length_mm: Optional[float] = None) -> None:
@@ -130,8 +131,8 @@ class Cutter:
             for x, y in path:
                 if x < 0 or y < 0 or x > self.profile.width_mm or y > media_length_mm:
                     raise CutterError(
-                        "Point (%.1f mm, %.1f mm) is outside the cutting area "
-                        "(%.0f x %.0f mm)." % (x, y, self.profile.width_mm, media_length_mm))
+                        _("Point (%.1f mm, %.1f mm) is outside the cutting area "
+                          "(%.0f x %.0f mm).") % (x, y, self.profile.width_mm, media_length_mm))
 
     def cut(self, paths: Sequence[Path], settings: CutSettings,
             media_length_mm: Optional[float] = None, return_to_start: bool = False,
@@ -141,7 +142,7 @@ class Cutter:
             media_length_mm = self.profile.mat_length_mm
         paths = [p for p in paths if len(p) >= 2]
         if not paths:
-            raise CutterError("Nothing to cut.")
+            raise CutterError(_("Nothing to cut."))
         self.check_bounds(paths, media_length_mm)
         self.setup(settings, media_length_mm)
 

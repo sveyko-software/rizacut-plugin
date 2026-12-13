@@ -27,5 +27,10 @@ New-Item -ItemType Directory -Force -Path $engineTarget | Out-Null
 Get-ChildItem (Join-Path $repoRoot 'cutter_engine') -Filter '*.py' |
     ForEach-Object { Copy-Item $_.FullName $engineTarget -Force }
 
+$localeSource = Join-Path $repoRoot 'extension\locale'
+$localeTarget = Join-Path $target 'locale'
+if (Test-Path -LiteralPath $localeTarget) { Remove-Item -LiteralPath $localeTarget -Recurse -Force }
+if (Test-Path -LiteralPath $localeSource) { Copy-Item -LiteralPath $localeSource -Destination $localeTarget -Recurse -Force }
+
 Write-Host "Installed to $target" -ForegroundColor Green
 Write-Host 'Restart Inkscape, then use Extensions > Kroy > Send to Cutter...'

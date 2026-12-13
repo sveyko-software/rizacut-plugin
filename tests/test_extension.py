@@ -28,6 +28,18 @@ def data(name):
 
 @unittest.skipIf(kroy_send is None, "inkex not installed")
 class ExtensionTests(unittest.TestCase):
+    def setUp(self):
+        self._lang = os.environ.get("LANGUAGE")
+        os.environ["LANGUAGE"] = "en"
+
+    def tearDown(self):
+        if self._lang is None:
+            os.environ.pop("LANGUAGE", None)
+        else:
+            os.environ["LANGUAGE"] = self._lang
+        from cutter_engine import i18n
+        i18n.reset()
+
     def run_ext(self, *args, svg="sample.svg", window=None):
         fake = FakeTransport()
         ext = kroy_send.SendToCutter()
@@ -140,6 +152,14 @@ class ExtensionTests(unittest.TestCase):
         fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
         self.assertIn("outside the cutting area", err)
         self.assertNotIn(b"M", b"".join(w for w in fake.written if w != gpgl.CMD_STATUS))
+
+    def test_messages_in_ukrainian(self):
+        os.environ["LANGUAGE"] = "uk"
+        fake, err, _ = self.run_ext("--tab=cut", "--show_preview=false")
+        self.assertIn("Готово.", err)
+        self.assertIn("кнопку вивантаження", err)
+        _, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
+        self.assertIn("поза зоною різання", err)
 
 
 if __name__ == "__main__":

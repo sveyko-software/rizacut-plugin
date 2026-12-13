@@ -10,6 +10,7 @@ import ctypes
 from ctypes import wintypes
 from typing import List
 
+from .i18n import _
 from .transport import (GUID_DEVINTERFACE_USBPRINT, AccessDeniedError,
                         DeviceBusyError, Transport, TransportError)
 
@@ -128,12 +129,12 @@ class UsbPrintTransport(Transport):
         if h == INVALID_HANDLE_VALUE or h is None:
             err = ctypes.get_last_error()
             if err == ERROR_SHARING_VIOLATION:
-                raise DeviceBusyError("The cutter is busy. Close Silhouette Studio "
-                                      "(and any other cutting program), then try again.")
+                raise DeviceBusyError(_("The cutter is busy. Close Silhouette Studio "
+                                        "(and any other cutting program), then try again."))
             if err == ERROR_ACCESS_DENIED:
-                raise AccessDeniedError("Windows denied access to the cutter. This PC's "
-                                        "policy may block direct USB access.")
-            raise TransportError("Could not open the cutter (Windows error %d)." % err)
+                raise AccessDeniedError(_("Windows denied access to the cutter. This PC's "
+                                          "policy may block direct USB access."))
+            raise TransportError(_("Could not open the cutter (Windows error %d).") % err)
         self._h = h
         self._event = kernel32.CreateEventW(None, True, False, None)
 
@@ -146,7 +147,7 @@ class UsbPrintTransport(Transport):
         if not ok:
             err = ctypes.get_last_error()
             if err != ERROR_IO_PENDING:
-                raise TransportError("USB I/O failed (Windows error %d)." % err)
+                raise TransportError(_("USB I/O failed (Windows error %d).") % err)
             if kernel32.WaitForSingleObject(self._event, int(timeout_s * 1000)) != WAIT_OBJECT_0:
                 kernel32.CancelIoEx(self._h, ctypes.byref(ov))
                 kernel32.GetOverlappedResult(self._h, ctypes.byref(ov), ctypes.byref(done), True)
@@ -155,16 +156,16 @@ class UsbPrintTransport(Transport):
             err = ctypes.get_last_error()
             if err == ERROR_OPERATION_ABORTED:
                 return -1
-            raise TransportError("USB I/O failed (Windows error %d)." % err)
+            raise TransportError(_("USB I/O failed (Windows error %d).") % err)
         return done.value
 
     def write(self, data: bytes, timeout_s: float = 8.0) -> None:
         buf = ctypes.create_string_buffer(bytes(data), len(data))
         n = self._io(kernel32.WriteFile, buf, len(data), timeout_s)
         if n < 0:
-            raise TransportError("Writing to the cutter timed out.")
+            raise TransportError(_("Writing to the cutter timed out."))
         if n != len(data):
-            raise TransportError("Short write to the cutter (%d of %d bytes)." % (n, len(data)))
+            raise TransportError(_("Short write to the cutter (%d of %d bytes).") % (n, len(data)))
 
     def read(self, size: int = 64, timeout_s: float = 2.0) -> bytes:
         buf = ctypes.create_string_buffer(size)
