@@ -135,6 +135,10 @@ msgid "Kroy 0.2 (working name)"
 msgstr ""
 
 #: extension/kroy_send.inx
+msgid "Author: Valeriy Sveyko"
+msgstr ""
+
+#: extension/kroy_send.inx
 msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
 msgstr ""
 
@@ -170,7 +174,7 @@ msgstr ""
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
 msgstr ""
 
-#: cutter_engine/cutter.py:145 extension/kroy_send.py:239
+#: cutter_engine/cutter.py:145 extension/kroy_send.py:264
 msgid "Nothing to cut."
 msgstr ""
 
@@ -226,67 +230,67 @@ msgstr ""
 msgid "Inkscape page"
 msgstr ""
 
-#: extension/kroy_send.py:31
+#: extension/kroy_send.py:56
 msgid "To take the mat out, press the unload button on the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "ready"
 msgstr ""
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "moving"
 msgstr ""
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "unloaded"
 msgstr ""
 
-#: extension/kroy_send.py:243
+#: extension/kroy_send.py:268
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:277
+#: extension/kroy_send.py:302
 msgid "custom"
 msgstr ""
 
-#: extension/kroy_send.py:278
+#: extension/kroy_send.py:303
 msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
 msgstr ""
 
-#: extension/kroy_send.py:52
+#: extension/kroy_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
 msgstr ""
 
-#: extension/kroy_send.py:55
+#: extension/kroy_send.py:80
 msgid "%d text object(s) were skipped. Convert text to paths first (Path > Object to Path)."
 msgstr ""
 
-#: extension/kroy_send.py:58
+#: extension/kroy_send.py:83
 msgid "%d clone(s) were skipped. Unlink them first (Edit > Clone > Unlink Clone)."
 msgstr ""
 
-#: extension/kroy_send.py:61
+#: extension/kroy_send.py:86
 msgid "%d hidden object(s) were skipped."
 msgstr ""
 
-#: extension/kroy_send.py:279
+#: extension/kroy_send.py:304
 msgid "keep"
 msgstr ""
 
-#: extension/kroy_send.py:248
+#: extension/kroy_send.py:273
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr ""
 
-#: extension/kroy_send.py:260
+#: extension/kroy_send.py:285
 msgid "Kroy: cut preview (%s)"
 msgstr ""
 
-#: extension/kroy_send.py:265
+#: extension/kroy_send.py:290
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:288
+#: extension/kroy_send.py:315
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -294,14 +298,14 @@ msgid ""
 "Cutting width: %.0f mm, mat %g x %g in"
 msgstr ""
 
-#: extension/kroy_send.py:273
+#: extension/kroy_send.py:298
 msgid "Done."
 msgstr ""
 
-#: extension/kroy_send.py:293
+#: extension/kroy_send.py:323
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:268
+#: extension/kroy_send.py:293
 msgid "Check only, nothing was sent."
 msgstr ""

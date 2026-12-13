@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inkex  # noqa: E402
 from inkex import bezier  # noqa: E402
 
-from cutter_engine import Cutter, CutterError, i18n  # noqa: E402
+from cutter_engine import Cutter, CutterError, __version__, i18n  # noqa: E402
 from cutter_engine.i18n import N_, _  # noqa: E402
 from cutter_engine.geometry import bbox_all, order_for_cutting, translate  # noqa: E402
 from cutter_engine.gpgl import CutSettings  # noqa: E402
@@ -26,6 +26,31 @@ from cutter_engine.transport import TransportError, find_devices  # noqa: E402
 import kroy_preview  # noqa: E402
 
 LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locale")
+
+
+def inkscape_ui_language(prefs_path=None):
+    """The interface language chosen in Inkscape's preferences, or None (= system)."""
+    if prefs_path is None:
+        profile = os.environ.get("INKSCAPE_PROFILE_DIR")
+        if not profile:
+            base = os.environ.get("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
+            profile = os.path.join(base, "inkscape")
+        prefs_path = os.path.join(profile, "preferences.xml")
+    try:
+        import xml.etree.ElementTree as ET
+        for group in ET.parse(prefs_path).getroot():
+            if group.get("id") == "ui":
+                return group.get("language") or None
+    except Exception:
+        pass
+    return None
+
+
+def setup_language():
+    """Use Inkscape's interface language. Inkscape normally passes it in LANGUAGE;
+    if not, read it from its preferences; otherwise gettext/Windows defaults apply."""
+    lang = os.environ.get("LANGUAGE") or inkscape_ui_language()
+    i18n.setup(LOCALE_DIR, [lang] if lang else None)
 
 def UNLOAD_HINT() -> str:
     return _("To take the mat out, press the unload button on the cutter.")
@@ -177,7 +202,7 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--depth", type=int, default=3)
         pars.add_argument("--passes", type=int, default=1)
         pars.add_argument("--tolerance", type=float, default=0.05)
-        pars.add_argument("--machine_action", default="info")
+        pars.add_argument("--cutter_action", default="info")
 
     def has_changed(self, ret):
         # We never edit the drawing. Reading transforms can re-format attributes,
@@ -221,7 +246,7 @@ class SendToCutter(inkex.EffectExtension):
                            pen=base.pen, passes=max(base.passes, 1))
 
     def effect(self):
-        i18n.setup(LOCALE_DIR)
+        setup_language()
         tab = (self.options.tab or "cut").strip('"')
         try:
             if tab == "machine":
@@ -280,14 +305,19 @@ class SendToCutter(inkex.EffectExtension):
 
     # -------------------------------------------------------------- machine tab
     def machine_action(self):
-        action = (self.options.machine_action or "info").strip('"')
+        action = (self.options.cutter_action or "info").strip('"')
+        if action not in ("info", "test"):
+            action = "info"
         with self.connect(notify=self.msg) as cutter:
             if action == "info":
                 cutter.initialize()
                 fw = cutter.firmware()
                 self.msg(_("Model: %s\nFirmware: %s\nStatus: %s\nCutting width: %.0f mm, mat %g x %g in")
                          % (cutter.profile.name, fw, _(cutter.status()), cutter.profile.width_mm,
-                            cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1]))
+                            cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1])
+                         + "\n\nKroy %s, language: %s, Inkscape catalog: %s" % (
+                             __version__, i18n.describe(),
+                             "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "kroy" else "not found"))
             elif action == "test":
                 cutter.cut(test_square(), self.settings())
                 self.msg(_("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")

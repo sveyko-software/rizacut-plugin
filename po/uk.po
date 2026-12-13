@@ -137,6 +137,10 @@ msgid "Kroy 0.2 (working name)"
 msgstr "Kroy 0.2 (робоча назва)"
 
 #: extension/kroy_send.inx
+msgid "Author: Valeriy Sveyko"
+msgstr "Автор: Valeriy Sveyko"
+
+#: extension/kroy_send.inx
 msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
 msgstr "Ріже малюнки з Inkscape на плотерах Silhouette Portrait 3 і 4. Вільне програмне забезпечення, GPL-2.0-or-later."
 
@@ -172,7 +176,7 @@ msgstr "На плотер записано не все (%d з %d байтів)."
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
 msgstr "Плотер Silhouette не знайдено. Чи він увімкнений і підключений через USB?"
 
-#: cutter_engine/cutter.py:145 extension/kroy_send.py:239
+#: cutter_engine/cutter.py:145 extension/kroy_send.py:264
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
@@ -228,67 +232,67 @@ msgstr "переміщення (лезо підняте)"
 msgid "Inkscape page"
 msgstr "сторінка Inkscape"
 
-#: extension/kroy_send.py:31
+#: extension/kroy_send.py:56
 msgid "To take the mat out, press the unload button on the cutter."
 msgstr "Щоб вийняти килимок, натисніть кнопку вивантаження на плотері."
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "ready"
 msgstr "готовий"
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "moving"
 msgstr "рухається"
 
-#: extension/kroy_send.py:35
+#: extension/kroy_send.py:60
 msgid "unloaded"
 msgstr "килимок не завантажено"
 
-#: extension/kroy_send.py:243
+#: extension/kroy_send.py:268
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr "Об'єктів: %d, ліній різу: %d. Розмір малюнка %.1f x %.1f мм, відступ від кута килимка: %.1f мм праворуч і %.1f мм униз."
 
-#: extension/kroy_send.py:277
+#: extension/kroy_send.py:302
 msgid "custom"
 msgstr "власні"
 
-#: extension/kroy_send.py:278
+#: extension/kroy_send.py:303
 msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
 msgstr "Параметри: %s (тиск %d, швидкість %d, виліт леза %s, проходів %d)."
 
-#: extension/kroy_send.py:52
+#: extension/kroy_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
 msgstr "Пропущено об'єктів без обведення: %d. Ріжуться лише об'єкти з обведенням."
 
-#: extension/kroy_send.py:55
+#: extension/kroy_send.py:80
 msgid "%d text object(s) were skipped. Convert text to paths first (Path > Object to Path)."
 msgstr "Пропущено текстових об'єктів: %d. Спершу перетворіть текст на контури (Контур > Об'єкт у контур)."
 
-#: extension/kroy_send.py:58
+#: extension/kroy_send.py:83
 msgid "%d clone(s) were skipped. Unlink them first (Edit > Clone > Unlink Clone)."
 msgstr "Пропущено клонів: %d. Спершу від'єднайте їх (Зміни > Клонування > Від'єднати клон)."
 
-#: extension/kroy_send.py:61
+#: extension/kroy_send.py:86
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:279
+#: extension/kroy_send.py:304
 msgid "keep"
 msgstr "без змін"
 
-#: extension/kroy_send.py:248
+#: extension/kroy_send.py:273
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr "Частина малюнка виходить вище або лівіше кута сторінки (верхнього лівого кута килимка). Пересуньте її на сторінку або задайте зсув."
 
-#: extension/kroy_send.py:260
+#: extension/kroy_send.py:285
 msgid "Kroy: cut preview (%s)"
 msgstr "Kroy: попередній перегляд різання (%s)"
 
-#: extension/kroy_send.py:265
+#: extension/kroy_send.py:290
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:288
+#: extension/kroy_send.py:315
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -300,14 +304,14 @@ msgstr ""
 "Стан: %s\n"
 "Ширина різання: %.0f мм, килимок %g x %g дюймів"
 
-#: extension/kroy_send.py:273
+#: extension/kroy_send.py:298
 msgid "Done."
 msgstr "Готово."
 
-#: extension/kroy_send.py:293
+#: extension/kroy_send.py:323
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
 
-#: extension/kroy_send.py:268
+#: extension/kroy_send.py:293
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."

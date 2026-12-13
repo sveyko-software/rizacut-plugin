@@ -16,6 +16,7 @@ from typing import List, Optional
 
 DOMAIN = "kroy"
 _translation: gettext.NullTranslations = gettext.NullTranslations()
+_languages_used: Optional[List[str]] = None
 
 
 def _windows_languages() -> Optional[List[str]]:
@@ -32,16 +33,25 @@ def _windows_languages() -> Optional[List[str]]:
 
 def setup(localedir: str, languages: Optional[List[str]] = None) -> None:
     """Load the translation for the current UI language from ``localedir``."""
-    global _translation
+    global _translation, _languages_used
     if languages is None and not any(os.environ.get(v) for v in
                                      ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG")):
         languages = _windows_languages()
+    _languages_used = languages
     _translation = gettext.translation(DOMAIN, localedir, languages, fallback=True)
 
 
+def describe() -> str:
+    """Which language was asked for and whether a catalog was loaded (diagnostics)."""
+    asked = ",".join(_languages_used) if _languages_used else os.environ.get("LANGUAGE") or "-"
+    loaded = type(_translation) is not gettext.NullTranslations
+    return "%s (%s)" % (asked, "translation loaded" if loaded else "English")
+
+
 def reset() -> None:
-    global _translation
+    global _translation, _languages_used
     _translation = gettext.NullTranslations()
+    _languages_used = None
 
 
 def _(message: str) -> str:

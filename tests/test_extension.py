@@ -145,8 +145,23 @@ class ExtensionTests(unittest.TestCase):
         self.assertIn(b"M400,400\x03", fake.all_bytes)
 
     def test_machine_info(self):
-        _, err, _ = self.run_ext("--tab=machine", "--machine_action=info")
+        _, err, _ = self.run_ext("--tab=machine", "--cutter_action=info")
         self.assertIn("Firmware: Portrait 3 V1.00", err)
+
+    def test_unknown_cutter_action_shows_info(self):
+        # Inkscape replays a remembered value even after the option was removed.
+        _, err, _ = self.run_ext("--tab=machine", "--cutter_action=unload")
+        self.assertIn("Firmware: Portrait 3 V1.00", err)
+
+    def test_language_from_inkscape_preferences(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as f:
+            f.write('<inkscape><group id="options"/><group id="ui" language="uk"/></inkscape>')
+        try:
+            self.assertEqual(kroy_send.inkscape_ui_language(f.name), "uk")
+        finally:
+            os.unlink(f.name)
+        self.assertIsNone(kroy_send.inkscape_ui_language("/nonexistent/preferences.xml"))
 
     def test_out_of_bounds_is_refused(self):
         fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
