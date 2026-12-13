@@ -12,11 +12,13 @@ from .gpgl import CutSettings
 from .i18n import N_
 
 PRESETS = OrderedDict([
-    ("paper", (N_("Copy paper, 80 g/m²"), CutSettings(force=14, speed=8, depth=3))),
+    # Calibrated on a Portrait 3 (Dec 13, 2026): depth 3, force 6 cuts office paper cleanly.
+    ("paper", (N_("Copy paper, 80 g/m²"), CutSettings(force=6, speed=8, depth=3))),
     ("cardstock", (N_("Cardstock, 200-250 g/m²"), CutSettings(force=30, speed=5, depth=6))),
     ("sticker-paper", (N_("Sticker paper (kiss cut)"), CutSettings(force=6, speed=3, depth=2))),
-    ("oracal-651", (N_("Oracal 651 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
-    ("oracal-641", (N_("Oracal 641 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
+    # 651/641 are similar films to 810: start from the calibrated 810 values.
+    ("oracal-651", (N_("Oracal 651 vinyl (kiss cut)"), CutSettings(force=6, speed=3, depth=3))),
+    ("oracal-641", (N_("Oracal 641 vinyl (kiss cut)"), CutSettings(force=6, speed=3, depth=3))),
     # ORAMASK 810 stencil film (~80 um). Calibrated on a Portrait 3 (Dec 13, 2026):
     # depth 3 (or 4), force 6, speed 3 cuts the film cleanly without marking the backing.
     # Depth 1 does not cut through at any force; depth matters more than force.

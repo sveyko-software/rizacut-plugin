@@ -77,7 +77,7 @@ class ExtensionTests(unittest.TestCase):
         fake, err, out = self.run_ext("--tab=cut", "--material=paper")
         stream = fake.all_bytes
         self.assertIn(b"TG3\x03", stream)
-        self.assertIn(b"FX14,1\x03", stream)
+        self.assertIn(b"FX6,1\x03", stream)
         hole_start = stream.index(b"M800,1000\x03")   # circle starts at its top, (50, 40) mm
         outline_start = stream.index(b"M400,400\x03")
         self.assertLess(hole_start, outline_start)
@@ -150,7 +150,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_calibrate_action(self):
         fake, err, _ = self.run_ext("--tab=machine", "--cutter_action=calibrate", "--material=oracal-651")
-        self.assertIn("Square 5 from the left: force 14", err)
+        self.assertIn("Square 5 from the left: force 10", err)
         self.assertIn(b"FX14,1\x03", fake.all_bytes)
 
     def test_unknown_cutter_action_shows_info(self):
