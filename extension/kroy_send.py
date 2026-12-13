@@ -159,7 +159,6 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--selection_only", type=inkex.Boolean, default=True)
         pars.add_argument("--x_offset", type=float, default=0.0)
         pars.add_argument("--y_offset", type=float, default=0.0)
-        pars.add_argument("--unload", type=inkex.Boolean, default=True)
         pars.add_argument("--preview", type=inkex.Boolean, default=False)
         pars.add_argument("--show_preview", type=inkex.Boolean, default=True)
         pars.add_argument("--custom", type=inkex.Boolean, default=False)
@@ -260,9 +259,8 @@ class SendToCutter(inkex.EffectExtension):
                 return
         with self.connect(notify=self.msg) as cutter:
             cutter.cut(paths, settings)
-            if self.options.unload:
-                cutter.unload()
-        self.msg("Done. " + summary + ("\n" + "\n".join(notes) if notes else ""))
+        self.msg("Done. " + summary + ("\n" + "\n".join(notes) if notes else "") +
+                 "\nTo take the mat out, press the unload button on the cutter.")
 
     def _settings_text(self, s: CutSettings) -> str:
         name = "custom" if self.options.custom else PRESETS[self.options.material][0]
@@ -281,11 +279,7 @@ class SendToCutter(inkex.EffectExtension):
                             cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1]))
             elif action == "test":
                 cutter.cut(test_square(), self.settings())
-                cutter.unload()
-                self.msg("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
-            elif action == "unload":
-                cutter.unload(standalone=True)
-                self.msg("The mat was unloaded.")
+                self.msg("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.\nTo take the mat out, press the unload button on the cutter.")
 
 
 if __name__ == "__main__":

@@ -37,8 +37,8 @@ are skipped, and the message says how many were skipped. If something is
 selected, only the selection is cut (you can turn this off on the Cut tab).
 Inner shapes are cut before the shapes around them, so pieces stay in place.
 
-The **Cutter** tab can show cutter information, cut the 20 mm test square, or
-unload the mat. The **Advanced** tab sets force, speed, depth and passes by hand.
+The **Cutter** tab can show cutter information or cut the 20 mm test square.
+To take the mat out, press the unload button on the cutter. The **Advanced** tab sets force, speed, depth and passes by hand.
 
 ## What to report back
 

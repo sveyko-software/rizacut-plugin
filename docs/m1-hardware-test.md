@@ -19,7 +19,7 @@ cd D:\SoftDev\cutter-plugin\repo
 tools\cutter.cmd list                      # 1. is the cutter found?
 tools\cutter.cmd info                      # 2. model, firmware, status (no movement)
 tools\cutter.cmd test-cut --dry-run        # 3. shows the commands, cutter untouched
-tools\cutter.cmd test-cut --material paper --unload   # 4. real cut
+tools\cutter.cmd test-cut --material paper   # 4. real cut
 ```
 
 `tools\cutter.cmd` finds Inkscape's Python by itself, on any drive (Windows

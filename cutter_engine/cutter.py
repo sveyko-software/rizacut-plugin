@@ -1,4 +1,8 @@
-"""High-level cutter control: connect, set up, cut, unload."""
+"""High-level cutter control: connect, set up, cut.
+
+There is no unload: no command we tried rolls the mat out on the Portrait 3
+(FO0, ESC FF, M0,0, H, negative moves; tested Dec 13, 2026). Users press the
+cutter's own unload button."""
 
 from __future__ import annotations
 
@@ -153,19 +157,4 @@ class Cutter:
 
         max_y = max(y for p in paths for _, y in p)
         self._send(gpgl.end_commands(return_to_start, max_y))
-        self.wait_ready()
-
-    def unload(self, standalone: bool = False) -> None:
-        """Roll the mat out of the machine.
-
-        After a cut the machine already has its coordinate frame. On its own
-        (``standalone=True``) it needs a setup first, or it ignores the move
-        (SangalaStudio does the same). The setup uses pen mode so it does not
-        touch the AutoBlade depth.
-        """
-        if standalone:
-            self.setup(CutSettings(force=1, speed=8, depth=None, pen=True))
-        else:
-            self.wait_ready()
-        self._send(gpgl.unload_commands())
         self.wait_ready()

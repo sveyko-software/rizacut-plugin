@@ -113,13 +113,9 @@ def path_commands(paths: Iterable[Path]) -> List[str]:
 def end_commands(return_to_start: bool, max_y_mm: float) -> List[str]:
     if return_to_start:
         return ["L0", "\\0,0", "M0,0", "J0", "FN0", "TB50,0"]
-    # Move clear of the cut. Do not send SO0: it re-homes the origin and
-    # breaks the later M0,0 unload (SangalaStudio finding).
+    # Move clear of the cut. Do not send SO0: it re-homes the origin
+    # (SangalaStudio finding).
     return ["M%d,0" % su(max_y_mm + 10)]
-
-
-def unload_commands() -> List[str]:
-    return ["M0,0"]
 
 
 def chunks(data: bytes, size: int = CHUNK_SIZE) -> Iterator[bytes]:

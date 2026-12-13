@@ -4,7 +4,6 @@
     python -m cutter_engine info
     python -m cutter_engine test-cut --material paper
     python -m cutter_engine test-cut --dry-run
-    python -m cutter_engine unload
 """
 
 from __future__ import annotations
@@ -88,45 +87,13 @@ def cmd_test_cut(args) -> int:
         if not args.yes:
             input("Load the mat with the material, then press Enter to cut (Ctrl+C to cancel)... ")
         c.cut(paths, settings, progress=lambda pct: _say("  %d%%" % pct))
-        _say("Done.")
-        if args.unload:
-            c.unload()
-    return 0
-
-
-def cmd_unload(args) -> int:
-    with Cutter.connect(notify=_say) as c:
-        c.unload(standalone=True)
+        _say("Done. To take the mat out, press the unload button on the cutter.")
     return 0
 
 
 def _pen_setup(c: Cutter) -> None:
     from .gpgl import CutSettings
     c.setup(CutSettings(force=1, speed=8, depth=None, pen=True))
-
-
-def _send_steps(*steps):
-    """Send GPGL commands one by one, waiting for the machine after each."""
-    def run(c: Cutter) -> None:
-        for step in steps:
-            c.transport.write(gpgl.encode([step]))
-            _wait_quietly(c)
-    return run
-
-
-# Round 1 (Dec 13) on the Portrait 3: FO0 rolled the mat IN, ESC FF and a bare
-# M0,0 right after setup did nothing. Round 2 tries these:
-UNLOAD_CANDIDATES = [
-    ("in+M0,0", "roll 100 mm in, then back with M0,0 (the unload after a cut)",
-     _send_steps("M2000,0", "M0,0")),
-    ("H", "home command H", _send_steps("H")),
-    ("neg-origin", "allow negative positions, then roll 320 mm toward you",
-     _send_steps("\\-6400,0", "M-6400,0")),
-    ("FO-neg", "feed with a negative distance (FO-6400)", _send_steps("FO-6400")),
-]
-
-ANSWERS = {"o": "rolled out completely", "f": "moved toward me, but stayed in",
-           "i": "moved in (away from me)", "n": "did nothing"}
 
 
 def _wait_quietly(c: Cutter, seconds: float = 25.0) -> str:
@@ -140,31 +107,6 @@ def _wait_quietly(c: Cutter, seconds: float = 25.0) -> str:
             return state
         time.sleep(0.3)
     return state
-
-
-def cmd_find_unload(args) -> int:
-    """Guided test: try each known unload command, ask the user what happened."""
-    results = []
-    with Cutter.connect(notify=_say) as c:
-        _say("This tries %d ways to roll the mat out. For each one:" % len(UNLOAD_CANDIDATES))
-        _say("if the mat is out, load it with the cutter's own button. Press Enter and watch the mat.\n")
-        for i, (key, label, send) in enumerate(UNLOAD_CANDIDATES, 1):
-            answer = input("Test %d of %d: %s. Make sure the mat is loaded, then press Enter (s = skip): "
-                           % (i, len(UNLOAD_CANDIDATES), label)).strip().lower()
-            if answer == "s":
-                continue
-            _pen_setup(c)
-            send(c)
-            state = _wait_quietly(c)
-            ok = ""
-            while ok not in ANSWERS:
-                ok = input("  Status: %s. What did the mat do? o = rolled out completely, "
-                           "f = moved toward you but stayed in, i = moved in, n = nothing: "
-                           % state).strip().lower()[:1]
-            results.append("%s=%s" % (key, ok))
-        _say("")
-        _say("Result: " + " ".join(results) + "   <- please send this line to Claude")
-    return 0
 
 
 def cmd_raw(args) -> int:
@@ -189,8 +131,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("list", help="list connected Silhouette cutters").set_defaults(func=cmd_list)
     sub.add_parser("info", help="show model, firmware and status").set_defaults(func=cmd_info)
-    sub.add_parser("unload", help="roll the mat out").set_defaults(func=cmd_unload)
-    sub.add_parser("find-unload", help="guided test of the possible unload commands").set_defaults(func=cmd_find_unload)
     r = sub.add_parser("raw", help="send one raw command (debugging)")
     r.add_argument("command", help='GPGL text such as "FO0", or hex bytes with --hex such as "1B0C"')
     r.add_argument("--hex", action="store_true")
@@ -206,7 +146,6 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--size", type=float, default=20.0, help="square size in mm (default 20)")
     t.add_argument("--offset", type=float, default=10.0, help="distance from the mat corner in mm (default 10)")
     t.add_argument("--yes", action="store_true", help="do not ask before cutting")
-    t.add_argument("--unload", action="store_true", help="roll the mat out afterwards")
     t.add_argument("--dry-run", action="store_true", help="print the commands, do not touch the cutter")
     t.set_defaults(func=cmd_test_cut)
     return p

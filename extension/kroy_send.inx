@@ -13,7 +13,6 @@
         <option value="pen">Pen (draw)</option>
       </param>
       <param name="selection_only" type="bool" gui-text="Cut only the selected objects (when something is selected)">true</param>
-      <param name="unload" type="bool" gui-text="Unload the mat when done">true</param>
       <param name="show_preview" type="bool" gui-text="Show a preview before cutting">true</param>
       <param name="preview" type="bool" gui-text="Preview only, do not cut">false</param>
       <separator/>
@@ -37,9 +36,8 @@
       <param name="machine_action" type="optiongroup" appearance="radio" gui-text="When you click Apply on this tab:">
         <option value="info">Show cutter information</option>
         <option value="test">Cut a 20 mm test square (uses the Cut tab material)</option>
-        <option value="unload">Unload the mat</option>
       </param>
-      <label>To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it.</label>
+      <label>To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter.</label>
       <label>Close Silhouette Studio before using the cutter from Inkscape.</label>
     </page>
     <page name="about" gui-text="About">

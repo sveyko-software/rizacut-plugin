@@ -62,7 +62,7 @@ class ExtensionTests(unittest.TestCase):
         self.assertAlmostEqual(paths[0][0][0], 25.4, places=3)   # 96 px = 1 inch
 
     def test_cut_sends_hole_before_outline(self):
-        fake, err, out = self.run_ext("--tab=cut", "--material=paper", "--unload=false")
+        fake, err, out = self.run_ext("--tab=cut", "--material=paper")
         stream = fake.all_bytes
         self.assertIn(b"TG3\x03", stream)
         self.assertIn(b"FX14,1\x03", stream)
@@ -80,12 +80,12 @@ class ExtensionTests(unittest.TestCase):
         self.assertIn("60.0 x 60.0 mm", err)
 
     def test_offsets_move_the_drawing(self):
-        fake, _, _ = self.run_ext("--tab=cut", "--x_offset=5", "--y_offset=10", "--unload=false")
+        fake, _, _ = self.run_ext("--tab=cut", "--x_offset=5", "--y_offset=10")
         self.assertIn(b"M600,500\x03", fake.all_bytes)   # (25 mm, 30 mm) -> y-first SU
 
     def test_custom_settings(self):
         fake, _, _ = self.run_ext("--tab=advanced", "--custom=true", "--force=20",
-                                  "--speed=3", "--depth=0", "--passes=2", "--unload=false")
+                                  "--speed=3", "--depth=0", "--passes=2")
         stream = fake.all_bytes
         self.assertIn(b"FX20,1\x03", stream)
         self.assertIn(b"!3,1\x03", stream)
@@ -93,7 +93,7 @@ class ExtensionTests(unittest.TestCase):
         self.assertEqual(stream.count(b"M400,400\x03"), 2)
 
     def test_selection_only(self):
-        fake, _, _ = self.run_ext("--tab=cut", "--id=hole", "--unload=false")
+        fake, _, _ = self.run_ext("--tab=cut", "--id=hole")
         self.assertNotIn(b"M400,400\x03", fake.all_bytes)
 
     def test_preview_window_cancel_sends_nothing(self):
@@ -109,7 +109,7 @@ class ExtensionTests(unittest.TestCase):
         self.assertIn("Canceled", err)
 
     def test_preview_window_cut_now(self):
-        fake, err, _ = self.run_ext("--tab=cut", "--unload=false",
+        fake, err, _ = self.run_ext("--tab=cut",
                                     window=lambda *a, **k: True)
         self.assertIn(b"M400,400\x03", fake.all_bytes)
         self.assertIn("Done.", err)
@@ -127,7 +127,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_no_preview_when_turned_off(self):
         called = []
-        fake, _, _ = self.run_ext("--tab=cut", "--show_preview=false", "--unload=false",
+        fake, _, _ = self.run_ext("--tab=cut", "--show_preview=false",
                                   window=lambda *a, **k: called.append(1))
         self.assertEqual(called, [])
         self.assertIn(b"M400,400\x03", fake.all_bytes)
@@ -136,15 +136,8 @@ class ExtensionTests(unittest.TestCase):
         _, err, _ = self.run_ext("--tab=machine", "--machine_action=info")
         self.assertIn("Firmware: Portrait 3 V1.00", err)
 
-    def test_machine_unload(self):
-        fake, err, _ = self.run_ext("--tab=machine", "--machine_action=unload")
-        stream = fake.all_bytes
-        self.assertIn(b"TG3\x03", stream)
-        self.assertTrue(stream.rstrip(gpgl.CMD_STATUS).endswith(b"M0,0\x03"))
-        self.assertIn("unloaded", err)
-
     def test_out_of_bounds_is_refused(self):
-        fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190", "--unload=false")
+        fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
         self.assertIn("outside the cutting area", err)
         self.assertNotIn(b"M", b"".join(w for w in fake.written if w != gpgl.CMD_STATUS))
 
