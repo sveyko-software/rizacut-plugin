@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="210mm" height="297mm" viewBox="0 0 210 297">
+  <defs><rect id="in-defs" x="0" y="0" width="5" height="5" style="stroke:#000"/></defs>
+  <g inkscape:groupmode="layer" id="layer1" transform="translate(10,0)">
+    <rect id="outer" x="10" y="20" width="60" height="60" style="fill:none;stroke:#000;stroke-width:0.26"/>
+    <circle id="hole" cx="40" cy="50" r="10" style="fill:none;stroke:#ff0000"/>
+    <path id="filled" d="M 100,100 h 10 v 10 z" style="fill:#ff0000"/>
+    <text id="label" x="20" y="120" style="stroke:#000">Hi</text>
+  </g>
+  <g inkscape:groupmode="layer" id="hidden" style="display:none">
+    <rect id="hidden-rect" x="1" y="1" width="5" height="5" style="fill:none;stroke:#000"/>
+  </g>
+</svg>

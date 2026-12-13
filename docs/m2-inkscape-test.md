@@ -1,0 +1,43 @@
+# Milestone 2: cutting from Inkscape
+
+## Install the extension (developer install)
+
+Open PowerShell or Command Prompt:
+
+```powershell
+cd D:\SoftDev\cutter-plugin\repo
+tools\install-dev.cmd
+```
+
+It finds Inkscape first and installs nothing if Inkscape is missing. It copies
+the extension to `%APPDATA%\inkscape\extensions\kroy`. Run it again after each
+update. Then restart Inkscape.
+
+## Test
+
+1. Close Silhouette Studio.
+2. In Inkscape, draw a few shapes on the page with an outline (stroke), for
+   example a rectangle with a circle inside it. Fill does not matter.
+3. Open **Extensions > Kroy > Send to Cutter...**
+4. On the **Cut** tab pick **Copy paper**, tick **Check only**, and click
+   **Apply**. A message shows the size and position of what would be cut.
+5. Untick **Check only**, put paper on the mat, load the mat, and click
+   **Apply** again. Inkscape waits while the cutter works, then shows "Done".
+
+How the drawing maps to the mat: the top-left corner of the Inkscape page is
+the top-left corner of the mat. Use **Move right / Move down** to shift the cut.
+
+What gets cut: every visible object with a stroke. Hidden layers, objects
+without a stroke, text (convert it with Path > Object to Path first) and clones
+are skipped, and the message says how many were skipped. If something is
+selected, only the selection is cut (you can turn this off on the Cut tab).
+Inner shapes are cut before the shapes around them, so pieces stay in place.
+
+The **Cutter** tab can show cutter information, cut the 20 mm test square, or
+unload the mat. The **Advanced** tab sets force, speed, depth and passes by hand.
+
+## What to report back
+
+- Did the menu item appear, and did the dialog open?
+- Did the cut land where the shapes are on the page, at the right size?
+- Anything confusing in the dialog or the messages.

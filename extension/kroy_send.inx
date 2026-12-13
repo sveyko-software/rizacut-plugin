@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension translationdomain="kroy" xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Send to Cutter</name>
+  <id>org.kroy.send_to_cutter</id>
+  <param name="tab" type="notebook">
+    <page name="cut" gui-text="Cut">
+      <param name="material" type="optiongroup" appearance="combo" gui-text="Material:">
+        <option value="paper">Copy paper, 80 g/m²</option>
+        <option value="cardstock">Cardstock, 200-250 g/m²</option>
+        <option value="sticker-paper">Sticker paper (kiss cut)</option>
+        <option value="oracal-651">Oracal 651 vinyl (kiss cut)</option>
+        <option value="oracal-641">Oracal 641 vinyl (kiss cut)</option>
+        <option value="pen">Pen (draw)</option>
+      </param>
+      <param name="selection_only" type="bool" gui-text="Cut only the selected objects (when something is selected)">true</param>
+      <param name="unload" type="bool" gui-text="Unload the mat when done">true</param>
+      <param name="preview" type="bool" gui-text="Check only, do not send to the cutter">false</param>
+      <separator/>
+      <label appearance="header">Position on the mat</label>
+      <label>The top-left corner of the page is the top-left corner of the mat.</label>
+      <param name="x_offset" type="float" min="-100" max="200" precision="1" gui-text="Move right (mm):">0</param>
+      <param name="y_offset" type="float" min="-100" max="300" precision="1" gui-text="Move down (mm):">0</param>
+      <separator/>
+      <label>Every visible object with an outline (stroke) is cut. Fill is ignored. Convert text to paths first.</label>
+    </page>
+    <page name="advanced" gui-text="Advanced">
+      <param name="custom" type="bool" gui-text="Use these settings instead of the material preset">false</param>
+      <param name="force" type="int" min="1" max="33" gui-text="Force (1-33):">14</param>
+      <param name="speed" type="int" min="1" max="30" gui-text="Speed (1-30):">8</param>
+      <param name="depth" type="int" min="0" max="10" gui-text="Blade depth (1-10, 0 = leave as set):">3</param>
+      <param name="passes" type="int" min="1" max="5" gui-text="Passes:">1</param>
+      <separator/>
+      <param name="tolerance" type="float" min="0.01" max="1.00" precision="2" gui-text="Curve accuracy (mm):">0.05</param>
+    </page>
+    <page name="machine" gui-text="Cutter">
+      <param name="machine_action" type="optiongroup" appearance="radio" gui-text="When you click Apply on this tab:">
+        <option value="info">Show cutter information</option>
+        <option value="test">Cut a 20 mm test square (uses the Cut tab material)</option>
+        <option value="unload">Unload the mat</option>
+      </param>
+      <label>Close Silhouette Studio before using the cutter from Inkscape.</label>
+    </page>
+    <page name="about" gui-text="About">
+      <label appearance="header">Kroy 0.2 (working name)</label>
+      <label>Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later.</label>
+      <label>"Silhouette" and "Portrait" are trademarks of Silhouette America, Inc. Not affiliated with them.</label>
+    </page>
+  </param>
+  <effect needs-live-preview="false">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Kroy"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">kroy_send.py</command>
+  </script>
+</inkscape-extension>

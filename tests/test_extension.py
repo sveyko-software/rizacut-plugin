@@ -1,0 +1,106 @@
+"""Runs the Inkscape extension on sample drawings. Skipped when inkex is not installed."""
+
+import io
+import os
+import sys
+import unittest
+from contextlib import redirect_stderr
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "extension"))
+
+try:
+    import inkex  # noqa: F401
+    import kroy_send
+except ImportError:  # pragma: no cover
+    kroy_send = None
+
+from cutter_engine import gpgl
+from cutter_engine.cutter import Cutter
+from cutter_engine.profiles import PORTRAIT_3
+from cutter_engine.transport import FakeTransport
+
+
+def data(name):
+    return os.path.join(HERE, "data", name)
+
+
+@unittest.skipIf(kroy_send is None, "inkex not installed")
+class ExtensionTests(unittest.TestCase):
+    def run_ext(self, *args, svg="sample.svg"):
+        fake = FakeTransport()
+        ext = kroy_send.SendToCutter()
+        ext.connect = lambda notify: Cutter(fake, PORTRAIT_3, notify=notify, poll_interval_s=0)
+        err = io.StringIO()
+        out = io.BytesIO()
+        with redirect_stderr(err):
+            try:
+                ext.run(list(args) + [data(svg)], output=out)
+            except SystemExit:
+                pass
+        return fake, err.getvalue(), out.getvalue()
+
+    def test_collect_paths_in_mm(self):
+        svg = inkex.load_svg(data("sample.svg")).getroot()
+        paths, report = kroy_send.collect_paths(svg, selection_only=False)
+        self.assertEqual(report.cut, 2)            # rect + circle
+        self.assertEqual(report.no_stroke, 1)      # filled path
+        self.assertEqual(report.text, 1)
+        self.assertEqual(report.hidden, 1)
+        rect = [p for p in paths if len(p) == 5][0]
+        self.assertEqual([tuple(round(c, 3) for c in pt) for pt in rect],
+                         [(20, 20), (80, 20), (80, 80), (20, 80), (20, 20)])
+
+    def test_px_document_is_converted_to_mm(self):
+        svg = inkex.load_svg(data("sample_px.svg")).getroot()
+        paths, _ = kroy_send.collect_paths(svg, selection_only=False)
+        self.assertAlmostEqual(paths[0][0][0], 25.4, places=3)   # 96 px = 1 inch
+
+    def test_cut_sends_hole_before_outline(self):
+        fake, err, out = self.run_ext("--tab=cut", "--material=paper", "--unload=false")
+        stream = fake.all_bytes
+        self.assertIn(b"TG3\x03", stream)
+        self.assertIn(b"FX14,1\x03", stream)
+        hole_start = stream.index(b"M800,1000\x03")   # circle starts at its top, (50, 40) mm
+        outline_start = stream.index(b"M400,400\x03")
+        self.assertLess(hole_start, outline_start)
+        self.assertIn("Done.", err)
+        self.assertIn("without an outline", err)
+        self.assertEqual(out, b"", "the document must not be changed")
+
+    def test_preview_sends_nothing(self):
+        fake, err, _ = self.run_ext("--tab=cut", "--preview=true")
+        self.assertEqual(fake.written, [])
+        self.assertIn("Check only", err)
+        self.assertIn("60.0 x 60.0 mm", err)
+
+    def test_offsets_move_the_drawing(self):
+        fake, _, _ = self.run_ext("--tab=cut", "--x_offset=5", "--y_offset=10", "--unload=false")
+        self.assertIn(b"M600,500\x03", fake.all_bytes)   # (25 mm, 30 mm) -> y-first SU
+
+    def test_custom_settings(self):
+        fake, _, _ = self.run_ext("--tab=advanced", "--custom=true", "--force=20",
+                                  "--speed=3", "--depth=0", "--passes=2", "--unload=false")
+        stream = fake.all_bytes
+        self.assertIn(b"FX20,1\x03", stream)
+        self.assertIn(b"!3,1\x03", stream)
+        self.assertNotIn(b"TF", stream)
+        self.assertEqual(stream.count(b"M400,400\x03"), 2)
+
+    def test_selection_only(self):
+        fake, _, _ = self.run_ext("--tab=cut", "--id=hole", "--unload=false")
+        self.assertNotIn(b"M400,400\x03", fake.all_bytes)
+
+    def test_machine_info(self):
+        _, err, _ = self.run_ext("--tab=machine", "--machine_action=info")
+        self.assertIn("Firmware: Portrait 3 V1.00", err)
+
+    def test_out_of_bounds_is_refused(self):
+        fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190", "--unload=false")
+        self.assertIn("outside the cutting area", err)
+        self.assertNotIn(b"M", b"".join(w for w in fake.written if w != gpgl.CMD_STATUS))
+
+
+if __name__ == "__main__":
+    unittest.main()
