@@ -129,8 +129,12 @@ jobs:
           if ($p.ExitCode -ne 0) { Get-Content exe2.log -Tail 60 | Out-Host; throw ".exe install failed: $($p.ExitCode)" }
           if (-not (Test-Path (Join-Path $target 'kroy_send.inx'))) { throw ".exe did not install" }
           # Apps & Features must list Kroy exactly once (the MSI; the bundle is hidden).
-          $arp = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' |
-            ForEach-Object { Get-ItemProperty $_.PSPath } |
+          # Burn bundles register in HKCU\...\Uninstall; a per-user MSI under Installer\UserData\<SID>.
+          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          $keys = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall') +
+            @(Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\$sid\Products" -ErrorAction SilentlyContinue |
+              ForEach-Object { Get-Item (Join-Path $_.PSPath 'InstallProperties') -ErrorAction SilentlyContinue })
+          $arp = $keys | Where-Object { $_ } | ForEach-Object { Get-ItemProperty $_.PSPath } |
             Where-Object { $_.DisplayName -like 'Kroy*' -and $_.SystemComponent -ne 1 }
           $arp | Select-Object PSChildName, DisplayName, DisplayVersion, EstimatedSize | Out-Host
           if (@($arp).Count -ne 1) { throw "Apps & Features lists Kroy $(@($arp).Count) times" }
