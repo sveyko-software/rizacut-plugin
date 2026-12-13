@@ -1,0 +1,72 @@
+name: build
+
+on:
+  push:
+    branches: [main, "m3-*"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install inkex for the extension tests
+        run: |
+          pip install --no-deps "inkex>=1.4,<1.5"
+          pip install lxml numpy tinycss2 cssselect packaging
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Translations complete
+        run: python tools/i18n.py check
+
+  installer:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          $base = (Select-String -Path cutter_engine/__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.Substring(1) }
+          else { $v = "$base-dev.$env:GITHUB_RUN_NUMBER" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Find or install Inno Setup
+        id: iscc
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress | Out-Host
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+          "path=$iscc" >> $env:GITHUB_OUTPUT
+      - name: Build installer
+        shell: pwsh
+        run: '& "${{ steps.iscc.outputs.path }}" /DAppVersion=${{ steps.ver.outputs.version }} installer\kroy.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kroy-Setup-${{ steps.ver.outputs.version }}
+          path: dist/*.exe
+      - name: Publish to the "dev-build" pre-release
+        if: startsWith(github.ref, 'refs/heads/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view dev-build *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create dev-build --prerelease --title "Development build" --notes "Latest development build. Not a release." --target $env:GITHUB_SHA
+          }
+          foreach ($old in (gh release view dev-build --json assets -q '.assets[].name')) {
+            if ($old) { gh release delete-asset dev-build $old -y }
+          }
+          Get-ChildItem dist -Filter 'Kroy-Setup-*.exe' | ForEach-Object { gh release upload dev-build $_.FullName --clobber }
