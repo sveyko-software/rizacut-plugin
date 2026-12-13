@@ -1,7 +1,7 @@
 """High-level cutter control: connect, set up, cut.
 
 There is no unload: no command we tried rolls the mat out on the Portrait 3
-(FO0, ESC FF, M0,0, H, negative moves; tested Dec 13, 2026). Users press the
+(FO0, ESC FF, M0,0, H, negative moves were tried). Users press the
 cutter's own unload button."""
 
 from __future__ import annotations

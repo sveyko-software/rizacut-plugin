@@ -67,7 +67,6 @@ open **Extensions > Kroy > Send to Cutter**. To remove Kroy, use Windows
 - `tools/install-dev.cmd` - copies the extension into Inkscape for testing.
 - `tests/` - run with `python -m unittest discover -s tests -t .`; the extension
   tests need `inkex` (see the workflow).
-- `docs/development/` - the original plan and milestone test notes.
 
 Translations live in `po/` (gettext domain `kroy`). After changing a message:
 

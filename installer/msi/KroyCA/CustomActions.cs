@@ -39,51 +39,6 @@ namespace KroyCA
             return ActionResult.Success;
         }
 
-        // Early M3 test builds were made with Inno Setup (AppId below, per-user). If one is
-        // still installed, run its uninstaller silently, so Apps & Features shows Kroy once.
-        // Inno's uninstaller restarts itself from a temp copy, so wait for its key to go.
-        const string InnoKey = Uninstall + @"\{6F1C3B52-9E4A-4C7B-A1D5-3B8E2F0C7A41}_is1";
-
-        [CustomAction]
-        public static ActionResult RemoveInnoSetupKroy(Session session)
-        {
-            try
-            {
-                string exe;
-                using (var key = Registry.CurrentUser.OpenSubKey(InnoKey))
-                {
-                    if (key == null) return ActionResult.Success;
-                    exe = Clean(key.GetValue("UninstallString") as string);
-                }
-                if (string.IsNullOrEmpty(exe) || !File.Exists(exe))
-                {
-                    session.Log("Kroy: old Inno Setup entry without uninstaller, removing the entry");
-                    Registry.CurrentUser.DeleteSubKeyTree(InnoKey, false);
-                    return ActionResult.Success;
-                }
-                session.Log("Kroy: removing old Inno Setup install: " + exe);
-                var psi = new System.Diagnostics.ProcessStartInfo(exe, "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART")
-                {
-                    UseShellExecute = false,
-                };
-                using (var p = System.Diagnostics.Process.Start(psi)) { p.WaitForExit(60000); }
-                for (int i = 0; i < 120; i++)
-                {
-                    using (var key = Registry.CurrentUser.OpenSubKey(InnoKey))
-                    {
-                        if (key == null) { session.Log("Kroy: old install removed"); return ActionResult.Success; }
-                    }
-                    System.Threading.Thread.Sleep(500);
-                }
-                session.Log("Kroy: old Inno Setup install still registered after 60 s");
-            }
-            catch (Exception e)
-            {
-                session.Log("Kroy: removing the old install failed: " + e);
-            }
-            return ActionResult.Success;
-        }
-
         // Warn when Zadig replaced the cutter's usbprint driver (libusb0 / WinUSB / libusbK).
         // The text comes from the localized KROYDRIVERWARNING property, with {device} and {driver}.
         [CustomAction]

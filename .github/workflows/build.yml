@@ -103,17 +103,12 @@ jobs:
           # 2. Fake Inkscape on D:, install with the Ukrainian transform, check, uninstall.
           New-Item -ItemType Directory -Force "$fake\bin" | Out-Null
           New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
-          # A leftover entry from an old Inno Setup build must be removed by the install.
-          $inno = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F1C3B52-9E4A-4C7B-A1D5-3B8E2F0C7A41}_is1'
-          New-Item -Force $inno | Out-Null
-          Set-ItemProperty $inno -Name UninstallString -Value '"C:\nowhere\unins000.exe"'
           $code = Install @('/i', "`"$msi`"", 'TRANSFORMS=:1058') 'msi2.log'
           if ($code -ne 0) {
             Select-String -Path msi2.log -Pattern 'Return value 3' -Context 25,3 | Out-Host
             throw "MSI install failed: $code"
           }
           Select-String -Path msi2.log -Pattern 'Kroy:|ProductLanguage = ' | Out-Host
-          if (Test-Path $inno) { throw "Old Inno Setup entry was not removed" }
           foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
             if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
           }
