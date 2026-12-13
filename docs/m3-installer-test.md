@@ -1,8 +1,14 @@
 # M3 test: the Kroy installer
 
-The installer is `Kroy-Setup-<version>.exe`. It is in
-`D:\SoftDev\cutter-plugin\dist\`. It needs no administrator rights and
-installs only for your Windows user, into
+There are two installers in `D:\SoftDev\cutter-plugin\dist\`. They do the
+same job; use one or the other, not both:
+
+- `Kroy-Setup-<version>.msi`: Windows Installer package, for people who
+  prefer .msi (also for silent installs: `msiexec /i Kroy-Setup-....msi /qn`).
+- `Kroy-Setup-<version>.exe`: the same, with English or Ukrainian screens and
+  the driver check (step 4 below).
+
+Both need no administrator rights and install only for your Windows user, into
 `%APPDATA%\inkscape\extensions\kroy`.
 
 What it does:
@@ -17,20 +23,22 @@ What it does:
    explains how to switch back to "USB Printing Support". Kroy is installed
    anyway.
 
-The installer itself is in English or Ukrainian. On a German Windows it asks
-which of the two you want.
+The .exe is in English or Ukrainian; on a German Windows it asks which of the
+two you want. The .msi shows only Windows' own progress window, and its
+"Inkscape not found" message is in English. It has no driver check yet.
 
 ## Test steps
 
 1. Close Inkscape.
-2. Run `Kroy-Setup-<version>.exe`. Windows SmartScreen may warn, because the
+2. Run `Kroy-Setup-<version>.msi` (or the .exe). Windows SmartScreen may warn, because the
    file is not signed yet: click "More info" > "Run anyway". Code signing
    comes with the release milestone.
-3. Pick a language, if asked. The installer runs and shows "Kroy is installed".
+3. The .msi installs straight away with a progress bar. The .exe asks for a
+   language, then shows "Kroy is installed".
 4. Start Inkscape. Open Extensions > Kroy > Send to Cutter and cut something
    small, as in the M2 test.
 5. Uninstall: Windows Settings > Apps > "Kroy - Inkscape extension for
-   Silhouette cutters" > Uninstall. The menu item is gone after you restart
+   Silhouette cutters" > Uninstall. Then try the other installer the same way. The menu item is gone after you restart
    Inkscape.
 
 Optional, to check the "no Inkscape" case without uninstalling Inkscape: you
