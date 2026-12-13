@@ -72,10 +72,23 @@ class CutJob(unittest.TestCase):
         self.assertEqual(messages, ["Load the cutting mat into the cutter..."])
 
     def test_timeout_when_never_ready(self):
-        fake = FakeTransport(lambda d: b"1\x03" if d == gpgl.CMD_STATUS else b"")
+        fake = FakeTransport(lambda d: b"")          # no reply at all
         c = Cutter(fake, PORTRAIT_3, poll_interval_s=0)
         with self.assertRaises(CutterError):
             c.wait_ready(timeout_s=0.05)
+
+    def test_long_moves_do_not_time_out(self):
+        # A slow chunk keeps the cutter "moving" longer than timeout_s.
+        replies = iter([b"1\x03"] * 5 + [b"0\x03"])
+        fake = FakeTransport(lambda d: next(replies) if d == gpgl.CMD_STATUS else b"")
+        c = Cutter(fake, PORTRAIT_3, poll_interval_s=0.02)
+        c.wait_ready(timeout_s=0.03)               # 5 x 0.02 s moving > 0.03 s
+
+    def test_busy_timeout_when_always_moving(self):
+        fake = FakeTransport(lambda d: b"1\x03" if d == gpgl.CMD_STATUS else b"")
+        c = Cutter(fake, PORTRAIT_3, poll_interval_s=0)
+        with self.assertRaises(CutterError):
+            c.wait_ready(timeout_s=0.01, busy_timeout_s=0.05)
 
     def test_no_mat_stops_at_once_when_not_waiting(self):
         fake = FakeTransport(lambda d: b"2\x03" if d == gpgl.CMD_STATUS else b"")

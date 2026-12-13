@@ -105,11 +105,20 @@ class Cutter:
         self.transport.write(gpgl.CMD_STATUS)
         return gpgl.parse_status(self.transport.read(64, timeout_s=2.0))
 
-    def wait_ready(self, timeout_s: float = 120.0) -> None:
-        deadline = time.monotonic() + timeout_s
+    def wait_ready(self, timeout_s: float = 120.0, busy_timeout_s: float = 1800.0) -> None:
+        """Poll until the cutter is ready.
+
+        ``timeout_s`` limits waiting while the cutter is not busy (no reply, no
+        mat, unknown state). While it reports "moving" it is working through the
+        commands it has buffered, which at a slow speed can take minutes per
+        chunk, so then only ``busy_timeout_s`` applies.
+        """
+        start = time.monotonic()
+        deadline = start + timeout_s
         told_to_load = False
         while True:
             state = self.status()
+            now = time.monotonic()
             if state == "ready":
                 return
             if state == "unloaded" and not self.wait_for_mat:
@@ -118,7 +127,9 @@ class Cutter:
             if state == "unloaded" and not told_to_load:
                 self.notify(_("Load the cutting mat into the cutter..."))
                 told_to_load = True
-            if time.monotonic() > deadline:
+            if state == "moving":
+                deadline = max(deadline, min(now + timeout_s, start + busy_timeout_s))
+            if now > deadline:
                 raise CutterError(_("The cutter did not become ready (last status: %s).") % state)
             time.sleep(self.poll_interval_s)
 

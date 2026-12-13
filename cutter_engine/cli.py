@@ -94,7 +94,7 @@ def cmd_calibrate(args) -> int:
             input("Load the mat with the material, then press Enter to cut (Ctrl+C to cancel)... ")
         c.cut_with_forces(groups, settings, progress=lambda pct: _say("  %d%%" % pct))
     _say("Done. Weed each square. The best one cuts the material cleanly without")
-    _say("scoring the backing. Tell Claude its number.")
+    _say("scoring the backing; use its force.")
     return 0
 
 

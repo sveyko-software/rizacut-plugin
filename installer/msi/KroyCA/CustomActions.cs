@@ -1,5 +1,5 @@
 // MSI custom action: find Inkscape 1.x on any drive and set INKSCAPEDIR.
-// Same search as installer/kroy.iss: uninstall keys, App Paths, then
+// Same search as tools/inkscape-common.ps1: uninstall keys, App Paths, then
 // "Program Files\Inkscape" on every fixed drive. Never fails the install
 // itself; the launch condition in Kroy.wxs decides.
 using System;

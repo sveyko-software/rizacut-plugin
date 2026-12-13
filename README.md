@@ -4,8 +4,10 @@ Cut your Inkscape drawings on a Silhouette Portrait 3 or 4, straight from the
 Inkscape Extensions menu, on Windows 10 and 11. No driver swap, no admin
 rights, and Silhouette Studio keeps working.
 
-Status: milestone 2 (Inkscape extension). Developer install: `tools\install-dev.cmd`. Tested on: Portrait 3
-(Portrait 4 profile included, untested).
+Status: preparing 1.0 (extension, cutting engine and installer work). Install with
+`Kroy-Setup-<version>.msi` or `.exe`; developer install: `tools\install-dev.cmd`.
+Tested on: Portrait 3 (Portrait 4 profile included, untested). See the
+[user guide](docs/user-guide.md).
 
 ## How it will work
 

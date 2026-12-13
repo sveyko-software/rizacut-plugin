@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   test:
@@ -29,6 +29,8 @@ jobs:
   installer:
     needs: test
     runs-on: windows-latest
+    permissions:
+      contents: write   # publishes the dev-build pre-release
     steps:
       - uses: actions/checkout@v4
       - name: Version
@@ -36,11 +38,18 @@ jobs:
         shell: pwsh
         run: |
           $base = (Select-String -Path cutter_engine/__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
-          if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.Substring(1) }
-          else { $v = "$base-dev.$env:GITHUB_RUN_NUMBER" }
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $v = $env:GITHUB_REF_NAME.Substring(1)
+            # A release tag must match the version the extension reports.
+            if ($v -ne $base) { throw "Tag v$v does not match __version__ $base in cutter_engine/__init__.py" }
+            $mv = $v
+          } else {
+            $v = "$base-dev.$env:GITHUB_RUN_NUMBER"
+            # MSI versions are numbers only: 0.2.0.<run>
+            $mv = "$base.$env:GITHUB_RUN_NUMBER"
+          }
           "version=$v" >> $env:GITHUB_OUTPUT
-          # MSI versions are numbers only: 0.2.0.<run>
-          "msiversion=$base.$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_OUTPUT
+          "msiversion=$mv" >> $env:GITHUB_OUTPUT
       - name: Build MSI (English + Ukrainian) and the .exe wrapper
         shell: pwsh
         run: |
