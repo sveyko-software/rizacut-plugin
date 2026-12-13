@@ -17,7 +17,7 @@ from . import __version__, gpgl
 from .cutter import Cutter, CutterError
 from .presets import PRESETS, get_preset
 from .profiles import PORTRAIT_3, profile_for_product_id
-from .shapes import test_square
+from .shapes import calibration_forces, calibration_squares, test_square
 from .transport import FakeTransport, TransportError, find_devices
 
 
@@ -62,6 +62,30 @@ def _settings_from_args(args):
     if args.passes is not None:
         s = replace(s, passes=args.passes)
     return s
+
+
+def cmd_calibrate(args) -> int:
+    """Cut one small square per force, left to right, to find the right force."""
+    settings = _settings_from_args(args)
+    forces = ([int(f) for f in args.forces.split(",")] if args.forces
+              else calibration_forces(settings.force))
+    groups = calibration_squares(forces)
+    _say("Material: %s (speed %d, depth %s, passes %d)" % (
+        PRESETS[args.material][0], settings.speed, settings.depth, settings.passes))
+    for i, f in enumerate(forces, 1):
+        _say("  square %d (from the left): force %d" % (i, f))
+    if args.dry_run:
+        fake = FakeTransport()
+        Cutter(fake, PORTRAIT_3, notify=_say, poll_interval_s=0).cut_with_forces(groups, settings)
+        _say("Dry run: %d bytes would be sent." % sum(len(w) for w in fake.written))
+        return 0
+    with Cutter.connect(notify=_say) as c:
+        if not args.yes:
+            input("Load the mat with the material, then press Enter to cut (Ctrl+C to cancel)... ")
+        c.cut_with_forces(groups, settings, progress=lambda pct: _say("  %d%%" % pct))
+    _say("Done. Weed each square. The best one cuts the material cleanly without")
+    _say("scoring the backing. Tell Claude its number.")
+    return 0
 
 
 def cmd_test_cut(args) -> int:
@@ -148,6 +172,17 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--yes", action="store_true", help="do not ask before cutting")
     t.add_argument("--dry-run", action="store_true", help="print the commands, do not touch the cutter")
     t.set_defaults(func=cmd_test_cut)
+
+    k = sub.add_parser("calibrate", help="cut 5 small squares with increasing force")
+    k.add_argument("--material", default="oracal-651", choices=list(PRESETS))
+    k.add_argument("--forces", help="comma-separated forces (default: preset force -4..+4)")
+    k.add_argument("--force", type=int, help="centre force (default: the preset's)")
+    k.add_argument("--speed", type=int)
+    k.add_argument("--depth", type=int)
+    k.add_argument("--passes", type=int)
+    k.add_argument("--yes", action="store_true", help="do not ask before cutting")
+    k.add_argument("--dry-run", action="store_true", help="do not touch the cutter")
+    k.set_defaults(func=cmd_calibrate)
     return p
 
 

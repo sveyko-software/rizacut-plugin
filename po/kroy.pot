@@ -99,6 +99,10 @@ msgid "Passes:"
 msgstr ""
 
 #: extension/kroy_send.inx
+msgid "Overcut for closed shapes (mm, 0 = off):"
+msgstr ""
+
+#: extension/kroy_send.inx
 msgid "Curve accuracy (mm):"
 msgstr ""
 
@@ -116,6 +120,10 @@ msgstr ""
 
 #: extension/kroy_send.inx
 msgid "Cut a 20 mm test square (uses the Cut tab material)"
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)"
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -170,31 +178,31 @@ msgstr ""
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr ""
 
-#: cutter_engine/cutter.py:55
+#: cutter_engine/cutter.py:56
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
 msgstr ""
 
-#: cutter_engine/cutter.py:145 extension/kroy_send.py:264
+#: cutter_engine/cutter.py:146 cutter_engine/cutter.py:169 extension/kroy_send.py:267
 msgid "Nothing to cut."
 msgstr ""
 
-#: cutter_engine/cutter.py:60
+#: cutter_engine/cutter.py:61
 msgid "Found a Silhouette device with product id %s, which this version does not support yet (supported: Portrait 3, Portrait 4)."
 msgstr ""
 
-#: cutter_engine/cutter.py:103
+#: cutter_engine/cutter.py:104
 msgid "Load the cutting mat into the cutter..."
 msgstr ""
 
-#: cutter_engine/cutter.py:116
+#: cutter_engine/cutter.py:117
 msgid "Note: USB id says %s but firmware says %r."
 msgstr ""
 
-#: cutter_engine/cutter.py:106
+#: cutter_engine/cutter.py:107
 msgid "The cutter did not become ready (last status: %s)."
 msgstr ""
 
-#: cutter_engine/cutter.py:134
+#: cutter_engine/cutter.py:135
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr ""
 
@@ -246,15 +254,15 @@ msgstr ""
 msgid "unloaded"
 msgstr ""
 
-#: extension/kroy_send.py:268
+#: extension/kroy_send.py:271
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:302
+#: extension/kroy_send.py:305
 msgid "custom"
 msgstr ""
 
-#: extension/kroy_send.py:303
+#: extension/kroy_send.py:306
 msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
 msgstr ""
 
@@ -274,23 +282,23 @@ msgstr ""
 msgid "%d hidden object(s) were skipped."
 msgstr ""
 
-#: extension/kroy_send.py:304
+#: extension/kroy_send.py:307
 msgid "keep"
 msgstr ""
 
-#: extension/kroy_send.py:273
+#: extension/kroy_send.py:276
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr ""
 
-#: extension/kroy_send.py:285
+#: extension/kroy_send.py:288
 msgid "Kroy: cut preview (%s)"
 msgstr ""
 
-#: extension/kroy_send.py:290
+#: extension/kroy_send.py:293
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:315
+#: extension/kroy_send.py:318
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -298,14 +306,22 @@ msgid ""
 "Cutting width: %.0f mm, mat %g x %g in"
 msgstr ""
 
-#: extension/kroy_send.py:298
+#: extension/kroy_send.py:301
 msgid "Done."
 msgstr ""
 
-#: extension/kroy_send.py:323
+#: extension/kroy_send.py:326
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:293
+#: extension/kroy_send.py:332
+msgid "Square %d from the left: force %d"
+msgstr ""
+
+#: extension/kroy_send.py:296
 msgid "Check only, nothing was sent."
+msgstr ""
+
+#: extension/kroy_send.py:333
+msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
 msgstr ""

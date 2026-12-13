@@ -101,6 +101,10 @@ msgid "Passes:"
 msgstr "Проходів:"
 
 #: extension/kroy_send.inx
+msgid "Overcut for closed shapes (mm, 0 = off):"
+msgstr "Перекриття різу для замкнених фігур (мм, 0 = вимкнено):"
+
+#: extension/kroy_send.inx
 msgid "Curve accuracy (mm):"
 msgstr "Точність кривих (мм):"
 
@@ -119,6 +123,10 @@ msgstr "Показати відомості про плотер"
 #: extension/kroy_send.inx
 msgid "Cut a 20 mm test square (uses the Cut tab material)"
 msgstr "Вирізати тестовий квадрат 20 мм (матеріал з вкладки «Різання»)"
+
+#: extension/kroy_send.inx
+msgid "Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)"
+msgstr "Підібрати тиск: вирізати 5 маленьких квадратів, кожен трохи сильніше (матеріал з вкладки «Різання»)"
 
 #: extension/kroy_send.inx
 msgid "To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter."
@@ -172,31 +180,31 @@ msgstr "Помилка обміну через USB (помилка Windows %d)."
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr "На плотер записано не все (%d з %d байтів)."
 
-#: cutter_engine/cutter.py:55
+#: cutter_engine/cutter.py:56
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
 msgstr "Плотер Silhouette не знайдено. Чи він увімкнений і підключений через USB?"
 
-#: cutter_engine/cutter.py:145 extension/kroy_send.py:264
+#: cutter_engine/cutter.py:146 cutter_engine/cutter.py:169 extension/kroy_send.py:267
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
-#: cutter_engine/cutter.py:60
+#: cutter_engine/cutter.py:61
 msgid "Found a Silhouette device with product id %s, which this version does not support yet (supported: Portrait 3, Portrait 4)."
 msgstr "Знайдено пристрій Silhouette з ідентифікатором %s, який ця версія ще не підтримує (підтримуються: Portrait 3, Portrait 4)."
 
-#: cutter_engine/cutter.py:103
+#: cutter_engine/cutter.py:104
 msgid "Load the cutting mat into the cutter..."
 msgstr "Завантажте килимок у плотер..."
 
-#: cutter_engine/cutter.py:116
+#: cutter_engine/cutter.py:117
 msgid "Note: USB id says %s but firmware says %r."
 msgstr "Увага: за USB-ідентифікатором це %s, а прошивка повідомляє %r."
 
-#: cutter_engine/cutter.py:106
+#: cutter_engine/cutter.py:107
 msgid "The cutter did not become ready (last status: %s)."
 msgstr "Плотер не перейшов у стан готовності (останній стан: %s)."
 
-#: cutter_engine/cutter.py:134
+#: cutter_engine/cutter.py:135
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr "Точка (%.1f мм, %.1f мм) поза зоною різання (%.0f x %.0f мм)."
 
@@ -248,15 +256,15 @@ msgstr "рухається"
 msgid "unloaded"
 msgstr "килимок не завантажено"
 
-#: extension/kroy_send.py:268
+#: extension/kroy_send.py:271
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr "Об'єктів: %d, ліній різу: %d. Розмір малюнка %.1f x %.1f мм, відступ від кута килимка: %.1f мм праворуч і %.1f мм униз."
 
-#: extension/kroy_send.py:302
+#: extension/kroy_send.py:305
 msgid "custom"
 msgstr "власні"
 
-#: extension/kroy_send.py:303
+#: extension/kroy_send.py:306
 msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
 msgstr "Параметри: %s (тиск %d, швидкість %d, виліт леза %s, проходів %d)."
 
@@ -276,23 +284,23 @@ msgstr "Пропущено клонів: %d. Спершу від'єднайте 
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:304
+#: extension/kroy_send.py:307
 msgid "keep"
 msgstr "без змін"
 
-#: extension/kroy_send.py:273
+#: extension/kroy_send.py:276
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr "Частина малюнка виходить вище або лівіше кута сторінки (верхнього лівого кута килимка). Пересуньте її на сторінку або задайте зсув."
 
-#: extension/kroy_send.py:285
+#: extension/kroy_send.py:288
 msgid "Kroy: cut preview (%s)"
 msgstr "Kroy: попередній перегляд різання (%s)"
 
-#: extension/kroy_send.py:290
+#: extension/kroy_send.py:293
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:315
+#: extension/kroy_send.py:318
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -304,14 +312,22 @@ msgstr ""
 "Стан: %s\n"
 "Ширина різання: %.0f мм, килимок %g x %g дюймів"
 
-#: extension/kroy_send.py:298
+#: extension/kroy_send.py:301
 msgid "Done."
 msgstr "Готово."
 
-#: extension/kroy_send.py:323
+#: extension/kroy_send.py:326
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
 
-#: extension/kroy_send.py:293
+#: extension/kroy_send.py:332
+msgid "Square %d from the left: force %d"
+msgstr "Квадрат %d зліва: тиск %d"
+
+#: extension/kroy_send.py:296
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
+
+#: extension/kroy_send.py:333
+msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
+msgstr "Калібрувальне різання виконано. Виберіть зайве з кожного квадрата: найкращий той, де матеріал прорізаний чисто, а підкладка не прорізана. Потім задайте цей тиск на вкладці «Додатково» («Використовувати ці параметри»)."

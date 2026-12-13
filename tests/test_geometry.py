@@ -40,3 +40,25 @@ class Ordering(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OvercutTests(unittest.TestCase):
+    def test_closed_square_gets_overcut(self):
+        from cutter_engine.geometry import add_overcut
+        sq = [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]
+        out = add_overcut([sq], 0.5)[0]
+        self.assertEqual(out[:5], sq)
+        self.assertAlmostEqual(out[-1][0], 0.5)
+        self.assertAlmostEqual(out[-1][1], 0.0)
+
+    def test_overcut_spans_short_segments(self):
+        from cutter_engine.geometry import add_overcut
+        p = [(0, 0), (0.3, 0), (0.3, 5), (0, 0)]
+        out = add_overcut([p], 1.0)[0]
+        self.assertEqual(out[4], (0.3, 0))
+        self.assertAlmostEqual(out[-1][1], 0.7)
+
+    def test_open_path_unchanged(self):
+        from cutter_engine.geometry import add_overcut
+        line = [(0, 0), (10, 0)]
+        self.assertEqual(add_overcut([line], 1.0), [line])

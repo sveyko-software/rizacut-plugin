@@ -36,6 +36,7 @@ class CutSettings:
     pen: bool = False
     passes: int = 1
     blade_offset_mm: float = 0.9
+    overcut_mm: float = 0.5  # closed shapes are cut this much past their start (not with a pen)
 
     def clamped(self, profile: MachineProfile) -> "CutSettings":
         depth = self.depth
@@ -48,6 +49,7 @@ class CutSettings:
             pen=self.pen,
             passes=max(1, self.passes),
             blade_offset_mm=max(0.0, self.blade_offset_mm),
+            overcut_mm=max(0.0, min(5.0, self.overcut_mm)),
         )
 
 
@@ -108,6 +110,11 @@ def path_commands(paths: Iterable[Path]) -> List[str]:
                 cmds.append("D%d,%d" % pt)
                 last = pt
     return cmds
+
+
+def force_command(force: int) -> str:
+    """Change the tool force mid-job (as SangalaStudio does between passes)."""
+    return "FX%d,1" % max(1, min(33, int(force)))
 
 
 def end_commands(return_to_start: bool, max_y_mm: float) -> List[str]:

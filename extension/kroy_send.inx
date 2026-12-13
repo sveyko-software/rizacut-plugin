@@ -30,12 +30,14 @@
       <param name="depth" type="int" min="0" max="10" gui-text="Blade depth (1-10, 0 = leave as set):">3</param>
       <param name="passes" type="int" min="1" max="5" gui-text="Passes:">1</param>
       <separator/>
+      <param name="overcut" type="float" min="0" max="2" precision="1" gui-text="Overcut for closed shapes (mm, 0 = off):">0.5</param>
       <param name="tolerance" type="float" min="0.01" max="1.00" precision="2" gui-text="Curve accuracy (mm):">0.05</param>
     </page>
     <page name="machine" gui-text="Cutter">
       <param name="cutter_action" type="optiongroup" appearance="radio" gui-text="When you click Apply on this tab:">
         <option value="info">Show cutter information</option>
         <option value="test">Cut a 20 mm test square (uses the Cut tab material)</option>
+        <option value="calibrate">Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)</option>
       </param>
       <label>To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter.</label>
       <label>Close Silhouette Studio before using the cutter from Inkscape.</label>

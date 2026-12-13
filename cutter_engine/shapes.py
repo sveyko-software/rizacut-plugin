@@ -2,9 +2,32 @@
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Sequence, Tuple
 
 from .gpgl import Path
+
+
+def calibration_squares(forces: Sequence[int], size_mm: float = 10.0, gap_mm: float = 5.0,
+                        offset_mm: float = 10.0) -> List[Tuple[List[Path], int]]:
+    """One small square per force, left to right, each with a smaller square inside
+    (cut first), for testing which force cuts the material cleanly."""
+    groups = []
+    for i, force in enumerate(forces):
+        x = offset_mm + i * (size_mm + gap_mm)
+        y = offset_mm
+        m = size_mm * 0.3
+        inner = [(x + m, y + m), (x + size_mm - m, y + m), (x + size_mm - m, y + size_mm - m),
+                 (x + m, y + size_mm - m), (x + m, y + m)]
+        outer = [(x, y), (x + size_mm, y), (x + size_mm, y + size_mm), (x, y + size_mm), (x, y)]
+        groups.append(([inner, outer], force))
+    return groups
+
+
+def calibration_forces(base: int, count: int = 5, step: int = 2) -> List[int]:
+    """Forces around ``base``: e.g. base 10 -> 6, 8, 10, 12, 14 (kept within 1..33)."""
+    start = base - step * (count // 2)
+    start = max(1, min(start, 33 - step * (count - 1)))
+    return [start + step * i for i in range(count)]
 
 
 def test_square(size_mm: float = 20.0, offset_mm: float = 10.0) -> List[Path]:

@@ -19,7 +19,7 @@ from cutter_engine.i18n import N_, _  # noqa: E402
 from cutter_engine.geometry import bbox_all, order_for_cutting, translate  # noqa: E402
 from cutter_engine.gpgl import CutSettings  # noqa: E402
 from cutter_engine.presets import PRESETS, get_preset  # noqa: E402
-from cutter_engine.shapes import test_square  # noqa: E402
+from cutter_engine.shapes import calibration_forces, calibration_squares, test_square  # noqa: E402
 from cutter_engine.profiles import PORTRAIT_3, profile_for_product_id  # noqa: E402
 from cutter_engine.transport import TransportError, find_devices  # noqa: E402
 
@@ -202,6 +202,7 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--depth", type=int, default=3)
         pars.add_argument("--passes", type=int, default=1)
         pars.add_argument("--tolerance", type=float, default=0.05)
+        pars.add_argument("--overcut", type=float, default=0.5)
         pars.add_argument("--cutter_action", default="info")
 
     def has_changed(self, ret):
@@ -240,10 +241,12 @@ class SendToCutter(inkex.EffectExtension):
         if self.options.custom:
             depth = self.options.depth if self.options.depth > 0 else None
             return CutSettings(force=self.options.force, speed=self.options.speed,
-                               depth=depth, passes=self.options.passes)
+                               depth=depth, passes=self.options.passes,
+                               overcut_mm=self.options.overcut)
         base = get_preset(self.options.material)
         return CutSettings(force=base.force, speed=base.speed, depth=base.depth,
-                           pen=base.pen, passes=max(base.passes, 1))
+                           pen=base.pen, passes=max(base.passes, 1),
+                           overcut_mm=self.options.overcut)
 
     def effect(self):
         setup_language()
@@ -306,7 +309,7 @@ class SendToCutter(inkex.EffectExtension):
     # -------------------------------------------------------------- machine tab
     def machine_action(self):
         action = (self.options.cutter_action or "info").strip('"')
-        if action not in ("info", "test"):
+        if action not in ("info", "test", "calibrate"):
             action = "info"
         with self.connect(notify=self.msg) as cutter:
             if action == "info":
@@ -321,6 +324,15 @@ class SendToCutter(inkex.EffectExtension):
             elif action == "test":
                 cutter.cut(test_square(), self.settings())
                 self.msg(_("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
+                         + "\n" + UNLOAD_HINT())
+            elif action == "calibrate":
+                settings = self.settings()
+                forces = calibration_forces(settings.force)
+                cutter.cut_with_forces(calibration_squares(forces), settings)
+                lines = [_("Square %d from the left: force %d") % (i, f) for i, f in enumerate(forces, 1)]
+                self.msg(_("Calibration cut done. Weed each square: the best one cuts the material "
+                           "cleanly without cutting into the backing. Then set that force on the "
+                           "Advanced tab (Use these settings).") + "\n" + "\n".join(lines)
                          + "\n" + UNLOAD_HINT())
 
 

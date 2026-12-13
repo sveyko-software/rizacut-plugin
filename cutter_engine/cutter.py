@@ -7,10 +7,11 @@ cutter's own unload button."""
 from __future__ import annotations
 
 import time
-from typing import Callable, Iterable, List, Optional, Sequence
+from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
 from . import gpgl
 from .i18n import _
+from .geometry import add_overcut
 from .gpgl import CutSettings, Path
 from .profiles import MachineProfile, profile_for_product_id, profile_from_firmware
 from .transport import Transport, TransportError, find_devices, open_device
@@ -143,11 +144,40 @@ class Cutter:
         paths = [p for p in paths if len(p) >= 2]
         if not paths:
             raise CutterError(_("Nothing to cut."))
+        if not settings.pen:
+            paths = add_overcut(paths, settings.overcut_mm)
         self.check_bounds(paths, media_length_mm)
         self.setup(settings, media_length_mm)
-
         passes = max(1, settings.passes)
-        data = gpgl.encode(gpgl.path_commands(paths) * passes)
+        self._send_job(gpgl.path_commands(paths) * passes, paths, return_to_start, progress)
+
+    def cut_with_forces(self, groups: Sequence[Tuple[Sequence[Path], int]], settings: CutSettings,
+                        media_length_mm: Optional[float] = None,
+                        progress: Optional[Callable[[int], None]] = None) -> None:
+        """Cut several groups of paths in one job, each with its own force.
+
+        Used for calibration: one setup, then the force changes between groups,
+        so the mat is not re-initialized in between.
+        """
+        if media_length_mm is None:
+            media_length_mm = self.profile.mat_length_mm
+        groups = [([p for p in g if len(p) >= 2], f) for g, f in groups]
+        if not settings.pen:
+            groups = [(add_overcut(g, settings.overcut_mm), f) for g, f in groups]
+        all_paths = [p for g, _ in groups for p in g]
+        if not all_paths:
+            raise CutterError(_("Nothing to cut."))
+        self.check_bounds(all_paths, media_length_mm)
+        self.setup(settings, media_length_mm)
+        commands: List[str] = []
+        for paths, force in groups:
+            commands.append(gpgl.force_command(force))
+            commands += gpgl.path_commands(paths) * max(1, settings.passes)
+        self._send_job(commands, all_paths, False, progress)
+
+    def _send_job(self, commands: List[str], paths: Sequence[Path], return_to_start: bool,
+                  progress: Optional[Callable[[int], None]]) -> None:
+        data = gpgl.encode(commands)
         sent = 0
         for chunk in gpgl.chunks(data):
             self.transport.write(chunk)

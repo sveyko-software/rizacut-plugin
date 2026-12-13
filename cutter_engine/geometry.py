@@ -71,3 +71,28 @@ def order_for_cutting(paths: Sequence[Path], start: Point = (0.0, 0.0)) -> List[
             result.append(p)
             pos = p[-1]
     return result
+
+
+def add_overcut(paths: Sequence[Path], overcut_mm: float) -> List[List[Point]]:
+    """Extend every closed path past its start by ``overcut_mm`` along its first
+    segments, so the blade closes the shape cleanly. Open paths are unchanged."""
+    out: List[List[Point]] = []
+    for p in paths:
+        p = list(p)
+        if overcut_mm <= 0 or len(p) < 3 or not is_closed(p):
+            out.append(p)
+            continue
+        extra: List[Point] = []
+        left = overcut_mm
+        for a, b in zip(p, p[1:]):
+            seg = math.hypot(b[0] - a[0], b[1] - a[1])
+            if seg <= 0:
+                continue
+            if seg >= left:
+                t = left / seg
+                extra.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+                break
+            extra.append(b)
+            left -= seg
+        out.append(p + extra)
+    return out

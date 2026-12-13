@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main, "m3-*"]
+    branches: [main, "m[0-9]*"]
     tags: ["v*"]
   workflow_dispatch:
 

@@ -81,3 +81,32 @@ class CutJob(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CalibrationTests(unittest.TestCase):
+    def test_forces_around_base(self):
+        from cutter_engine.shapes import calibration_forces
+        self.assertEqual(calibration_forces(10), [6, 8, 10, 12, 14])
+        self.assertEqual(calibration_forces(2), [1, 3, 5, 7, 9])
+        self.assertEqual(calibration_forces(33), [25, 27, 29, 31, 33])
+
+    def test_one_setup_force_changes_between_squares(self):
+        from cutter_engine.shapes import calibration_squares
+        fake, c = make()
+        c.cut_with_forces(calibration_squares([6, 8, 10]), gpgl.CutSettings(force=10, speed=8, depth=1))
+        stream = fake.all_bytes
+        self.assertEqual(stream.count(gpgl.CMD_INIT), 1)
+        i6, i8, i10 = (stream.index(b"FX%d,1\x03" % f, stream.index(b"TF")) for f in (6, 8, 10))
+        self.assertLess(i6, i8)
+        self.assertLess(i8, i10)
+
+
+class OvercutInCutTests(unittest.TestCase):
+    def test_cut_adds_overcut_but_not_for_pen(self):
+        sq = [(10, 10), (20, 10), (20, 20), (10, 20), (10, 10)]
+        fake, c = make()
+        c.cut([sq], CutSettings(force=10, speed=8, depth=1, overcut_mm=1.0))
+        self.assertIn(b"D200,220\x03", fake.all_bytes)      # 1 mm past the start (y-first)
+        fake, c = make()
+        c.cut([sq], CutSettings(force=10, speed=8, depth=None, pen=True, overcut_mm=1.0))
+        self.assertNotIn(b"D200,220\x03", fake.all_bytes)
