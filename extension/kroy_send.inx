@@ -37,11 +37,14 @@
     <page name="machine" gui-text="Cutter">
       <param name="cutter_action" type="optiongroup" appearance="radio" gui-text="On Apply:">
         <option value="info">Show cutter info</option>
-        <option value="test">Cut a test square</option>
-        <option value="calibrate">Test the force</option>
+        <option value="test">Test cut</option>
       </param>
-      <label>Test square: cuts a 20 mm square to check the material from the Cut tab.</label>
-      <label>Force test, for a material that cuts badly: 1. Choose the closest material on the Cut tab. 2. Apply: 5 small squares are cut in a row, each a bit stronger. 3. Peel them and pick the weakest one that cuts cleanly without marking the backing. 4. On the Advanced tab, tick "Use these settings" and enter the values shown for that square.</label>
+      <separator/>
+      <label appearance="header">Test cut: check or tune a material</label>
+      <label>1. Choose the material on the Cut tab.</label>
+      <label>2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5).</label>
+      <label>3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing.</label>
+      <label>4. If it is not square 3: on the Advanced tab, tick "Use these settings" and enter its values. They are remembered.</label>
       <separator/>
       <label>Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first.</label>
     </page>

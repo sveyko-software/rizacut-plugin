@@ -22,7 +22,7 @@ New in this build:
    mat with the cutter's button.
 3. In Inkscape: Extensions > Kroy > Send to Cutter.
    - On the **Cut** tab, set the material to "Oracal/Oramask 810 stencil film (kiss cut)".
-   - On the **Cutter** tab, choose "Test the force", then click Apply.
+   - On the **Cutter** tab, choose "Test cut", then click Apply.
 4. Inkscape lists the force of each square (by default 6, 8, 10, 12 and 14).
    Unload the mat and weed each square: peel off the frame around it, then
    the small inner square.

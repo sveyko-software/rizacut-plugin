@@ -43,34 +43,29 @@ set automatically.
 A deeper blade needs less force. Films and stickers are "kiss cut": the top layer
 is cut, the backing is not.
 
-### Test square
+### Test cut: check or tune a material
 
-On the **Cutter** tab, choose **Cut a test square** and click Apply. Kroy cuts a
-20 mm square with a triangle inside, with the material chosen on the Cut tab.
-Peel the triangle: if it comes out cleanly and the backing is not cut, the
-settings are right.
+Do a test cut before using a new material, or when a cut goes wrong (the
+material doesn't come out, or the backing is cut too).
 
-### Force test: find the right force for a material
+1. On the **Cut** tab, choose the material. The squares are cut at the mat
+   position set there (Move right / Move down), so several tests fit side by
+   side on one sheet. With a manual blade, turn it to the material's blade
+   number first (see the table above).
+2. On the **Cutter** tab, choose **Test cut** and click **Apply**. Kroy cuts
+   5 small squares in a row, about 5 x 1 cm in all. The middle square (3) uses
+   the material's settings. Squares 1 and 2 are weaker, 4 and 5 stronger
+   (force -4, -2, +2, +4).
+3. Peel the squares. The best one is the **weakest** square that cuts the
+   material cleanly without marking the backing.
+4. If that is square 3, the material's settings are right. Otherwise, on the
+   **Advanced** tab tick **Use these settings instead of the material preset**
+   and enter that square's force, and the speed and blade from the message.
 
-Use it when the test square cuts badly: the material doesn't come out, or the
-backing is cut too.
-
-1. On the **Cut** tab, choose the closest material. The squares are cut at the
-   mat position set there (Move right / Move down), so you can put several tests
-   side by side on one sheet.
-2. On the **Cutter** tab, choose **Test the force** and click Apply. Kroy cuts
-   5 small squares in a row, about 5 x 1 cm in all, each a bit stronger than the
-   one before (force +2 each).
-3. The result message lists each square's force, plus the speed and blade used.
-4. Peel each square. Pick the **weakest** one that cuts the material cleanly
-   without marking the backing.
-5. On the **Advanced** tab, tick **Use these settings instead of the material
-   preset** and enter that square's force, and the speed and blade from the
-   message. Inkscape remembers these values for next time.
-
-If even square 5 is too weak, enter a higher force on the Advanced tab, tick
-"Use these settings" and run the test again: it then starts around your value.
-If square 1 already cuts the backing, do the same with a lower force.
+Inkscape remembers every setting you change in the dialog, so you set them
+only once. If all squares are too weak (or all cut the backing), enter a higher
+(or lower) force on the Advanced tab and run the test again: it is centred on
+that value.
 
 ---
 
@@ -116,32 +111,27 @@ AutoBlade налаштовується автоматично.
 Глибше лезо потребує меншого тиску. Плівки й наліпки ріжуться «без підкладки»:
 верхній шар прорізається, підкладка ні.
 
-### Тестовий квадрат
+### Тестове різання: перевірити або підібрати матеріал
 
-На вкладці **Плотер** виберіть **Вирізати тестовий квадрат** і натисніть
-«Застосувати». Kroy виріже квадрат 20 мм із трикутником усередині, з
-матеріалом, вибраним на вкладці «Різання». Відділіть трикутник: якщо він
-виходить чисто, а підкладка не прорізана, параметри правильні.
+Робіть тестове різання перед новим матеріалом або коли різання не вдалося
+(матеріал не відділяється або прорізається й підкладка).
 
-### Підбір тиску для матеріалу
-
-Користуйтеся ним, якщо тестовий квадрат ріжеться погано: матеріал не
-відділяється або прорізається й підкладка.
-
-1. На вкладці **Різання** виберіть найближчий матеріал. Квадрати вирізаються в
-   місці килимка, заданому там (Зсунути праворуч / Зсунути вниз), тож можна
-   розмістити кілька тестів поруч на одному аркуші.
-2. На вкладці **Плотер** виберіть **Підібрати тиск** і натисніть
-   «Застосувати». Kroy виріже 5 маленьких квадратів у ряд, разом приблизно
-   5 x 1 см, кожен трохи сильніше за попередній (тиск +2).
-3. У повідомленні буде тиск кожного квадрата, а також швидкість і лезо.
-4. Відділіть кожен квадрат. Виберіть **найслабший**, що чисто прорізає матеріал
+1. На вкладці **Різання** виберіть матеріал. Квадрати вирізаються в місці
+   килимка, заданому там (Зсунути праворуч / Зсунути вниз), тож на одному
+   аркуші поміститься кілька тестів. Ручне лезо спершу поверніть на число
+   леза для цього матеріалу (див. таблицю вище).
+2. На вкладці **Плотер** виберіть **Тестове різання** і натисніть
+   **Застосувати**. Kroy виріже в ряд 5 маленьких квадратів, разом приблизно
+   5 x 1 см. Середній квадрат (3) — з параметрами матеріалу. Квадрати 1 і 2
+   слабше, 4 і 5 сильніше (тиск -4, -2, +2, +4).
+3. Відділіть квадрати. Найкращий — **найслабший**, що чисто прорізає матеріал
    і не залишає слідів на підкладці.
-5. На вкладці **Додатково** позначте **Використовувати ці параметри замість
-   налаштувань матеріалу** і введіть тиск цього квадрата, а також швидкість і
-   лезо з повідомлення. Inkscape запам'ятає ці значення.
+4. Якщо це квадрат 3, параметри матеріалу правильні. Інакше на вкладці
+   **Додатково** позначте **Використовувати ці параметри замість налаштувань
+   матеріалу** і введіть тиск цього квадрата, а також швидкість і лезо з
+   повідомлення.
 
-Якщо навіть квадрат 5 заслабкий, введіть більший тиск на вкладці «Додатково»,
-позначте «Використовувати ці параметри» і повторіть тест: він почнеться біля
-вашого значення. Якщо вже квадрат 1 прорізає підкладку, зробіть те саме з
-меншим тиском.
+Inkscape запам'ятовує всі змінені в діалозі параметри, тож задавати їх треба
+лише раз. Якщо всі квадрати заслабкі (або всі прорізають підкладку), введіть
+більший (або менший) тиск на вкладці «Додатково» і повторіть тест: він
+будується навколо цього значення.

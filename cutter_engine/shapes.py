@@ -25,10 +25,15 @@ def calibration_squares(forces: Sequence[int], size_mm: float = 7.0, gap_mm: flo
 
 
 def calibration_forces(base: int, count: int = 5, step: int = 2) -> List[int]:
-    """Forces around ``base``: e.g. base 10 -> 6, 8, 10, 12, 14 (kept within 1..33)."""
-    start = base - step * (count // 2)
-    start = max(1, min(start, 33 - step * (count - 1)))
-    return [start + step * i for i in range(count)]
+    """Forces around ``base``, always including it: base 10 -> 6, 8, 10, 12, 14.
+
+    Near the limits the row shifts but keeps ``base``: 2 -> 2, 4, 6, 8, 10.
+    """
+    base = max(1, min(33, base))
+    row = [base + step * k for k in range(-count + 1, count) if 1 <= base + step * k <= 33]
+    i = row.index(base)
+    start = max(0, min(i - count // 2, len(row) - count))
+    return row[start:start + count]
 
 
 def test_square(size_mm: float = 20.0, offset_mm: float = 10.0) -> List[Path]:

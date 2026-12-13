@@ -125,20 +125,28 @@ msgid "Show cutter info"
 msgstr "Показати відомості про плотер"
 
 #: extension/kroy_send.inx
-msgid "Cut a test square"
-msgstr "Вирізати тестовий квадрат"
+msgid "Test cut"
+msgstr "Тестове різання"
 
 #: extension/kroy_send.inx
-msgid "Test the force"
-msgstr "Підібрати тиск"
+msgid "Test cut: check or tune a material"
+msgstr "Тестове різання: перевірити або підібрати матеріал"
 
 #: extension/kroy_send.inx
-msgid "Test square: cuts a 20 mm square to check the material from the Cut tab."
-msgstr "Тестовий квадрат: вирізає квадрат 20 мм, щоб перевірити матеріал із вкладки «Різання»."
+msgid "1. Choose the material on the Cut tab."
+msgstr "1. Виберіть матеріал на вкладці «Різання»."
 
 #: extension/kroy_send.inx
-msgid "Force test, for a material that cuts badly: 1. Choose the closest material on the Cut tab. 2. Apply: 5 small squares are cut in a row, each a bit stronger. 3. Peel them and pick the weakest one that cuts cleanly without marking the backing. 4. On the Advanced tab, tick \"Use these settings\" and enter the values shown for that square."
-msgstr "Підбір тиску, якщо матеріал ріжеться погано: 1. Виберіть найближчий матеріал на вкладці «Різання». 2. «Застосувати»: в ряд виріжуться 5 маленьких квадратів, кожен трохи сильніше. 3. Відділіть їх і виберіть найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці. 4. На вкладці «Додатково» позначте «Використовувати ці параметри» і введіть значення, показані для цього квадрата."
+msgid "2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5)."
+msgstr "2. «Застосувати» виріже в ряд 5 маленьких квадратів. Середній (3) — з параметрами матеріалу, інші слабше (1, 2) або сильніше (4, 5)."
+
+#: extension/kroy_send.inx
+msgid "3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
+msgstr "3. Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
+
+#: extension/kroy_send.inx
+msgid "4. If it is not square 3: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
+msgstr "4. Якщо це не квадрат 3: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його значення. Вони запам'ятовуються."
 
 #: extension/kroy_send.inx
 msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
@@ -284,6 +292,14 @@ msgstr "власні"
 msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
 msgstr "Параметри: %s (лезо %s, тиск %d, швидкість %d, проходів %d)."
 
+#: extension/kroy_send.py:345 extension/kroy_send.py:307
+msgid "keep"
+msgstr "без змін"
+
+#: extension/kroy_send.py:341
+msgid "Square %d: force %d"
+msgstr "Квадрат %d: тиск %d"
+
 #: extension/kroy_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
 msgstr "Пропущено об'єктів без обведення: %d. Ріжуться лише об'єкти з обведенням."
@@ -300,13 +316,13 @@ msgstr "Пропущено клонів: %d. Спершу від'єднайте 
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:307 extension/kroy_send.py:339
-msgid "keep"
-msgstr "без змін"
-
 #: extension/kroy_send.py:309
 msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
 msgstr "Ручне лезо: перед різанням поверніть його на %d. AutoBlade налаштовується автоматично."
+
+#: extension/kroy_send.py:343
+msgid "(current settings)"
+msgstr "(поточні параметри)"
 
 #: extension/kroy_send.py:276
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
@@ -320,7 +336,11 @@ msgstr "Kroy: попередній перегляд різання (%s)"
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:322
+#: extension/kroy_send.py:353
+msgid "If all are too weak or too strong, enter a higher or lower force there and test again."
+msgstr "Якщо всі заслабкі або засильні, введіть там більший або менший тиск і повторіть тест."
+
+#: extension/kroy_send.py:324
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -336,26 +356,22 @@ msgstr ""
 msgid "Done."
 msgstr "Готово."
 
-#: extension/kroy_send.py:338
-msgid "Square %d: force %d"
-msgstr "Квадрат %d: тиск %d"
-
 #: extension/kroy_send.py:296
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
 
-#: extension/kroy_send.py:331
-msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
-msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
+#: extension/kroy_send.py:351
+msgid "If it is not the current one: on the Advanced tab, tick \"Use these settings\" and enter its force, speed %d and blade %s."
+msgstr "Якщо це не поточний: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його тиск, швидкість %d і лезо %s."
 
-#: extension/kroy_send.py:342
-msgid "Peel each square. Pick the weakest one that cuts the material cleanly without marking the backing. Then on the Advanced tab tick \"Use these settings\" and enter its force, speed %d and blade %s. If even square 5 is too weak, run the test again with a higher force there."
-msgstr "Відділіть кожен квадрат. Виберіть найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці. Потім на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його тиск, швидкість %d і лезо %s. Якщо навіть квадрат 5 заслабкий, повторіть тест там із більшим тиском."
+#: extension/kroy_send.py:349
+msgid "Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
+msgstr "Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
 
-#: extension/kroy_send.py:341
+#: extension/kroy_send.py:348
 msgid "All squares: speed %d, blade %s."
 msgstr "Усі квадрати: швидкість %d, лезо %s."
 
-#: extension/kroy_send.py:340
-msgid "Force test done: 5 squares, from left to right:"
-msgstr "Підбір тиску виконано: 5 квадратів, зліва направо:"
+#: extension/kroy_send.py:347
+msgid "Test cut done, from left to right:"
+msgstr "Тестове різання виконано, зліва направо:"

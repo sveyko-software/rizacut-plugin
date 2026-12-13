@@ -87,8 +87,10 @@ class CalibrationTests(unittest.TestCase):
     def test_forces_around_base(self):
         from cutter_engine.shapes import calibration_forces
         self.assertEqual(calibration_forces(10), [6, 8, 10, 12, 14])
-        self.assertEqual(calibration_forces(2), [1, 3, 5, 7, 9])
+        self.assertEqual(calibration_forces(2), [2, 4, 6, 8, 10])
         self.assertEqual(calibration_forces(33), [25, 27, 29, 31, 33])
+        self.assertEqual(calibration_forces(4), [2, 4, 6, 8, 10])
+        self.assertEqual(calibration_forces(32), [24, 26, 28, 30, 32])
 
     def test_one_setup_force_changes_between_squares(self):
         from cutter_engine.shapes import calibration_squares

@@ -19,7 +19,7 @@ from cutter_engine.i18n import N_, _  # noqa: E402
 from cutter_engine.geometry import bbox_all, order_for_cutting, translate  # noqa: E402
 from cutter_engine.gpgl import CutSettings  # noqa: E402
 from cutter_engine.presets import PRESETS, get_preset  # noqa: E402
-from cutter_engine.shapes import calibration_forces, calibration_squares, test_square  # noqa: E402
+from cutter_engine.shapes import calibration_forces, calibration_squares  # noqa: E402
 from cutter_engine.profiles import PORTRAIT_3, profile_for_product_id  # noqa: E402
 from cutter_engine.transport import TransportError, find_devices  # noqa: E402
 
@@ -313,7 +313,9 @@ class SendToCutter(inkex.EffectExtension):
     # -------------------------------------------------------------- machine tab
     def machine_action(self):
         action = (self.options.cutter_action or "info").strip('"')
-        if action not in ("info", "test", "calibrate"):
+        if action == "calibrate":       # older name of the test cut
+            action = "test"
+        if action not in ("info", "test"):
             action = "info"
         with self.connect(notify=self.msg) as cutter:
             if action == "info":
@@ -325,27 +327,32 @@ class SendToCutter(inkex.EffectExtension):
                          + "\n\nKroy %s, language: %s, Inkscape catalog: %s" % (
                              __version__, i18n.describe(),
                              "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "kroy" else "not found"))
-            elif action == "test":
-                cutter.cut(test_square(), self.settings())
-                self.msg(self._settings_text(self.settings()) + "\n" +
-                         _("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
-                         + "\n" + UNLOAD_HINT())
-            elif action == "calibrate":
-                settings = self.settings()
-                forces = calibration_forces(settings.force)
-                cutter.cut_with_forces(calibration_squares(
-                    forces, x_mm=self.options.x_offset, y_mm=self.options.y_offset), settings)
-                lines = [_("Square %d: force %d") % (i, f) for i, f in enumerate(forces, 1)]
-                blade = _("keep") if settings.depth is None else settings.depth
-                self.msg(_("Force test done: 5 squares, from left to right:") + "\n" + "\n".join(lines)
-                         + "\n" + _("All squares: speed %d, blade %s.") % (settings.speed, blade)
-                         + "\n\n" + _("Peel each square. Pick the weakest one that cuts the material "
-                                       "cleanly without marking the backing. Then on the Advanced tab "
-                                       "tick \"Use these settings\" and enter its force, speed %d and "
-                                       "blade %s. If even square 5 is too weak, run the test again "
-                                       "with a higher force there.") % (settings.speed, blade)
-                         + "\n" + UNLOAD_HINT())
+            else:
+                self.test_cut(cutter)
 
+    def test_cut(self, cutter):
+        """5 squares in a row; the middle one uses the current settings."""
+        settings = self.settings()
+        forces = calibration_forces(settings.force)
+        cutter.cut_with_forces(calibration_squares(
+            forces, x_mm=self.options.x_offset, y_mm=self.options.y_offset), settings)
+        lines = []
+        for i, f in enumerate(forces, 1):
+            line = _("Square %d: force %d") % (i, f)
+            if f == settings.force:
+                line += "  " + _("(current settings)")
+            lines.append(line)
+        blade = _("keep") if settings.depth is None else settings.depth
+        self.msg(self._settings_text(settings) + "\n\n"
+                 + _("Test cut done, from left to right:") + "\n" + "\n".join(lines)
+                 + "\n" + _("All squares: speed %d, blade %s.") % (settings.speed, blade)
+                 + "\n\n" + _("Peel the squares. The best is the weakest one that cuts cleanly "
+                               "without marking the backing.")
+                 + "\n" + _("If it is not the current one: on the Advanced tab, tick \"Use these "
+                             "settings\" and enter its force, speed %d and blade %s.") % (settings.speed, blade)
+                 + "\n" + _("If all are too weak or too strong, enter a higher or lower force there "
+                             "and test again.")
+                 + "\n" + UNLOAD_HINT())
 
 if __name__ == "__main__":
     SendToCutter().run()

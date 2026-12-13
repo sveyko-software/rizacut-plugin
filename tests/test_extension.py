@@ -149,9 +149,12 @@ class ExtensionTests(unittest.TestCase):
         self.assertIn("Firmware: Portrait 3 V1.00", err)
 
     def test_calibrate_action(self):
-        fake, err, _ = self.run_ext("--tab=machine", "--cutter_action=calibrate", "--material=oracal-651")
-        self.assertIn("Square 5: force 14", err)
-        self.assertIn(b"FX10,1\x03", fake.all_bytes)
+        # "calibrate" is the old name of the test cut.
+        for action in ("test", "calibrate"):
+            fake, err, _ = self.run_ext("--tab=machine", "--cutter_action=" + action, "--material=oracal-651")
+            self.assertIn("Square 3: force 10  (current settings)", err)
+            self.assertIn("Square 5: force 14", err)
+            self.assertIn(b"FX10,1\x03", fake.all_bytes)
 
     def test_unknown_cutter_action_shows_info(self):
         # Inkscape replays a remembered value even after the option was removed.
