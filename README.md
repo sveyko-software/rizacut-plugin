@@ -16,7 +16,7 @@ Status: milestone 2 (Inkscape extension). Developer install: `tools\install-dev.
 - **USB transport**: talks to the cutter through the USB printer driver Windows
   already installs (usbprint.sys), based on the method proven by
   [SangalaStudio](https://github.com/maketolearn/SangalaStudio) (CC0).
-- **Installer**: one-click, per-user Inno Setup installer.
+- **Installer**: per-user MSI (WiX), with a Setup.exe wrapper that shows the same screens.
 
 Prior art: [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouette) (GPL-2.0).
 
