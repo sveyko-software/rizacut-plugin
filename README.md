@@ -58,7 +58,6 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
 - Positions are measured from the top-left corner of the first page. In a
   multi-page document, shapes on other pages are placed relative to page 1.
 - No print-and-cut (registration marks) yet.
-- The mat can't be unloaded from software: press the cutter's unload button.
 
 ## Development
 
@@ -92,14 +91,14 @@ The USB method comes from
 ## Українська
 
 Kroy вирізає малюнки з Inkscape на плотерах Silhouette Portrait прямо з меню
-**Розширення** в Windows 10 і 11. Без заміни драйвера, без прав адміністратора,
+**Додатки** в Windows 10 і 11. Без заміни драйвера, без прав адміністратора,
 і Silhouette Studio працює далі.
 
 - Потрібні: Windows 10 або 11, Inkscape 1.2 або новіший, плотер **Portrait 3**
   (перевірено; профіль Portrait 4 є, але ще не перевірений).
 - Встановлення: завантажте `Kroy-Setup-<версія>.msi` (або `.exe`) зі сторінки
   [Releases](https://github.com/vsveyko/cutter-plugin/releases) і запустіть.
-  Перезапустіть Inkscape і відкрийте **Розширення > Kroy > Надіслати на плотер**.
+  Перезапустіть Inkscape і відкрийте **Додатки > Kroy > Надіслати на плотер**.
 - [Посібник користувача](docs/user-guide.md#українська) ·
   [Усунення несправностей](docs/troubleshooting.md#українська)
 
