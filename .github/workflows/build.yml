@@ -52,7 +52,7 @@ jobs:
           $ca = (Get-ChildItem installer/msi/KroyCA/bin/Release -Recurse -Filter 'KroyCA.CA.dll')[0].FullName
           dotnet tool install --global wix --version 5.0.2 | Out-Host
           wix extension add -g WixToolset.UI.wixext/5.0.2 | Out-Host
-          wix extension add -g WixToolset.Bal.wixext/5.0.2 | Out-Host
+          wix extension add -g WixToolset.BootstrapperApplications.wixext/5.0.2 | Out-Host
           python tools/make_wxs.py
           New-Item -ItemType Directory -Force build, dist | Out-Null
           foreach ($c in 'en-US', 'uk-UA') {
@@ -71,7 +71,7 @@ jobs:
           cscript //nologo $kit.FullName $msi build/uk.mst 1058 | Out-Host
           cscript //nologo (Join-Path $kit.DirectoryName 'WiLangId.vbs') $msi Package 1033,1058 | Out-Host
           Copy-Item build/kroy-uk-UA.msi "dist/Kroy-Setup-$v-uk.msi"
-          wix build installer/msi/Bundle.wxs -ext WixToolset.Bal.wixext -arch x64 `
+          wix build installer/msi/Bundle.wxs -ext WixToolset.BootstrapperApplications.wixext -arch x64 `
             -d Version=$mv -d MsiPath=$msi -o "dist/Kroy-Setup-$v.exe"
           if ($LASTEXITCODE -ne 0) { throw "bundle build failed" }
           Remove-Item dist/*.wixpdb -ErrorAction SilentlyContinue
