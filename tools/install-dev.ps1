@@ -17,8 +17,9 @@ $repoRoot = Split-Path $PSScriptRoot -Parent
 $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 
-Copy-Item (Join-Path $repoRoot 'extension\kroy_send.inx') $target -Force
-Copy-Item (Join-Path $repoRoot 'extension\kroy_send.py') $target -Force
+Get-ChildItem (Join-Path $repoRoot 'extension') -File |
+    Where-Object { $_.Extension -in '.inx', '.py' } |
+    ForEach-Object { Copy-Item $_.FullName $target -Force }
 
 $engineTarget = Join-Path $target 'cutter_engine'
 if (Test-Path -LiteralPath $engineTarget) { Remove-Item -LiteralPath $engineTarget -Recurse -Force }
