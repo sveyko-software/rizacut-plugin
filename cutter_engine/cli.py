@@ -80,6 +80,8 @@ def cmd_calibrate(args) -> int:
     groups = [(paths, f, d) for (paths, f), d in zip(squares, depths)]
     _say("Material: %s (speed %d, passes %d)" % (
         PRESETS[args.material][0], settings.speed, settings.passes))
+    if args.steps:
+        _say("Note: the depth steps only work with an AutoBlade. A manual blade stays as you set it.")
     for i, (f, d) in enumerate(zip(forces, depths), 1):
         _say("  square %d (from the left): blade depth %s, force %d" % (i, d, f))
     if args.dry_run:
@@ -113,8 +115,10 @@ def cmd_test_cut(args) -> int:
     with Cutter.connect(notify=_say) as c:
         s = settings.clamped(c.profile)
         _say("Cutter:   %s" % c.profile.name)
-        _say("Material: %s  (force %d, speed %d, depth %s, passes %d)" % (
-            PRESETS[args.material][0], s.force, s.speed, s.depth, s.passes))
+        _say("Material: %s  (blade %s, force %d, speed %d, passes %d)" % (
+            PRESETS[args.material][0], s.depth, s.force, s.speed, s.passes))
+        if s.depth and not s.pen:
+            _say("Manual blade: turn it to %d first. An AutoBlade is set automatically." % s.depth)
         _say("Shape:    %g mm square with a triangle, %g mm from the top-left corner" % (args.size, args.offset))
         if not args.yes:
             input("Load the mat with the material, then press Enter to cut (Ctrl+C to cancel)... ")

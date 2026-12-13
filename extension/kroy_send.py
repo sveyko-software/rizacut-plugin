@@ -199,7 +199,7 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--custom", type=inkex.Boolean, default=False)
         pars.add_argument("--force", type=int, default=14)
         pars.add_argument("--speed", type=int, default=8)
-        pars.add_argument("--depth", type=int, default=3)
+        pars.add_argument("--depth", type=int, default=5)
         pars.add_argument("--passes", type=int, default=1)
         pars.add_argument("--tolerance", type=float, default=0.05)
         pars.add_argument("--overcut", type=float, default=0.5)
@@ -303,8 +303,12 @@ class SendToCutter(inkex.EffectExtension):
 
     def _settings_text(self, s: CutSettings) -> str:
         name = _("custom") if self.options.custom else _(PRESETS[self.options.material][0])
-        return _("Settings: %s (force %d, speed %d, depth %s, passes %d).") % (
-            name, s.force, s.speed, _("keep") if s.depth is None else s.depth, s.passes)
+        text = _("Settings: %s (blade %s, force %d, speed %d, passes %d).") % (
+            name, _("keep") if s.depth is None else s.depth, s.force, s.speed, s.passes)
+        if s.depth is not None and not s.pen:
+            text += "\n" + _("Manual blade: turn it to %d before cutting. An AutoBlade is set "
+                              "automatically.") % s.depth
+        return text
 
     # -------------------------------------------------------------- machine tab
     def machine_action(self):
@@ -323,7 +327,8 @@ class SendToCutter(inkex.EffectExtension):
                              "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "kroy" else "not found"))
             elif action == "test":
                 cutter.cut(test_square(), self.settings())
-                self.msg(_("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
+                self.msg(self._settings_text(self.settings()) + "\n" +
+                         _("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
                          + "\n" + UNLOAD_HINT())
             elif action == "calibrate":
                 settings = self.settings()

@@ -18,31 +18,31 @@ msgstr ""
 msgid "Material:"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:15
+#: extension/kroy_send.inx cutter_engine/presets.py:22
 msgid "Copy paper, 80 g/m²"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:16
+#: extension/kroy_send.inx cutter_engine/presets.py:24
 msgid "Cardstock, 200-250 g/m²"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:17
+#: extension/kroy_send.inx cutter_engine/presets.py:26
 msgid "Sticker paper (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:18
+#: extension/kroy_send.inx cutter_engine/presets.py:28
 msgid "Oracal 651 vinyl (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:19
+#: extension/kroy_send.inx cutter_engine/presets.py:29
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:21
+#: extension/kroy_send.inx cutter_engine/presets.py:32
 msgid "Oracal/Oramask 810 stencil film (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:22
+#: extension/kroy_send.inx cutter_engine/presets.py:33
 msgid "Pen (draw)"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgid "Speed (1-30):"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Blade depth (1-10, 0 = leave as set):"
+msgid "Blade (1-10; a manual blade must be turned to it, 0 = leave as set):"
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -182,7 +182,7 @@ msgstr ""
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr ""
 
-#: cutter_engine/cutter.py:154 cutter_engine/cutter.py:177 extension/kroy_send.py:267
+#: cutter_engine/cutter.py:154 cutter_engine/cutter.py:179 extension/kroy_send.py:267
 msgid "Nothing to cut."
 msgstr ""
 
@@ -275,7 +275,7 @@ msgid "custom"
 msgstr ""
 
 #: extension/kroy_send.py:306
-msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
+msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
 msgstr ""
 
 #: extension/kroy_send.py:77
@@ -298,6 +298,10 @@ msgstr ""
 msgid "keep"
 msgstr ""
 
+#: extension/kroy_send.py:309
+msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
+msgstr ""
+
 #: extension/kroy_send.py:276
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr ""
@@ -310,7 +314,7 @@ msgstr ""
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:318
+#: extension/kroy_send.py:322
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -322,11 +326,7 @@ msgstr ""
 msgid "Done."
 msgstr ""
 
-#: extension/kroy_send.py:326
-msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
-msgstr ""
-
-#: extension/kroy_send.py:333
+#: extension/kroy_send.py:338
 msgid "Square %d from the left: force %d"
 msgstr ""
 
@@ -334,6 +334,10 @@ msgstr ""
 msgid "Check only, nothing was sent."
 msgstr ""
 
-#: extension/kroy_send.py:334
+#: extension/kroy_send.py:331
+msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
+msgstr ""
+
+#: extension/kroy_send.py:339
 msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
 msgstr ""

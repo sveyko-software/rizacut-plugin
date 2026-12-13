@@ -28,7 +28,7 @@
       <param name="custom" type="bool" gui-text="Use these settings instead of the material preset">false</param>
       <param name="force" type="int" min="1" max="33" gui-text="Force (1-33):">14</param>
       <param name="speed" type="int" min="1" max="30" gui-text="Speed (1-30):">8</param>
-      <param name="depth" type="int" min="0" max="10" gui-text="Blade depth (1-10, 0 = leave as set):">3</param>
+      <param name="depth" type="int" min="0" max="10" gui-text="Blade (1-10; a manual blade must be turned to it, 0 = leave as set):">5</param>
       <param name="passes" type="int" min="1" max="5" gui-text="Passes:">1</param>
       <separator/>
       <param name="overcut" type="float" min="0" max="2" precision="1" gui-text="Overcut for closed shapes (mm, 0 = off):">0.5</param>

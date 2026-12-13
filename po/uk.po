@@ -20,31 +20,31 @@ msgstr "Різання"
 msgid "Material:"
 msgstr "Матеріал:"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:15
+#: extension/kroy_send.inx cutter_engine/presets.py:22
 msgid "Copy paper, 80 g/m²"
 msgstr "Офісний папір, 80 г/м²"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:16
+#: extension/kroy_send.inx cutter_engine/presets.py:24
 msgid "Cardstock, 200-250 g/m²"
 msgstr "Картон, 200-250 г/м²"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:17
+#: extension/kroy_send.inx cutter_engine/presets.py:26
 msgid "Sticker paper (kiss cut)"
 msgstr "Папір для наліпок (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:18
+#: extension/kroy_send.inx cutter_engine/presets.py:28
 msgid "Oracal 651 vinyl (kiss cut)"
 msgstr "Вініл Oracal 651 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:19
+#: extension/kroy_send.inx cutter_engine/presets.py:29
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr "Вініл Oracal 641 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:21
+#: extension/kroy_send.inx cutter_engine/presets.py:32
 msgid "Oracal/Oramask 810 stencil film (kiss cut)"
 msgstr "Трафаретна плівка Oracal/Oramask 810 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:22
+#: extension/kroy_send.inx cutter_engine/presets.py:33
 msgid "Pen (draw)"
 msgstr "Ручка (малювання)"
 
@@ -97,8 +97,8 @@ msgid "Speed (1-30):"
 msgstr "Швидкість (1-30):"
 
 #: extension/kroy_send.inx
-msgid "Blade depth (1-10, 0 = leave as set):"
-msgstr "Виліт леза (1-10, 0 = не змінювати):"
+msgid "Blade (1-10; a manual blade must be turned to it, 0 = leave as set):"
+msgstr "Лезо (1-10; ручне лезо треба повернути на це значення, 0 = не змінювати):"
 
 #: extension/kroy_send.inx
 msgid "Passes:"
@@ -184,7 +184,7 @@ msgstr "Помилка обміну через USB (помилка Windows %d)."
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr "На плотер записано не все (%d з %d байтів)."
 
-#: cutter_engine/cutter.py:154 cutter_engine/cutter.py:177 extension/kroy_send.py:267
+#: cutter_engine/cutter.py:154 cutter_engine/cutter.py:179 extension/kroy_send.py:267
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
@@ -277,8 +277,8 @@ msgid "custom"
 msgstr "власні"
 
 #: extension/kroy_send.py:306
-msgid "Settings: %s (force %d, speed %d, depth %s, passes %d)."
-msgstr "Параметри: %s (тиск %d, швидкість %d, виліт леза %s, проходів %d)."
+msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
+msgstr "Параметри: %s (лезо %s, тиск %d, швидкість %d, проходів %d)."
 
 #: extension/kroy_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
@@ -300,6 +300,10 @@ msgstr "Пропущено прихованих об'єктів: %d."
 msgid "keep"
 msgstr "без змін"
 
+#: extension/kroy_send.py:309
+msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
+msgstr "Ручне лезо: перед різанням поверніть його на %d. AutoBlade налаштовується автоматично."
+
 #: extension/kroy_send.py:276
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr "Частина малюнка виходить вище або лівіше кута сторінки (верхнього лівого кута килимка). Пересуньте її на сторінку або задайте зсув."
@@ -312,7 +316,7 @@ msgstr "Kroy: попередній перегляд різання (%s)"
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:318
+#: extension/kroy_send.py:322
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -328,11 +332,7 @@ msgstr ""
 msgid "Done."
 msgstr "Готово."
 
-#: extension/kroy_send.py:326
-msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
-msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
-
-#: extension/kroy_send.py:333
+#: extension/kroy_send.py:338
 msgid "Square %d from the left: force %d"
 msgstr "Квадрат %d зліва: тиск %d"
 
@@ -340,6 +340,10 @@ msgstr "Квадрат %d зліва: тиск %d"
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
 
-#: extension/kroy_send.py:334
+#: extension/kroy_send.py:331
+msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
+msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
+
+#: extension/kroy_send.py:339
 msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
 msgstr "Калібрувальне різання виконано. Виберіть зайве з кожного квадрата: найкращий той, де матеріал прорізаний чисто, а підкладка не прорізана. Потім задайте цей тиск на вкладці «Додатково» («Використовувати ці параметри»)."

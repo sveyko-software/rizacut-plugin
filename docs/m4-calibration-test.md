@@ -44,3 +44,17 @@ tools\cutter.cmd calibrate --material oramask-810 --forces 4,6,8,10,12 --x 20 --
 
 The same with copy paper: material "Copy paper, 80 g/m²". The best square is
 the weakest one that falls out cleanly.
+
+## Results (Dec 13, 2026)
+
+Valeriy's Portrait 3 has a **manual blade**, set to 5. The AutoBlade command
+(TF) does not change it, so every test ran at blade 5 and only force and speed
+changed. The tests found:
+
+| Material | Blade | Force | Speed |
+|---|---|---|---|
+| Oracal/Oramask 810 stencil film | 5 | 6 | 3 |
+| Copy paper 80 g/m² | 5 | 6 | 8 |
+
+All presets now use blade 5, and Kroy shows the blade number with every cut
+("Manual blade: turn it to 5"). With an AutoBlade the cutter sets it itself.
