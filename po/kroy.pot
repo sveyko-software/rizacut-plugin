@@ -131,7 +131,11 @@ msgid "Test the force"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "The test square (20 mm) checks the material settings. The force test cuts 5 small squares, each a bit stronger, for a new material: put the best force on the Advanced tab. Both use the material and position from the Cut tab."
+msgid "Test square: cuts a 20 mm square to check the material from the Cut tab."
+msgstr ""
+
+#: extension/kroy_send.inx
+msgid "Force test, for a material that cuts badly: 1. Choose the closest material on the Cut tab. 2. Apply: 5 small squares are cut in a row, each a bit stronger. 3. Peel them and pick the weakest one that cuts cleanly without marking the backing. 4. On the Advanced tab, tick \"Use these settings\" and enter the values shown for that square."
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -294,7 +298,7 @@ msgstr ""
 msgid "%d hidden object(s) were skipped."
 msgstr ""
 
-#: extension/kroy_send.py:307
+#: extension/kroy_send.py:307 extension/kroy_send.py:339
 msgid "keep"
 msgstr ""
 
@@ -327,7 +331,7 @@ msgid "Done."
 msgstr ""
 
 #: extension/kroy_send.py:338
-msgid "Square %d from the left: force %d"
+msgid "Square %d: force %d"
 msgstr ""
 
 #: extension/kroy_send.py:296
@@ -338,6 +342,14 @@ msgstr ""
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:339
-msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
+#: extension/kroy_send.py:342
+msgid "Peel each square. Pick the weakest one that cuts the material cleanly without marking the backing. Then on the Advanced tab tick \"Use these settings\" and enter its force, speed %d and blade %s. If even square 5 is too weak, run the test again with a higher force there."
+msgstr ""
+
+#: extension/kroy_send.py:341
+msgid "All squares: speed %d, blade %s."
+msgstr ""
+
+#: extension/kroy_send.py:340
+msgid "Force test done: 5 squares, from left to right:"
 msgstr ""

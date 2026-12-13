@@ -98,7 +98,7 @@ msgstr "Швидкість (1-30):"
 
 #: extension/kroy_send.inx
 msgid "Blade (1-10, 0 = leave as set):"
-msgstr "Ніж (1-10, 0 = не змінювати):"
+msgstr "Лезо (1-10, 0 = не змінювати):"
 
 #: extension/kroy_send.inx
 msgid "Passes:"
@@ -133,8 +133,12 @@ msgid "Test the force"
 msgstr "Підібрати тиск"
 
 #: extension/kroy_send.inx
-msgid "The test square (20 mm) checks the material settings. The force test cuts 5 small squares, each a bit stronger, for a new material: put the best force on the Advanced tab. Both use the material and position from the Cut tab."
-msgstr "Тестовий квадрат (20 мм) перевіряє параметри матеріалу. Підбір тиску вирізає 5 маленьких квадратів, кожен трохи сильніше, для нового матеріалу: найкращий тиск задайте на вкладці «Додатково». Обидва беруть матеріал і розташування з вкладки «Різання»."
+msgid "Test square: cuts a 20 mm square to check the material from the Cut tab."
+msgstr "Тестовий квадрат: вирізає квадрат 20 мм, щоб перевірити матеріал із вкладки «Різання»."
+
+#: extension/kroy_send.inx
+msgid "Force test, for a material that cuts badly: 1. Choose the closest material on the Cut tab. 2. Apply: 5 small squares are cut in a row, each a bit stronger. 3. Peel them and pick the weakest one that cuts cleanly without marking the backing. 4. On the Advanced tab, tick \"Use these settings\" and enter the values shown for that square."
+msgstr "Підбір тиску, якщо матеріал ріжеться погано: 1. Виберіть найближчий матеріал на вкладці «Різання». 2. «Застосувати»: в ряд виріжуться 5 маленьких квадратів, кожен трохи сильніше. 3. Відділіть їх і виберіть найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці. 4. На вкладці «Додатково» позначте «Використовувати ці параметри» і введіть значення, показані для цього квадрата."
 
 #: extension/kroy_send.inx
 msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
@@ -296,7 +300,7 @@ msgstr "Пропущено клонів: %d. Спершу від'єднайте 
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:307
+#: extension/kroy_send.py:307 extension/kroy_send.py:339
 msgid "keep"
 msgstr "без змін"
 
@@ -333,8 +337,8 @@ msgid "Done."
 msgstr "Готово."
 
 #: extension/kroy_send.py:338
-msgid "Square %d from the left: force %d"
-msgstr "Квадрат %d зліва: тиск %d"
+msgid "Square %d: force %d"
+msgstr "Квадрат %d: тиск %d"
 
 #: extension/kroy_send.py:296
 msgid "Check only, nothing was sent."
@@ -344,6 +348,14 @@ msgstr "Лише перевірка, нічого не надіслано."
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
 
-#: extension/kroy_send.py:339
-msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
-msgstr "Калібрувальне різання виконано. Виберіть зайве з кожного квадрата: найкращий той, де матеріал прорізаний чисто, а підкладка не прорізана. Потім задайте цей тиск на вкладці «Додатково» («Використовувати ці параметри»)."
+#: extension/kroy_send.py:342
+msgid "Peel each square. Pick the weakest one that cuts the material cleanly without marking the backing. Then on the Advanced tab tick \"Use these settings\" and enter its force, speed %d and blade %s. If even square 5 is too weak, run the test again with a higher force there."
+msgstr "Відділіть кожен квадрат. Виберіть найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці. Потім на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його тиск, швидкість %d і лезо %s. Якщо навіть квадрат 5 заслабкий, повторіть тест там із більшим тиском."
+
+#: extension/kroy_send.py:341
+msgid "All squares: speed %d, blade %s."
+msgstr "Усі квадрати: швидкість %d, лезо %s."
+
+#: extension/kroy_send.py:340
+msgid "Force test done: 5 squares, from left to right:"
+msgstr "Підбір тиску виконано: 5 квадратів, зліва направо:"

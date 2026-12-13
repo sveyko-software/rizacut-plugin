@@ -335,10 +335,15 @@ class SendToCutter(inkex.EffectExtension):
                 forces = calibration_forces(settings.force)
                 cutter.cut_with_forces(calibration_squares(
                     forces, x_mm=self.options.x_offset, y_mm=self.options.y_offset), settings)
-                lines = [_("Square %d from the left: force %d") % (i, f) for i, f in enumerate(forces, 1)]
-                self.msg(_("Calibration cut done. Weed each square: the best one cuts the material "
-                           "cleanly without cutting into the backing. Then set that force on the "
-                           "Advanced tab (Use these settings).") + "\n" + "\n".join(lines)
+                lines = [_("Square %d: force %d") % (i, f) for i, f in enumerate(forces, 1)]
+                blade = _("keep") if settings.depth is None else settings.depth
+                self.msg(_("Force test done: 5 squares, from left to right:") + "\n" + "\n".join(lines)
+                         + "\n" + _("All squares: speed %d, blade %s.") % (settings.speed, blade)
+                         + "\n\n" + _("Peel each square. Pick the weakest one that cuts the material "
+                                       "cleanly without marking the backing. Then on the Advanced tab "
+                                       "tick \"Use these settings\" and enter its force, speed %d and "
+                                       "blade %s. If even square 5 is too weak, run the test again "
+                                       "with a higher force there.") % (settings.speed, blade)
                          + "\n" + UNLOAD_HINT())
 
 

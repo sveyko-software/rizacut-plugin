@@ -40,7 +40,8 @@
         <option value="test">Cut a test square</option>
         <option value="calibrate">Test the force</option>
       </param>
-      <label>The test square (20 mm) checks the material settings. The force test cuts 5 small squares, each a bit stronger, for a new material: put the best force on the Advanced tab. Both use the material and position from the Cut tab.</label>
+      <label>Test square: cuts a 20 mm square to check the material from the Cut tab.</label>
+      <label>Force test, for a material that cuts badly: 1. Choose the closest material on the Cut tab. 2. Apply: 5 small squares are cut in a row, each a bit stronger. 3. Peel them and pick the weakest one that cuts cleanly without marking the backing. 4. On the Advanced tab, tick "Use these settings" and enter the values shown for that square.</label>
       <separator/>
       <label>Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first.</label>
     </page>
