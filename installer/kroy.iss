@@ -165,7 +165,7 @@ procedure CheckCutterDriver();
 var
   Pids, Instances: TArrayOfString;
   I, J: Integer;
-  Key, Service: String;
+  Key, Service, Device: String;
 begin
   SetArrayLength(Pids, 2);
   Pids[0] := '113A'; { Portrait 3 }
@@ -178,8 +178,9 @@ begin
         if RegQueryStringValue(HKLM, Key + '\' + Instances[J], 'Service', Service) and
            (CompareText(Service, 'usbprint') <> 0) and (Service <> '') then
         begin
-          SuppressibleMsgBox(FmtMessage(CustomMessage('DriverWarning'),
-            ['VID_0B4D&PID_' + Pids[I], Service]), mbInformation, MB_OK, IDOK);
+          Device := 'VID_0B4D&PID_' + Pids[I];
+          SuppressibleMsgBox(FmtMessage(CustomMessage('DriverWarning'), [Device, Service]),
+            mbInformation, MB_OK, IDOK);
           exit;
         end;
   end;
