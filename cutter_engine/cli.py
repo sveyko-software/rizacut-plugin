@@ -105,11 +105,28 @@ def _pen_setup(c: Cutter) -> None:
     c.setup(CutSettings(force=1, speed=8, depth=None, pen=True))
 
 
+def _send_steps(*steps):
+    """Send GPGL commands one by one, waiting for the machine after each."""
+    def run(c: Cutter) -> None:
+        for step in steps:
+            c.transport.write(gpgl.encode([step]))
+            _wait_quietly(c)
+    return run
+
+
+# Round 1 (Dec 13) on the Portrait 3: FO0 rolled the mat IN, ESC FF and a bare
+# M0,0 right after setup did nothing. Round 2 tries these:
 UNLOAD_CANDIDATES = [
-    ("FO0", "feed the page out (FO0)", lambda c: c.transport.write(gpgl.encode(["FO0"]))),
-    ("ESC FF", "page eject (bytes 1B 0C)", lambda c: c.transport.write(b"\x1b\x0c")),
-    ("M0,0", "move to the load origin (M0,0, current method)", lambda c: c.transport.write(gpgl.encode(["M0,0"]))),
+    ("in+M0,0", "roll 100 mm in, then back with M0,0 (the unload after a cut)",
+     _send_steps("M2000,0", "M0,0")),
+    ("H", "home command H", _send_steps("H")),
+    ("neg-origin", "allow negative positions, then roll 320 mm toward you",
+     _send_steps("\\-6400,0", "M-6400,0")),
+    ("FO-neg", "feed with a negative distance (FO-6400)", _send_steps("FO-6400")),
 ]
+
+ANSWERS = {"o": "rolled out completely", "f": "moved toward me, but stayed in",
+           "i": "moved in (away from me)", "n": "did nothing"}
 
 
 def _wait_quietly(c: Cutter, seconds: float = 25.0) -> str:
@@ -127,26 +144,26 @@ def _wait_quietly(c: Cutter, seconds: float = 25.0) -> str:
 
 def cmd_find_unload(args) -> int:
     """Guided test: try each known unload command, ask the user what happened."""
-    working = []
+    results = []
     with Cutter.connect(notify=_say) as c:
         _say("This tries %d ways to roll the mat out. For each one:" % len(UNLOAD_CANDIDATES))
-        _say("load the mat with the cutter's own load button, press Enter, and watch the mat.\n")
+        _say("if the mat is out, load it with the cutter's own button. Press Enter and watch the mat.\n")
         for i, (key, label, send) in enumerate(UNLOAD_CANDIDATES, 1):
-            answer = input("Test %d of %d: %s. Load the mat, then press Enter (s = skip): "
+            answer = input("Test %d of %d: %s. Make sure the mat is loaded, then press Enter (s = skip): "
                            % (i, len(UNLOAD_CANDIDATES), label)).strip().lower()
             if answer == "s":
                 continue
             _pen_setup(c)
             send(c)
             state = _wait_quietly(c)
-            ok = input("  Status afterwards: %s. Did the mat roll out completely? (y/n): " % state)
-            if ok.strip().lower().startswith("y"):
-                working.append(key)
+            ok = ""
+            while ok not in ANSWERS:
+                ok = input("  Status: %s. What did the mat do? o = rolled out completely, "
+                           "f = moved toward you but stayed in, i = moved in, n = nothing: "
+                           % state).strip().lower()[:1]
+            results.append("%s=%s" % (key, ok))
         _say("")
-        if working:
-            _say("Worked: " + ", ".join(working) + "   <- please send this line to Claude")
-        else:
-            _say("None of them rolled the mat out.   <- please send this line to Claude")
+        _say("Result: " + " ".join(results) + "   <- please send this line to Claude")
     return 0
 
 
