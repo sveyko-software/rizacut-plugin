@@ -14,7 +14,8 @@ from .i18n import N_
 PRESETS = OrderedDict([
     # Calibrated on a Portrait 3 (Dec 13, 2026): depth 3, force 6 cuts office paper cleanly.
     ("paper", (N_("Copy paper, 80 g/m²"), CutSettings(force=6, speed=8, depth=3))),
-    ("cardstock", (N_("Cardstock, 200-250 g/m²"), CutSettings(force=30, speed=5, depth=6))),
+    # Not calibrated yet: Portrait 3 chart value for plain cardstock (blade 3, speed 4, force 20).
+    ("cardstock", (N_("Cardstock, 200-250 g/m²"), CutSettings(force=20, speed=4, depth=3))),
     ("sticker-paper", (N_("Sticker paper (kiss cut)"), CutSettings(force=6, speed=3, depth=2))),
     # 651/641 are similar films to 810: start from the calibrated 810 values.
     ("oracal-651", (N_("Oracal 651 vinyl (kiss cut)"), CutSettings(force=6, speed=3, depth=3))),
