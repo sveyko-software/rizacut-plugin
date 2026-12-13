@@ -1,0 +1,138 @@
+"""Command-line tool for testing the engine on real hardware.
+
+    python -m cutter_engine list
+    python -m cutter_engine info
+    python -m cutter_engine test-cut --material paper
+    python -m cutter_engine test-cut --dry-run
+    python -m cutter_engine unload
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import replace
+from typing import List, Optional
+
+from . import __version__, gpgl
+from .cutter import Cutter, CutterError
+from .presets import PRESETS, get_preset
+from .profiles import PORTRAIT_3, profile_for_product_id
+from .shapes import test_square
+from .transport import FakeTransport, TransportError, find_devices
+
+
+def _say(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def cmd_list(args) -> int:
+    if sys.platform != "win32":
+        _say("Device search works on Windows only.")
+        return 1
+    devices = find_devices()
+    if not devices:
+        _say("No Silhouette cutter found. Is it switched on and connected by USB?")
+        return 1
+    for d in devices:
+        p = profile_for_product_id(d.product_id)
+        _say("%s  (product id %04X)\n  %s" % (p.name if p else "Unsupported model",
+                                              d.product_id or 0, d.path))
+    return 0
+
+
+def cmd_info(args) -> int:
+    with Cutter.connect(notify=_say) as c:
+        c.initialize()
+        _say("Model:    %s%s" % (c.profile.name, "" if c.profile.tested else " (profile not yet verified)"))
+        _say("Firmware: %s" % c.firmware())
+        _say("Status:   %s" % c.status())
+        _say("Width:    %.0f mm, mat %g x %g in (code %s)" % (
+            c.profile.width_mm, c.profile.mat_size_in[0], c.profile.mat_size_in[1], c.profile.mat_code))
+    return 0
+
+
+def _settings_from_args(args):
+    s = get_preset(args.material)
+    if args.force is not None:
+        s = replace(s, force=args.force)
+    if args.speed is not None:
+        s = replace(s, speed=args.speed)
+    if args.depth is not None:
+        s = replace(s, depth=args.depth)
+    if args.passes is not None:
+        s = replace(s, passes=args.passes)
+    return s
+
+
+def cmd_test_cut(args) -> int:
+    settings = _settings_from_args(args)
+    paths = test_square(args.size, args.offset)
+    if args.dry_run:
+        fake = FakeTransport()
+        c = Cutter(fake, PORTRAIT_3, notify=_say, poll_interval_s=0)
+        c.cut(paths, settings)
+        for chunk in fake.written:
+            if chunk in (gpgl.CMD_STATUS,):
+                continue
+            text = chunk.replace(gpgl.CMD_INIT, b"<ESC EOT>").replace(gpgl.ETX, b"\n")
+            sys.stdout.write(text.decode("ascii"))
+        return 0
+
+    with Cutter.connect(notify=_say) as c:
+        s = settings.clamped(c.profile)
+        _say("Cutter:   %s" % c.profile.name)
+        _say("Material: %s  (force %d, speed %d, depth %s, passes %d)" % (
+            PRESETS[args.material][0], s.force, s.speed, s.depth, s.passes))
+        _say("Shape:    %g mm square with a triangle, %g mm from the top-left corner" % (args.size, args.offset))
+        if not args.yes:
+            input("Load the mat with the material, then press Enter to cut (Ctrl+C to cancel)... ")
+        c.cut(paths, settings, progress=lambda pct: _say("  %d%%" % pct))
+        _say("Done.")
+        if args.unload:
+            c.unload()
+    return 0
+
+
+def cmd_unload(args) -> int:
+    with Cutter.connect(notify=_say) as c:
+        c.initialize()
+        c.firmware()
+        c.unload()
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="cutter_engine", description="Silhouette cutter test tool")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("list", help="list connected Silhouette cutters").set_defaults(func=cmd_list)
+    sub.add_parser("info", help="show model, firmware and status").set_defaults(func=cmd_info)
+    sub.add_parser("unload", help="roll the mat out").set_defaults(func=cmd_unload)
+
+    t = sub.add_parser("test-cut", help="cut a small square with a triangle inside")
+    t.add_argument("--material", default="paper", choices=list(PRESETS))
+    t.add_argument("--force", type=int)
+    t.add_argument("--speed", type=int)
+    t.add_argument("--depth", type=int)
+    t.add_argument("--passes", type=int)
+    t.add_argument("--size", type=float, default=20.0, help="square size in mm (default 20)")
+    t.add_argument("--offset", type=float, default=10.0, help="distance from the mat corner in mm (default 10)")
+    t.add_argument("--yes", action="store_true", help="do not ask before cutting")
+    t.add_argument("--unload", action="store_true", help="roll the mat out afterwards")
+    t.add_argument("--dry-run", action="store_true", help="print the commands, do not touch the cutter")
+    t.set_defaults(func=cmd_test_cut)
+    return p
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except (CutterError, TransportError) as e:
+        _say("Error: %s" % e)
+        return 2
+    except KeyboardInterrupt:
+        _say("Canceled.")
+        return 130

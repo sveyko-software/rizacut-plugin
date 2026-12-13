@@ -4,7 +4,7 @@ Cut your Inkscape drawings on a Silhouette Portrait 3 or 4, straight from the
 Inkscape Extensions menu, on Windows 10 and 11. No driver swap, no admin
 rights, and Silhouette Studio keeps working.
 
-Status: planning (milestone 0). Nothing to install yet. Test machine: Portrait 3
+Status: milestone 1 (engine proof of concept). Nothing to install yet. Test machine: Portrait 3
 (Portrait 4 profile included, untested).
 
 ## How it will work
@@ -19,6 +19,12 @@ Status: planning (milestone 0). Nothing to install yet. Test machine: Portrait 3
 - **Installer**: one-click, per-user Inno Setup installer.
 
 Prior art: [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouette) (GPL-2.0).
+
+## Repository layout
+
+- `cutter_engine/` - the cutting engine (Python standard library only, no Inkscape dependency)
+- `tests/` - automated tests, run with `python -m unittest discover -s tests -t .`
+- `docs/` - plan and test instructions ([hardware test](docs/m1-hardware-test.md))
 
 ## Languages
 

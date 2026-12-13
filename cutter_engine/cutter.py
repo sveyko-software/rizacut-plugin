@@ -1,0 +1,162 @@
+"""High-level cutter control: connect, set up, cut, unload."""
+
+from __future__ import annotations
+
+import time
+from typing import Callable, Iterable, List, Optional, Sequence
+
+from . import gpgl
+from .gpgl import CutSettings, Path
+from .profiles import MachineProfile, profile_for_product_id, profile_from_firmware
+from .transport import Transport, TransportError, find_devices, open_device
+
+
+class CutterError(Exception):
+    pass
+
+
+class CutterNotFoundError(CutterError):
+    pass
+
+
+class UnsupportedMachineError(CutterError):
+    pass
+
+
+Notify = Callable[[str], None]
+
+
+def _quiet(_msg: str) -> None:
+    pass
+
+
+class Cutter:
+    """One connected cutter. Use ``Cutter.connect()`` or pass a transport."""
+
+    def __init__(self, transport: Transport, profile: MachineProfile,
+                 notify: Notify = _quiet, poll_interval_s: float = 0.1):
+        self.transport = transport
+        self.profile = profile
+        self.notify = notify
+        self.poll_interval_s = poll_interval_s
+        self.firmware_version: Optional[str] = None
+
+    # ------------------------------------------------------------ connect
+    @classmethod
+    def connect(cls, notify: Notify = _quiet) -> "Cutter":
+        devices = find_devices()
+        if not devices:
+            raise CutterNotFoundError(
+                "No Silhouette cutter found. Is it switched on and connected by USB?")
+        dev = devices[0]
+        profile = profile_for_product_id(dev.product_id)
+        if profile is None:
+            raise UnsupportedMachineError(
+                "Found a Silhouette device with product id %s, which this version "
+                "does not support yet (supported: Portrait 3, Portrait 4)."
+                % ("%04X" % dev.product_id if dev.product_id is not None else "unknown"))
+        return cls(open_device(dev.path), profile, notify)
+
+    def close(self) -> None:
+        self.transport.close()
+
+    def __enter__(self) -> "Cutter":
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    # ------------------------------------------------------------ low level
+    def _send(self, commands: Iterable[str]) -> None:
+        self.transport.write(gpgl.encode(commands))
+
+    def _drain(self) -> None:
+        while self.transport.read(64, timeout_s=0.2):
+            pass
+
+    def initialize(self) -> None:
+        self.transport.write(gpgl.CMD_INIT)
+
+    def firmware(self) -> str:
+        self._send(["FG"])
+        reply = gpgl.clean_reply(self.transport.read(64, timeout_s=3.0))
+        self.firmware_version = reply or None
+        return reply or "(no reply)"
+
+    def status(self) -> str:
+        self.transport.write(gpgl.CMD_STATUS)
+        return gpgl.parse_status(self.transport.read(64, timeout_s=2.0))
+
+    def wait_ready(self, timeout_s: float = 120.0) -> None:
+        deadline = time.monotonic() + timeout_s
+        told_to_load = False
+        while True:
+            state = self.status()
+            if state == "ready":
+                return
+            if state == "unloaded" and not told_to_load:
+                self.notify("Load the cutting mat into the cutter...")
+                told_to_load = True
+            if time.monotonic() > deadline:
+                raise CutterError("The cutter did not become ready (last status: %s)." % state)
+            time.sleep(self.poll_interval_s)
+
+    # ------------------------------------------------------------ jobs
+    def check_firmware_matches(self) -> None:
+        """Warn if the firmware reports a different model than the USB id."""
+        if not self.firmware_version:
+            return
+        fw_profile = profile_from_firmware(self.firmware_version)
+        if fw_profile is not None and fw_profile != self.profile:
+            self.notify("Note: USB id says %s but firmware says %r."
+                        % (self.profile.name, self.firmware_version))
+
+    def setup(self, settings: CutSettings, media_length_mm: Optional[float] = None) -> None:
+        """Initialize the machine and send mat, force, speed and blade settings."""
+        if media_length_mm is None:
+            media_length_mm = self.profile.mat_length_mm
+        self.initialize()
+        self.firmware()
+        self.check_firmware_matches()
+        self._send(gpgl.setup_commands(self.profile, settings, media_length_mm))
+        self.wait_ready()
+
+    def check_bounds(self, paths: Sequence[Path], media_length_mm: float) -> None:
+        for path in paths:
+            for x, y in path:
+                if x < 0 or y < 0 or x > self.profile.width_mm or y > media_length_mm:
+                    raise CutterError(
+                        "Point (%.1f mm, %.1f mm) is outside the cutting area "
+                        "(%.0f x %.0f mm)." % (x, y, self.profile.width_mm, media_length_mm))
+
+    def cut(self, paths: Sequence[Path], settings: CutSettings,
+            media_length_mm: Optional[float] = None, return_to_start: bool = False,
+            progress: Optional[Callable[[int], None]] = None) -> None:
+        """Set up the machine and cut ``paths`` (polylines in mm from the mat's top-left)."""
+        if media_length_mm is None:
+            media_length_mm = self.profile.mat_length_mm
+        paths = [p for p in paths if len(p) >= 2]
+        if not paths:
+            raise CutterError("Nothing to cut.")
+        self.check_bounds(paths, media_length_mm)
+        self.setup(settings, media_length_mm)
+
+        passes = max(1, settings.passes)
+        data = gpgl.encode(gpgl.path_commands(paths) * passes)
+        sent = 0
+        for chunk in gpgl.chunks(data):
+            self.transport.write(chunk)
+            self.wait_ready()
+            sent += len(chunk)
+            if progress:
+                progress(int(100 * sent / len(data)))
+
+        max_y = max(y for p in paths for _, y in p)
+        self._send(gpgl.end_commands(return_to_start, max_y))
+        self.wait_ready()
+
+    def unload(self) -> None:
+        """Roll the mat out of the machine."""
+        self.wait_ready()
+        self._send(gpgl.unload_commands())
+        self.wait_ready()

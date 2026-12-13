@@ -75,7 +75,7 @@ Things the engine must handle: Silhouette Studio running and holding the device 
 
 Plan: a single signed Setup.exe, built with Inno Setup, that installs for the current user without asking for admin rights.
 
-1. Check that Inkscape 1.2 or newer is installed (registry and default paths). Current stable is [Inkscape 1.4.4](https://wiki.inkscape.org/wiki/Release_notes/1.4.4), released May 2026. If it is missing, tell the user and link to inkscape.org; the installer does not install Inkscape itself.
+1. Check that Inkscape 1.2 or newer is installed (registry and default paths). Current stable is [Inkscape 1.4.4](https://wiki.inkscape.org/wiki/Release_notes/1.4.4), released May 2026. If Inkscape is missing, the installer installs nothing: it shows a message with a link to inkscape.org and exits.
 2. Copy the extension into the user's Inkscape extensions folder (%APPDATA%\\inkscape\\extensions\\our-plugin).
 3. Run a quick self-test: find the cutter if it is plugged in and report its model and firmware.
 4. Add a Start menu entry for a "Test my cutter" tool and an uninstaller.
@@ -154,7 +154,7 @@ All questions are answered. Where Valeriy asked for my suggestion, the table sho
 | v1 jobs | Plain cutting | Pen, score and print-and-cut move to M4 or later. |
 | What gets cut (my suggestion) | Every visible path with a stroke; if something is selected, only the selection | Simple to explain. Cutting by color or layer comes in M4, with red = cut as the first rule. |
 | Materials | Paper and Oracal vinyl | First presets: copy paper 80 g/m2, cardstock 200 to 250 g/m2, Oracal 641 and 651 vinyl (kiss cut through vinyl, not backing). Speed, force and depth are calibrated on your machine in M1. |
-| Inkscape missing | Just tell the user | Installer shows a message with a link to inkscape.org. |
+| Inkscape missing | Just tell the user | Installer installs nothing; it shows a message with a link to inkscape.org and exits (confirmed Dec 13). |
 | Name and languages (my suggestion) | Working name "Kroy" (from the Ukrainian word for cutting pattern); English and Ukrainian UI | Inkscape extensions support translations through gettext, so both languages ship in v1. Name can still change before release. |
 | Code signing | Apply for free open source signing first | Paid certificate only if that is refused. |
 | Code location | D:\\SoftDev\\cutter-plugin on your PC, git repo in the repo subfolder; GitHub repo private while building, public at release | Set up in M0. |
