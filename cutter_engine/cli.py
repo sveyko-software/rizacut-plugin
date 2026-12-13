@@ -100,6 +100,71 @@ def cmd_unload(args) -> int:
     return 0
 
 
+def _pen_setup(c: Cutter) -> None:
+    from .gpgl import CutSettings
+    c.setup(CutSettings(force=1, speed=8, depth=None, pen=True))
+
+
+UNLOAD_CANDIDATES = [
+    ("FO0", "feed the page out (FO0)", lambda c: c.transport.write(gpgl.encode(["FO0"]))),
+    ("ESC FF", "page eject (bytes 1B 0C)", lambda c: c.transport.write(b"\x1b\x0c")),
+    ("M0,0", "move to the load origin (M0,0, current method)", lambda c: c.transport.write(gpgl.encode(["M0,0"]))),
+]
+
+
+def _wait_quietly(c: Cutter, seconds: float = 25.0) -> str:
+    import time
+    end = time.monotonic() + seconds
+    state = "?"
+    time.sleep(1.0)
+    while time.monotonic() < end:
+        state = c.status()
+        if state in ("ready", "unloaded"):
+            return state
+        time.sleep(0.3)
+    return state
+
+
+def cmd_find_unload(args) -> int:
+    """Guided test: try each known unload command, ask the user what happened."""
+    working = []
+    with Cutter.connect(notify=_say) as c:
+        _say("This tries %d ways to roll the mat out. For each one:" % len(UNLOAD_CANDIDATES))
+        _say("load the mat with the cutter's own load button, press Enter, and watch the mat.\n")
+        for i, (key, label, send) in enumerate(UNLOAD_CANDIDATES, 1):
+            answer = input("Test %d of %d: %s. Load the mat, then press Enter (s = skip): "
+                           % (i, len(UNLOAD_CANDIDATES), label)).strip().lower()
+            if answer == "s":
+                continue
+            _pen_setup(c)
+            send(c)
+            state = _wait_quietly(c)
+            ok = input("  Status afterwards: %s. Did the mat roll out completely? (y/n): " % state)
+            if ok.strip().lower().startswith("y"):
+                working.append(key)
+        _say("")
+        if working:
+            _say("Worked: " + ", ".join(working) + "   <- please send this line to Claude")
+        else:
+            _say("None of them rolled the mat out.   <- please send this line to Claude")
+    return 0
+
+
+def cmd_raw(args) -> int:
+    """Send one raw command (debugging)."""
+    with Cutter.connect(notify=_say) as c:
+        if args.setup:
+            _pen_setup(c)
+        if args.hex:
+            data = bytes.fromhex(args.command.replace(" ", ""))
+        else:
+            data = gpgl.encode([args.command])
+        c.transport.write(data)
+        reply = c.transport.read(64, timeout_s=2.0)
+        _say("Sent %r, reply %r, status %s" % (data, reply, _wait_quietly(c, 10)))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cutter_engine", description="Silhouette cutter test tool")
     p.add_argument("--version", action="version", version=__version__)
@@ -108,6 +173,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("list", help="list connected Silhouette cutters").set_defaults(func=cmd_list)
     sub.add_parser("info", help="show model, firmware and status").set_defaults(func=cmd_info)
     sub.add_parser("unload", help="roll the mat out").set_defaults(func=cmd_unload)
+    sub.add_parser("find-unload", help="guided test of the possible unload commands").set_defaults(func=cmd_find_unload)
+    r = sub.add_parser("raw", help="send one raw command (debugging)")
+    r.add_argument("command", help='GPGL text such as "FO0", or hex bytes with --hex such as "1B0C"')
+    r.add_argument("--hex", action="store_true")
+    r.add_argument("--setup", action="store_true", help="set the machine up (pen mode) first")
+    r.set_defaults(func=cmd_raw)
 
     t = sub.add_parser("test-cut", help="cut a small square with a triangle inside")
     t.add_argument("--material", default="paper", choices=list(PRESETS))
