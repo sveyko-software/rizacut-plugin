@@ -56,5 +56,21 @@ changed. The tests found:
 | Oracal/Oramask 810 stencil film | 5 | 6 | 3 |
 | Copy paper 80 g/m² | 5 | 6 | 8 |
 
-All presets now use blade 5, and Kroy shows the blade number with every cut
-("Manual blade: turn it to 5"). With an AutoBlade the cutter sets it itself.
+Kroy shows the blade number with every cut ("Manual blade: turn it to 5").
+With an AutoBlade the cutter sets it itself.
+
+### Presets not calibrated yet
+
+These use Silhouette Studio's own values for the Portrait (from the material
+table Studio installs, `Resources/SPEC_S/condition*.csv`, cutter class
+"portrait"). Note the shallower blades: turn the manual blade before cutting.
+
+| Preset | Studio material | Blade | Force | Speed |
+|---|---|---|---|---|
+| Cardstock 200-250 g/m² | Cardstock | 3 | 20 | 4 |
+| Sticker paper | Printable Sticker Paper | 2 | 14 | 8 |
+| Oracal 651 / 641 | Vinyl | 1 | 10 | 5 |
+
+For comparison, Studio's values for the two calibrated materials are
+Print Paper 2/15/10 and Stencil 3/33/2: a deeper blade (5) needs much less
+force, which matches the calibration.

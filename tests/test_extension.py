@@ -150,7 +150,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_calibrate_action(self):
         fake, err, _ = self.run_ext("--tab=machine", "--cutter_action=calibrate", "--material=oracal-651")
-        self.assertIn("Square 5 from the left: force 10", err)
+        self.assertIn("Square 5 from the left: force 14", err)
         self.assertIn(b"FX10,1\x03", fake.all_bytes)
 
     def test_unknown_cutter_action_shows_info(self):
