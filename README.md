@@ -57,6 +57,12 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
 - Everything else: valerdos3d@gmail.com
 - Security problems: see [SECURITY.md](SECURITY.md)
 
+## Support RizaCut
+
+RizaCut is free. If it saves you time, you can support it through
+[GitHub Sponsors](https://github.com/sponsors/vsveyko) or
+[Ko-fi](https://ko-fi.com/valerdos). Thank you!
+
 ## Known limitations
 
 - Text must be converted to paths first (Path > Object to Path), and clones
@@ -107,6 +113,8 @@ RizaCut вирізає малюнки з Inkscape на плотерах Silhouet
   Перезапустіть Inkscape і відкрийте **Додатки > RizaCut > Надіслати на плотер**.
 - [Посібник користувача](docs/user-guide.md#українська) ·
   [Усунення несправностей](docs/troubleshooting.md#українська)
+- Підтримати проєкт: [GitHub Sponsors](https://github.com/sponsors/vsveyko) або
+  [Ko-fi](https://ko-fi.com/valerdos)
 
 ## License
 
