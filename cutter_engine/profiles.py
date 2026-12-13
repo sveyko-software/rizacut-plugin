@@ -39,6 +39,7 @@ PORTRAIT_3 = MachineProfile(
     mat_code="3",
     mat_size_in=(8.0, 12.0),
     eye_offset_mm=30.0,
+    tested=True,   # Dec 13, 2026: test square cut on Valeriy's Portrait 3, firmware V5.02
 )
 
 PORTRAIT_4 = MachineProfile(
