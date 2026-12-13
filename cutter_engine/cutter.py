@@ -14,7 +14,8 @@ from .i18n import _
 from .geometry import add_overcut
 from .gpgl import CutSettings, Path
 from .profiles import MachineProfile, profile_for_product_id, profile_from_firmware
-from .transport import Transport, TransportError, find_devices, open_device
+from .transport import (TROUBLESHOOTING_URL, Transport, TransportError, find_devices,
+                        foreign_drivers, open_device)
 
 
 class CutterError(Exception):
@@ -52,8 +53,15 @@ class Cutter:
     def connect(cls, notify: Notify = _quiet) -> "Cutter":
         devices = find_devices()
         if not devices:
+            foreign = foreign_drivers()
+            if foreign:
+                raise CutterNotFoundError(
+                    _("The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for "
+                      "another program. Kroy needs the standard Windows driver \"USB Printing "
+                      "Support\". How to switch back: %s") % (foreign[0][0], foreign[0][1], TROUBLESHOOTING_URL))
             raise CutterNotFoundError(
-                _("No Silhouette cutter found. Is it switched on and connected by USB?"))
+                _("No Silhouette cutter found. Is it switched on and connected by USB?")
+                + " " + _("Help: %s") % TROUBLESHOOTING_URL)
         dev = devices[0]
         profile = profile_for_product_id(dev.product_id)
         if profile is None:

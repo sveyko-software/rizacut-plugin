@@ -1,0 +1,99 @@
+# Troubleshooting / Усунення проблем
+
+[English](#english) · [Українська](#українська)
+
+## English
+
+### "No Silhouette cutter found"
+
+1. Switch the cutter on and connect it by USB, directly if you can. Avoid USB
+   hubs.
+2. Close Silhouette Studio and any other cutting program. Only one program
+   can talk to the cutter at a time.
+3. Wait a few seconds after switching on, then try again.
+4. If it still isn't found, check the driver (next section).
+
+### The cutter uses the wrong driver (Zadig, libusb, WinUSB)
+
+Kroy talks to the cutter through the standard Windows driver **USB Printing
+Support**. It needs no extra software and no administrator rights. Some other
+cutting programs ask you to install a different driver with **Zadig**
+(libusb0, libusbK or WinUSB). With such a driver, Kroy can't see the cutter.
+The installer and Kroy warn you when they detect this.
+
+To switch back (this needs administrator rights once):
+
+1. Connect the cutter and switch it on.
+2. Open **Device Manager**: right-click the Start button > Device Manager.
+3. Find the cutter. It may be under "libusb-win32 devices", "libusbK USB
+   Devices" or "Universal Serial Bus devices", often called "Silhouette
+   Portrait" or "USB Printing Support".
+4. Right-click it > **Update driver** > **Browse my computer for drivers** >
+   **Let me pick from a list of available drivers on my computer**.
+5. Choose **USB Printing Support** and click Next. On a German Windows it is
+   called "USB-Druckerunterstützung", on a Russian one "Поддержка USB принтера".
+6. Unplug the cutter and plug it back in. It should now appear under "Universal
+   Serial Bus controllers" or "Printers" as USB Printing Support.
+
+Silhouette Studio works with this driver too. Only programs that needed Zadig
+stop working, and you can switch back with Zadig if you need them.
+
+### "The cutter is busy"
+
+Close Silhouette Studio (including its tray icon) and other cutting programs,
+then try again.
+
+### The mat does not come out
+
+Press the cutter's own unload button. Kroy can't eject the mat: the cutter
+has no command for it.
+
+## Українська
+
+### «Плотер Silhouette не знайдено»
+
+1. Увімкніть плотер і підключіть його через USB, бажано напряму, без
+   USB-концентратора.
+2. Закрийте Silhouette Studio та інші програми для різання. Працювати з
+   плотером одночасно може лише одна програма.
+3. Після увімкнення зачекайте кілька секунд і спробуйте ще раз.
+4. Якщо плотер так і не знайдено, перевірте драйвер (наступний розділ).
+
+### Плотер використовує не той драйвер (Zadig, libusb, WinUSB)
+
+Kroy працює з плотером через стандартний драйвер Windows **Підтримка
+USB-принтера** (USB Printing Support). Для нього не потрібні ні додаткові
+програми, ні права адміністратора. Деякі інші програми для різання просять
+встановити інший драйвер через **Zadig** (libusb0, libusbK або WinUSB). З таким
+драйвером Kroy плотера не бачить. Інсталятор і Kroy попереджають, коли
+виявляють таку ситуацію.
+
+Як повернути стандартний драйвер (один раз знадобляться права адміністратора):
+
+1. Підключіть і увімкніть плотер.
+2. Відкрийте **Диспетчер пристроїв**: клацніть правою кнопкою меню «Пуск» >
+   Диспетчер пристроїв.
+3. Знайдіть плотер. Він може бути в розділі «libusb-win32 devices», «libusbK
+   USB Devices» або «Пристрої USB» і часто називається «Silhouette Portrait»
+   або «USB Printing Support».
+4. Клацніть його правою кнопкою > **Оновити драйвер** > **Знайти драйвери на
+   цьому комп'ютері** > **Вибрати драйвер зі списку доступних драйверів на
+   комп'ютері**.
+5. Виберіть **Підтримка USB-принтера** (USB Printing Support) і натисніть
+   «Далі».
+6. Від'єднайте плотер і підключіть знову. Тепер він має бути показаний як
+   «Підтримка USB-принтера».
+
+Silhouette Studio з цим драйвером теж працює. Перестануть працювати лише
+програми, яким був потрібен Zadig. За потреби драйвер для них можна повернути
+через Zadig.
+
+### «Плотер зайнятий»
+
+Закрийте Silhouette Studio (разом зі значком біля годинника) та інші програми
+для різання і спробуйте ще раз.
+
+### Килимок не виходить
+
+Натисніть кнопку вивантаження на самому плотері. Kroy не може вивести килимок,
+бо в плотера немає для цього команди.

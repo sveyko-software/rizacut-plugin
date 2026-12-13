@@ -26,7 +26,7 @@ Prior art: [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouett
 - `extension/` - the Inkscape extension (`kroy_send.inx` + `kroy_send.py`)
 - `tools/` - `cutter.cmd` (engine test tool), `install-dev.cmd` (copies the extension into Inkscape)
 - `tests/` - automated tests, run with `python -m unittest discover -s tests -t .`
-- `docs/` - plan and test instructions ([hardware test](docs/m1-hardware-test.md), [Inkscape test](docs/m2-inkscape-test.md))
+- `docs/` - plan, [troubleshooting](docs/troubleshooting.md) (English/Ukrainian) and test instructions
 
 ## Languages
 

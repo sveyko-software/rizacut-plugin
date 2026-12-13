@@ -16,7 +16,7 @@ import re
 import sys
 import uuid
 from dataclasses import dataclass
-from typing import Callable, List, Optional
+from typing import Callable, List, Optional, Tuple
 
 from .profiles import VENDOR_ID_GRAPHTEC
 
@@ -105,6 +105,48 @@ def find_devices(vendor_id: int = VENDOR_ID_GRAPHTEC) -> List[DeviceInfo]:
         return []
     return [d for d in (parse_device_path(p) for p in _win().list_usbprint_paths())
             if d.vendor_id == vendor_id]
+
+
+TROUBLESHOOTING_URL = "https://github.com/vsveyko/cutter-plugin/blob/main/docs/troubleshooting.md"
+
+
+def foreign_drivers(vendor_id: int = VENDOR_ID_GRAPHTEC) -> List[Tuple[str, str]]:
+    """Silhouette devices Windows knows that use another driver than usbprint
+    (e.g. libusb0 or WinUSB from Zadig). Returns (device id, driver) pairs."""
+    if sys.platform != "win32":
+        return []
+    found = []
+    try:
+        import winreg
+        base = r"SYSTEM\CurrentControlSet\Enum\USB"
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, base) as usb:
+            i = 0
+            while True:
+                try:
+                    name = winreg.EnumKey(usb, i)
+                except OSError:
+                    break
+                i += 1
+                if not name.upper().startswith("VID_%04X&" % vendor_id):
+                    continue
+                with winreg.OpenKey(usb, name) as dev:
+                    j = 0
+                    while True:
+                        try:
+                            inst = winreg.EnumKey(dev, j)
+                        except OSError:
+                            break
+                        j += 1
+                        try:
+                            with winreg.OpenKey(dev, inst) as k:
+                                service = winreg.QueryValueEx(k, "Service")[0]
+                        except OSError:
+                            continue
+                        if service and service.lower() != "usbprint":
+                            found.append((name, service))
+    except OSError:
+        pass
+    return found
 
 
 def open_device(path: str) -> Transport:
