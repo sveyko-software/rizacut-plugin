@@ -51,6 +51,12 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
 - [Changes](CHANGELOG.md)
 - [Code signing policy](docs/code-signing-policy.md)
 
+## Contact
+
+- Bugs and feature requests: [GitHub issues](https://github.com/vsveyko/rizacut-plugin/issues)
+- Everything else: valerdos3d@gmail.com
+- Security problems: see [SECURITY.md](SECURITY.md)
+
 ## Known limitations
 
 - Text must be converted to paths first (Path > Object to Path), and clones
