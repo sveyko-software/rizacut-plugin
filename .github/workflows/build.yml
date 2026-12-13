@@ -177,7 +177,7 @@ jobs:
           $notes = "docs/release/notes-$v.md"
           if (-not (Test-Path $notes)) { $notes = $null }
           $files = (Get-ChildItem dist -Include 'Kroy-Setup-*.exe','Kroy-Setup-*.msi' -Recurse).FullName
-          $args = @('release', 'create', $env:GITHUB_REF_NAME, '--draft', '--title', "Kroy $v", '--verify-tag')
-          if ($notes) { $args += @('--notes-file', $notes) } else { $args += @('--generate-notes') }
-          & gh @args @files
+          $ghArgs = @('release', 'create', $env:GITHUB_REF_NAME, '--draft', '--title', "Kroy $v", '--verify-tag')
+          if ($notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += @('--generate-notes') }
+          & gh @ghArgs @files
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
