@@ -70,7 +70,6 @@ jobs:
           Copy-Item build/kroy-en-US.msi $msi
           cscript //nologo $kit.FullName $msi build/uk.mst 1058 | Out-Host
           cscript //nologo (Join-Path $kit.DirectoryName 'WiLangId.vbs') $msi Package 1033,1058 | Out-Host
-          Copy-Item build/kroy-uk-UA.msi "dist/Kroy-Setup-$v-uk.msi"
           wix build installer/msi/Bundle.wxs -ext WixToolset.BootstrapperApplications.wixext -arch x64 `
             -d Version=$mv -d MsiPath=$msi -o "dist/Kroy-Setup-$v.exe"
           if ($LASTEXITCODE -ne 0) { throw "bundle build failed" }
@@ -79,7 +78,7 @@ jobs:
       - name: Smoke test the MSI
         shell: pwsh
         run: |
-          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi' | Where-Object Name -notlike '*-uk.msi')[0].FullName
+          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi')[0].FullName
           $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
           $fake = 'D:\Program Files\Inkscape'
           function Install($argList, $log) {

@@ -1,6 +1,6 @@
 # M3 test: the Kroy installer
 
-`D:\SoftDev\cutter-plugin\dist\` holds one installer in three forms. They all
+`D:\SoftDev\cutter-plugin\dist\` holds one installer in two forms. Both
 show the same screens and do the same checks:
 
 - `Kroy-Setup-<version>.exe`: the easiest one to start. It shows the MSI's own
@@ -8,7 +8,6 @@ show the same screens and do the same checks:
 - `Kroy-Setup-<version>.msi`: the same installer as a Windows Installer
   package, in English. Ukrainian screens are built in:
   `msiexec /i Kroy-Setup-<version>.msi TRANSFORMS=:1058`.
-- `Kroy-Setup-<version>-uk.msi`: the same, in Ukrainian.
 
 None of them needs administrator rights. They install only for your Windows
 user, into `%APPDATA%\inkscape\extensions\kroy`.
@@ -28,12 +27,13 @@ What the installer does:
 
 Windows does not let an .msi ask which language you want. The language comes
 from your Windows display language, which is German on your PC, so you get
-English. To see the Ukrainian screens there, use the `-uk.msi`.
+English. To see the Ukrainian screens there, run
+`msiexec /i Kroy-Setup-<version>.msi TRANSFORMS=:1058`.
 
 ## Test steps
 
 1. Close Inkscape.
-2. Run the .exe (or one of the .msi files). The files are not signed yet, so
+2. Run the .exe (or the .msi). The files are not signed yet, so
    SmartScreen may warn. Click "More info" > "Run anyway". Code signing comes
    with the release milestone.
 3. Click Next > Install > Finish.
@@ -45,4 +45,4 @@ English. To see the Ukrainian screens there, use the `-uk.msi`.
 ## What to report back
 
 - Did install, cutting and uninstall work?
-- Do the screens look right, in English and in Ukrainian (`-uk.msi`)?
+- Do the screens look right, in English and in Ukrainian (the TRANSFORMS command above)?
