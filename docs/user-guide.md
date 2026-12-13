@@ -11,7 +11,7 @@ RizaCut cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter
 
 1. Install Inkscape 1.2 or newer first, with its normal installer.
 2. Download `RizaCut-Setup-<version>.msi` (or the `.exe`) from the
-   [Releases](https://github.com/vsveyko/cutter-plugin/releases) page and run
+   [Releases](https://github.com/vsveyko/rizacut/releases) page and run
    it. No administrator rights are needed. If Inkscape isn't found, the
    installer says so and installs nothing.
 3. Restart Inkscape. RizaCut is under **Extensions > RizaCut > Send to Cutter**.
@@ -114,7 +114,7 @@ RizaCut вирізає малюнки з Inkscape на плотерах Silhouet
 
 1. Спершу встановіть Inkscape 1.2 або новіший звичайним інсталятором.
 2. Завантажте `RizaCut-Setup-<версія>.msi` (або `.exe`) зі сторінки
-   [Releases](https://github.com/vsveyko/cutter-plugin/releases) і запустіть.
+   [Releases](https://github.com/vsveyko/rizacut/releases) і запустіть.
    Права адміністратора не потрібні. Якщо Inkscape не знайдено, інсталятор
    про це скаже і нічого не встановить.
 3. Перезапустіть Inkscape. RizaCut знаходиться в меню **Додатки > RizaCut > Надіслати на плотер**.

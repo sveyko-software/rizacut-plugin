@@ -107,7 +107,7 @@ def find_devices(vendor_id: int = VENDOR_ID_GRAPHTEC) -> List[DeviceInfo]:
             if d.vendor_id == vendor_id]
 
 
-TROUBLESHOOTING_URL = "https://github.com/vsveyko/cutter-plugin/blob/main/docs/troubleshooting.md"
+TROUBLESHOOTING_URL = "https://github.com/vsveyko/rizacut/blob/main/docs/troubleshooting.md"
 
 
 def foreign_drivers(vendor_id: int = VENDOR_ID_GRAPHTEC) -> List[Tuple[str, str]]:
