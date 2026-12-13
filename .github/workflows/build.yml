@@ -52,6 +52,29 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: '& "${{ steps.iscc.outputs.path }}" /DAppVersion=${{ steps.ver.outputs.version }} installer\kroy.iss'
+      - name: Smoke test the installer
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist -Filter 'Kroy-Setup-*.exe')[0].FullName
+          $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+          # 1. No Inkscape on the runner: must install nothing.
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($p.ExitCode -eq 0) { throw "Installer succeeded without Inkscape" }
+          if (Test-Path $target) { throw "Installer left files without Inkscape" }
+          # 2. Fake Inkscape on D: (not C:), then install and uninstall.
+          $fake = 'D:\Program Files\Inkscape\bin'
+          New-Item -ItemType Directory -Force $fake | Out-Null
+          New-Item -ItemType File -Force (Join-Path $fake 'inkscape.exe'), (Join-Path $fake 'python.exe') | Out-Null
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install failed: $($p.ExitCode)" }
+          foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
+            if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
+          }
+          $uninst = (Get-ChildItem $target -Filter 'unins*.exe')[0].FullName
+          $p = Start-Process $uninst -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          for ($i = 0; $i -lt 20 -and (Test-Path (Join-Path $target 'kroy_send.inx')); $i++) { Start-Sleep 1 }
+          if (Test-Path (Join-Path $target 'kroy_send.inx')) { throw "Uninstall left files" }
+          Write-Host "Installer smoke test passed"
       - uses: actions/upload-artifact@v4
         with:
           name: Kroy-Setup-${{ steps.ver.outputs.version }}
