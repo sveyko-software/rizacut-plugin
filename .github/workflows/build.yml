@@ -51,7 +51,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "custom action build failed" }
           $ca = (Get-ChildItem installer/msi/KroyCA/bin/Release -Recurse -Filter 'KroyCA.CA.dll')[0].FullName
           dotnet tool install --global wix --version 5.0.2 | Out-Host
-          wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Bal.wixext/5.0.2 | Out-Host
+          wix extension add -g WixToolset.UI.wixext/5.0.2 | Out-Host
+          wix extension add -g WixToolset.Bal.wixext/5.0.2 | Out-Host
           python tools/make_wxs.py
           New-Item -ItemType Directory -Force build, dist | Out-Null
           foreach ($c in 'en-US', 'uk-UA') {
