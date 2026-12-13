@@ -96,9 +96,7 @@ def cmd_test_cut(args) -> int:
 
 def cmd_unload(args) -> int:
     with Cutter.connect(notify=_say) as c:
-        c.initialize()
-        c.firmware()
-        c.unload()
+        c.unload(standalone=True)
     return 0
 
 

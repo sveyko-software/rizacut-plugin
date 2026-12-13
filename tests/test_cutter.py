@@ -77,10 +77,20 @@ class CutJob(unittest.TestCase):
         with self.assertRaises(CutterError):
             c.wait_ready(timeout_s=0.05)
 
-    def test_unload(self):
+    def test_unload_after_cut(self):
         fake, c = make()
         c.unload()
         self.assertIn(b"M0,0\x03", fake.written)
+        self.assertNotIn(gpgl.CMD_INIT, fake.written)
+
+    def test_standalone_unload_sets_up_first(self):
+        fake, c = make()
+        c.unload(standalone=True)
+        stream = fake.all_bytes
+        self.assertTrue(stream.startswith(gpgl.CMD_INIT))
+        self.assertIn(b"TG3\x03", stream)
+        self.assertNotIn(b"TF", stream)              # blade depth untouched
+        self.assertLess(stream.index(b"Z6096,4060\x03"), stream.index(b"M0,0\x03"))
 
 
 if __name__ == "__main__":

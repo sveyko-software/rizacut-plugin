@@ -284,9 +284,8 @@ class SendToCutter(inkex.EffectExtension):
                 cutter.unload()
                 self.msg("Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner.")
             elif action == "unload":
-                cutter.initialize()
-                cutter.firmware()
-                cutter.unload()
+                cutter.unload(standalone=True)
+                self.msg("The mat was unloaded.")
 
 
 if __name__ == "__main__":

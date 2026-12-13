@@ -136,6 +136,13 @@ class ExtensionTests(unittest.TestCase):
         _, err, _ = self.run_ext("--tab=machine", "--machine_action=info")
         self.assertIn("Firmware: Portrait 3 V1.00", err)
 
+    def test_machine_unload(self):
+        fake, err, _ = self.run_ext("--tab=machine", "--machine_action=unload")
+        stream = fake.all_bytes
+        self.assertIn(b"TG3\x03", stream)
+        self.assertTrue(stream.rstrip(gpgl.CMD_STATUS).endswith(b"M0,0\x03"))
+        self.assertIn("unloaded", err)
+
     def test_out_of_bounds_is_refused(self):
         fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190", "--unload=false")
         self.assertIn("outside the cutting area", err)

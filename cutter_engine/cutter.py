@@ -155,8 +155,17 @@ class Cutter:
         self._send(gpgl.end_commands(return_to_start, max_y))
         self.wait_ready()
 
-    def unload(self) -> None:
-        """Roll the mat out of the machine."""
-        self.wait_ready()
+    def unload(self, standalone: bool = False) -> None:
+        """Roll the mat out of the machine.
+
+        After a cut the machine already has its coordinate frame. On its own
+        (``standalone=True``) it needs a setup first, or it ignores the move
+        (SangalaStudio does the same). The setup uses pen mode so it does not
+        touch the AutoBlade depth.
+        """
+        if standalone:
+            self.setup(CutSettings(force=1, speed=8, depth=None, pen=True))
+        else:
+            self.wait_ready()
         self._send(gpgl.unload_commands())
         self.wait_ready()
