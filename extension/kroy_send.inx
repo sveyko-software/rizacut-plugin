@@ -39,6 +39,7 @@
         <option value="test">Cut a 20 mm test square (uses the Cut tab material)</option>
         <option value="unload">Unload the mat</option>
       </param>
+      <label>To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it.</label>
       <label>Close Silhouette Studio before using the cutter from Inkscape.</label>
     </page>
     <page name="about" gui-text="About">
