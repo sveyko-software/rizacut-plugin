@@ -39,6 +39,46 @@ namespace KroyCA
             return ActionResult.Success;
         }
 
+        // Warn when Zadig replaced the cutter's usbprint driver (libusb0 / WinUSB / libusbK).
+        // The text comes from the localized KROYDRIVERWARNING property, with {device} and {driver}.
+        [CustomAction]
+        public static ActionResult CheckCutterDriver(Session session)
+        {
+            try
+            {
+                foreach (string pid in new[] { "113A", "113F" })   // Portrait 3, Portrait 4
+                {
+                    string device = @"VID_0B4D&PID_" + pid;
+                    using (var key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Enum\USB\" + device))
+                    {
+                        if (key == null) continue;
+                        foreach (string instance in key.GetSubKeyNames())
+                        {
+                            using (var inst = key.OpenSubKey(instance))
+                            {
+                                var service = inst == null ? null : inst.GetValue("Service") as string;
+                                if (string.IsNullOrEmpty(service) ||
+                                    string.Equals(service, "usbprint", StringComparison.OrdinalIgnoreCase)) continue;
+                                session.Log("Kroy: cutter " + device + " uses driver " + service);
+                                string text = (session["KROYDRIVERWARNING"] ?? "")
+                                    .Replace("{device}", device).Replace("{driver}", service);
+                                var record = new Record(0);
+                                record.FormatString = text;
+                                session.Message(InstallMessage.Warning | (InstallMessage)MessageButtons.OK
+                                                | (InstallMessage)MessageIcon.Information, record);
+                                return ActionResult.Success;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                session.Log("Kroy: driver check failed: " + e);
+            }
+            return ActionResult.Success;
+        }
+
         static string Clean(string path)
         {
             if (string.IsNullOrEmpty(path)) return "";

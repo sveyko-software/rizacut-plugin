@@ -41,89 +41,92 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           # MSI versions are numbers only: 0.2.0.<run>
           "msiversion=$base.$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_OUTPUT
-      - name: Find or install Inno Setup
-        id: iscc
+      - name: Build MSI (English + Ukrainian) and the .exe wrapper
         shell: pwsh
         run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup -y --no-progress | Out-Host
-          }
-          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
-          "path=$iscc" >> $env:GITHUB_OUTPUT
-      - name: Build installer
-        shell: pwsh
-        run: '& "${{ steps.iscc.outputs.path }}" /DAppVersion=${{ steps.ver.outputs.version }} installer\kroy.iss'
-      - name: Build MSI
-        shell: pwsh
-        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = "${{ steps.ver.outputs.version }}"
+          $mv = "${{ steps.ver.outputs.msiversion }}"
           dotnet build installer/msi/KroyCA/KroyCA.csproj -c Release | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "custom action build failed" }
           $ca = (Get-ChildItem installer/msi/KroyCA/bin/Release -Recurse -Filter 'KroyCA.CA.dll')[0].FullName
           dotnet tool install --global wix --version 5.0.2 | Out-Host
+          wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Bal.wixext/5.0.2 | Out-Host
           python tools/make_wxs.py
-          wix build installer/msi/Kroy.wxs installer/msi/files.wxs -arch x64 `
-            -d Version=${{ steps.ver.outputs.msiversion }} -d CADll=$ca `
-            -o dist/Kroy-Setup-${{ steps.ver.outputs.version }}.msi
-          if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
+          New-Item -ItemType Directory -Force build, dist | Out-Null
+          foreach ($c in 'en-US', 'uk-UA') {
+            wix build installer/msi/Kroy.wxs installer/msi/files.wxs -arch x64 -ext WixToolset.UI.wixext `
+              -culture $c -loc installer/msi/kroy.$c.wxl -d Version=$mv -d CADll=$ca -o build/kroy-$c.msi
+            if ($LASTEXITCODE -ne 0) { throw "wix build $c failed" }
+          }
+          # One MSI: English, with the Ukrainian screens embedded as language transform 1058.
+          wix msi transform -t language -o build/uk.mst build/kroy-en-US.msi build/kroy-uk-UA.msi
+          if ($LASTEXITCODE -ne 0) { throw "transform failed" }
+          $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter WiSubStg.vbs |
+                 Where-Object { $_.FullName -match '\\x86\\' } | Select-Object -Last 1
+          if (-not $kit) { throw "WiSubStg.vbs not found" }
+          $msi = "dist/Kroy-Setup-$v.msi"
+          Copy-Item build/kroy-en-US.msi $msi
+          cscript //nologo $kit.FullName $msi build/uk.mst 1058 | Out-Host
+          cscript //nologo (Join-Path $kit.DirectoryName 'WiLangId.vbs') $msi Package 1033,1058 | Out-Host
+          Copy-Item build/kroy-uk-UA.msi "dist/Kroy-Setup-$v-uk.msi"
+          wix build installer/msi/Bundle.wxs -ext WixToolset.Bal.wixext -arch x64 `
+            -d Version=$mv -d MsiPath=$msi -o "dist/Kroy-Setup-$v.exe"
+          if ($LASTEXITCODE -ne 0) { throw "bundle build failed" }
           Remove-Item dist/*.wixpdb -ErrorAction SilentlyContinue
+          Get-ChildItem dist | Out-Host
       - name: Smoke test the MSI
         shell: pwsh
         run: |
-          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi')[0].FullName
+          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi' | Where-Object Name -notlike '*-uk.msi')[0].FullName
           $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
           $fake = 'D:\Program Files\Inkscape'
+          function Install($argList, $log) {
+            $p = Start-Process msiexec -ArgumentList ($argList + @('/qn', '/l*v', $log)) -Wait -PassThru
+            return $p.ExitCode
+          }
           if (Test-Path $fake) { Remove-Item $fake -Recurse -Force }
           if (Test-Path $target) { Remove-Item $target -Recurse -Force }
           # 1. No Inkscape: must install nothing.
-          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'msi1.log' -Wait -PassThru
-          if ($p.ExitCode -eq 0) { throw "MSI installed without Inkscape" }
+          if ((Install @('/i', "`"$msi`"") 'msi1.log') -eq 0) { throw "MSI installed without Inkscape" }
           if (Test-Path $target) { throw "MSI left files without Inkscape" }
-          Select-String -Path msi1.log -Pattern 'Kroy:|FindInkscape|Return value 3|SFXCA|Exception' | Out-Host
-          # 2. Fake Inkscape on D:, install, check, uninstall.
+          Select-String -Path msi1.log -Pattern 'Kroy:' | Out-Host
+          # 2. Fake Inkscape on D:, install with the Ukrainian transform, check, uninstall.
           New-Item -ItemType Directory -Force "$fake\bin" | Out-Null
           New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
-          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'msi2.log' -Wait -PassThru
-          if ($p.ExitCode -ne 0) {
+          $code = Install @('/i', "`"$msi`"", 'TRANSFORMS=:1058') 'msi2.log'
+          if ($code -ne 0) {
             Select-String -Path msi2.log -Pattern 'Return value 3' -Context 25,3 | Out-Host
-            Select-String -Path msi2.log -Pattern 'Kroy:|SFXCA|Exception|Error \d{4}' | Out-Host
-            throw "MSI install failed: $($p.ExitCode)"
+            throw "MSI install failed: $code"
           }
-          Select-String -Path msi2.log -Pattern 'Kroy:' | Out-Host
+          Select-String -Path msi2.log -Pattern 'Kroy:|ProductLanguage = ' | Out-Host
           foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
             if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
           }
           New-Item -ItemType Directory -Force (Join-Path $target '__pycache__') | Out-Null
           New-Item -ItemType File -Force (Join-Path $target '__pycache__\kroy_send.cpython-312.pyc') | Out-Null
-          $p = Start-Process msiexec -ArgumentList '/x', "`"$msi`"", '/qn', '/l*v', 'msi3.log' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "MSI uninstall failed: $($p.ExitCode)" }
+          if ((Install @('/x', "`"$msi`"") 'msi3.log') -ne 0) { throw "MSI uninstall failed" }
           if (Test-Path $target) { Get-ChildItem $target -Recurse | Out-Host; throw "MSI uninstall left files" }
           Write-Host "MSI smoke test passed"
-      - name: Smoke test the installer
+      - name: Smoke test the .exe
         shell: pwsh
         run: |
-          $setup = (Get-ChildItem dist -Filter 'Kroy-Setup-*.exe')[0].FullName
+          $exe = (Get-ChildItem dist -Filter 'Kroy-Setup-*.exe')[0].FullName
           $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
-          if (Test-Path 'D:\Program Files\Inkscape') { Remove-Item 'D:\Program Files\Inkscape' -Recurse -Force }
-          if (Test-Path $target) { Remove-Item $target -Recurse -Force }
-          # 1. No Inkscape on the runner: must install nothing.
-          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-          if ($p.ExitCode -eq 0) { throw "Installer succeeded without Inkscape" }
-          if (Test-Path $target) { throw "Installer left files without Inkscape" }
-          # 2. Fake Inkscape on D: (not C:), then install and uninstall.
-          $fake = 'D:\Program Files\Inkscape\bin'
-          New-Item -ItemType Directory -Force $fake | Out-Null
-          New-Item -ItemType File -Force (Join-Path $fake 'inkscape.exe'), (Join-Path $fake 'python.exe') | Out-Null
-          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Install failed: $($p.ExitCode)" }
-          foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
-            if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
-          }
-          $uninst = (Get-ChildItem $target -Filter 'unins*.exe')[0].FullName
-          $p = Start-Process $uninst -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-          for ($i = 0; $i -lt 20 -and (Test-Path (Join-Path $target 'kroy_send.inx')); $i++) { Start-Sleep 1 }
-          if (Test-Path (Join-Path $target 'kroy_send.inx')) { throw "Uninstall left files" }
-          Write-Host "Installer smoke test passed"
+          $fake = 'D:\Program Files\Inkscape'
+          if (Test-Path $fake) { Remove-Item $fake -Recurse -Force }
+          $p = Start-Process $exe -ArgumentList '/quiet', '/log', 'exe1.log' -Wait -PassThru
+          if ($p.ExitCode -eq 0) { throw ".exe installed without Inkscape" }
+          if (Test-Path $target) { throw ".exe left files without Inkscape" }
+          New-Item -ItemType Directory -Force "$fake\bin" | Out-Null
+          New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
+          $p = Start-Process $exe -ArgumentList '/quiet', '/log', 'exe2.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content exe2.log -Tail 60 | Out-Host; throw ".exe install failed: $($p.ExitCode)" }
+          if (-not (Test-Path (Join-Path $target 'kroy_send.inx'))) { throw ".exe did not install" }
+          $p = Start-Process $exe -ArgumentList '/uninstall', '/quiet', '/log', 'exe3.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw ".exe uninstall failed: $($p.ExitCode)" }
+          if (Test-Path (Join-Path $target 'kroy_send.inx')) { throw ".exe uninstall left files" }
+          Write-Host ".exe smoke test passed"
       - uses: actions/upload-artifact@v4
         with:
           name: Kroy-Setup-${{ steps.ver.outputs.version }}

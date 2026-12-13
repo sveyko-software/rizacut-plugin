@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kroy-Setup.exe: a thin wrapper around the MSI (WiX Burn). It shows the MSI's
+  own screens, so the .exe and the .msi look and behave the same. It picks the
+  Ukrainian screens on a Ukrainian Windows (embedded language transform 1058).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="Kroy - Inkscape extension for Silhouette cutters"
+          Version="$(Version)"
+          Manufacturer="Valeriy Sveyko"
+          UpgradeCode="{4A9D2E61-7C3B-4F58-B0E2-91D6A8C5F724}"
+          AboutUrl="https://github.com/vsveyko/cutter-plugin">
+    <BootstrapperApplication>
+      <bal:WixInternalUIBootstrapperApplication />
+    </BootstrapperApplication>
+    <Variable Name="KroyTransforms" Value="" Type="string" />
+    <SetVariable Id="SetUkrainian" Variable="KroyTransforms" Value=":1058" Type="string"
+                 Condition="UserUILanguageID = 1058" />
+    <Chain>
+      <MsiPackage SourceFile="$(MsiPath)" bal:PrimaryPackageType="default">
+        <MsiProperty Name="TRANSFORMS" Value="[KroyTransforms]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>

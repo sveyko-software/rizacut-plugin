@@ -6,16 +6,18 @@
 
   Build: see .github/workflows/build.yml (tools/make_wxs.py writes files.wxs).
 -->
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="Kroy - Inkscape extension for Silhouette cutters"
            Manufacturer="Valeriy Sveyko"
            Version="$(Version)"
            UpgradeCode="{B3E0C7A2-5D41-4F86-9C2B-7A1E64D0F315}"
            Scope="perUser"
-           Language="1033">
+           Language="!(loc.ProductLanguage)"
+           Codepage="1251">
     <SummaryInformation Description="Kroy: cut Inkscape drawings on Silhouette Portrait cutters" />
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-                  DowngradeErrorMessage="A newer version of Kroy is already installed." />
+                  DowngradeErrorMessage="!(loc.Downgrade)" />
     <MediaTemplate EmbedCab="yes" />
 
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/vsveyko/cutter-plugin" />
@@ -27,12 +29,16 @@
     <InstallUISequence>
       <Custom Action="FindInkscape" Before="LaunchConditions" Condition="NOT Installed" />
     </InstallUISequence>
+    <CustomAction Id="CheckCutterDriver" BinaryRef="KroyCA" DllEntry="CheckCutterDriver"
+                  Execute="immediate" Return="ignore" />
+    <Property Id="KROYDRIVERWARNING" Value="!(loc.DriverWarning)" />
     <InstallExecuteSequence>
       <Custom Action="FindInkscape" Before="LaunchConditions" Condition="NOT Installed" />
+      <Custom Action="CheckCutterDriver" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 5" />
     </InstallExecuteSequence>
 
     <Launch Condition="Installed OR INKSCAPEDIR"
-            Message="Inkscape was not found on this computer, so nothing was installed. Kroy is an Inkscape extension: install Inkscape 1.2 or newer from https://inkscape.org first, then run this installer again." />
+            Message="!(loc.InkscapeMissing)" />
 
     <StandardDirectory Id="AppDataFolder">
       <Directory Id="d_inkscape" Name="inkscape">
@@ -41,6 +47,34 @@
         </Directory>
       </Directory>
     </StandardDirectory>
+
+    <!-- Wizard: Welcome > Ready to install > Progress > Finished (no license page,
+         no folder choice: the folder is fixed by Inkscape). -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="!(loc.ExitText)" />
+    <UI Id="KroyUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="WelcomeDlg" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="1" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed" />
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
 
     <Feature Id="Main" Title="Kroy">
       <ComponentGroupRef Id="KroyFiles" />
