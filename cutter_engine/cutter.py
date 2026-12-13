@@ -159,26 +159,33 @@ class Cutter:
         passes = max(1, settings.passes)
         self._send_job(gpgl.path_commands(paths) * passes, paths, return_to_start, progress)
 
-    def cut_with_forces(self, groups: Sequence[Tuple[Sequence[Path], int]], settings: CutSettings,
+    def cut_with_forces(self, groups: Sequence[tuple], settings: CutSettings,
                         media_length_mm: Optional[float] = None,
                         progress: Optional[Callable[[int], None]] = None) -> None:
         """Cut several groups of paths in one job, each with its own force.
 
         Used for calibration: one setup, then the force changes between groups,
-        so the mat is not re-initialized in between.
+        so the mat is not re-initialized in between. A group is (paths, force) or
+        (paths, force, depth); a depth changes the AutoBlade depth before it.
         """
+        groups = [tuple(g) + (None,) * (3 - len(g)) for g in groups]
         if media_length_mm is None:
             media_length_mm = self.profile.mat_length_mm
-        groups = [([p for p in g if len(p) >= 2], f) for g, f in groups]
+        groups = [([p for p in g if len(p) >= 2], f, d) for g, f, d in groups]
         if not settings.pen:
-            groups = [(add_overcut(g, settings.overcut_mm), f) for g, f in groups]
-        all_paths = [p for g, _ in groups for p in g]
+            groups = [(add_overcut(g, settings.overcut_mm), f, d) for g, f, d in groups]
+        all_paths = [p for g, _, _ in groups for p in g]
         if not all_paths:
             raise CutterError(_("Nothing to cut."))
         self.check_bounds(all_paths, media_length_mm)
         self.setup(settings, media_length_mm)
         commands: List[str] = []
-        for paths, force in groups:
+        current_depth = settings.depth
+        for paths, force, depth in groups:
+            if (depth is not None and depth != current_depth and not settings.pen
+                    and self.profile.autoblade):
+                commands += gpgl.depth_commands(depth)
+                current_depth = depth
             commands.append(gpgl.force_command(force))
             commands += gpgl.path_commands(paths) * max(1, settings.passes)
         self._send_job(commands, all_paths, False, progress)

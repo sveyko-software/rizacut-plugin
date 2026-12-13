@@ -67,13 +67,21 @@ def _settings_from_args(args):
 def cmd_calibrate(args) -> int:
     """Cut one small square per force, left to right, to find the right force."""
     settings = _settings_from_args(args)
-    forces = ([int(f) for f in args.forces.split(",")] if args.forces
-              else calibration_forces(settings.force))
-    groups = calibration_squares(forces, x_mm=args.x, y_mm=args.y)
-    _say("Material: %s (speed %d, depth %s, passes %d)" % (
-        PRESETS[args.material][0], settings.speed, settings.depth, settings.passes))
-    for i, f in enumerate(forces, 1):
-        _say("  square %d (from the left): force %d" % (i, f))
+    if args.steps:
+        # "depth:force,depth:force,..."
+        steps = [tuple(int(v) for v in s.split(":")) for s in args.steps.split(",")]
+        depths = [d for d, _ in steps]
+        forces = [f for _, f in steps]
+    else:
+        forces = ([int(f) for f in args.forces.split(",")] if args.forces
+                  else calibration_forces(settings.force))
+        depths = [settings.depth] * len(forces)
+    squares = calibration_squares(forces, x_mm=args.x, y_mm=args.y)
+    groups = [(paths, f, d) for (paths, f), d in zip(squares, depths)]
+    _say("Material: %s (speed %d, passes %d)" % (
+        PRESETS[args.material][0], settings.speed, settings.passes))
+    for i, (f, d) in enumerate(zip(forces, depths), 1):
+        _say("  square %d (from the left): blade depth %s, force %d" % (i, d, f))
     if args.dry_run:
         fake = FakeTransport()
         Cutter(fake, PORTRAIT_3, notify=_say, poll_interval_s=0).cut_with_forces(groups, settings)
@@ -176,6 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
     k = sub.add_parser("calibrate", help="cut 5 small squares with increasing force")
     k.add_argument("--material", default="oracal-651", choices=list(PRESETS))
     k.add_argument("--forces", help="comma-separated forces (default: preset force -4..+4)")
+    k.add_argument("--steps", help="depth:force per square, e.g. 2:10,2:18,3:10,3:18,4:18")
     k.add_argument("--force", type=int, help="centre force (default: the preset's)")
     k.add_argument("--speed", type=int)
     k.add_argument("--depth", type=int)

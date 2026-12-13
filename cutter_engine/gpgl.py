@@ -117,6 +117,11 @@ def force_command(force: int) -> str:
     return "FX%d,1" % max(1, min(33, int(force)))
 
 
+def depth_commands(depth: int) -> List[str]:
+    """Change the AutoBlade depth mid-job: reset, then tap to the depth (SangalaStudio)."""
+    return ["FY1", "TF%d,1" % max(1, min(10, int(depth)))]
+
+
 def end_commands(return_to_start: bool, max_y_mm: float) -> List[str]:
     if return_to_start:
         return ["L0", "\\0,0", "M0,0", "J0", "FN0", "TB50,0"]

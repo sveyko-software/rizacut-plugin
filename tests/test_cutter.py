@@ -110,3 +110,15 @@ class OvercutInCutTests(unittest.TestCase):
         fake, c = make()
         c.cut([sq], CutSettings(force=10, speed=8, depth=None, pen=True, overcut_mm=1.0))
         self.assertNotIn(b"D200,220\x03", fake.all_bytes)
+
+
+class DepthStepTests(unittest.TestCase):
+    def test_depth_changes_between_squares(self):
+        from cutter_engine.shapes import calibration_squares
+        fake, c = make()
+        sq = calibration_squares([10, 18, 18])
+        groups = [(sq[0][0], 10, 2), (sq[1][0], 18, 2), (sq[2][0], 18, 3)]
+        c.cut_with_forces(groups, gpgl.CutSettings(force=10, speed=5, depth=1))
+        stream = fake.all_bytes
+        self.assertEqual(stream.count(b"FY1\x03"), 2)          # 1 -> 2, 2 -> 3
+        self.assertLess(stream.index(b"TF2,1\x03"), stream.index(b"TF3,1\x03"))
