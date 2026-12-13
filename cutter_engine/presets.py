@@ -17,6 +17,8 @@ PRESETS = OrderedDict([
     ("sticker-paper", (N_("Sticker paper (kiss cut)"), CutSettings(force=6, speed=3, depth=2))),
     ("oracal-651", (N_("Oracal 651 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
     ("oracal-641", (N_("Oracal 641 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
+    # ORAMASK 810 stencil film (~80 um, translucent). Starting values, to be calibrated.
+    ("oramask-810", (N_("Oracal/Oramask 810 stencil film (kiss cut)"), CutSettings(force=10, speed=5, depth=1))),
     ("pen", (N_("Pen (draw)"), CutSettings(force=12, speed=8, depth=None, pen=True))),
 ])
 

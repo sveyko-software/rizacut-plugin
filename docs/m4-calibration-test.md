@@ -1,8 +1,8 @@
-# M4 test: find the right force for Oracal vinyl (and paper)
+# M4 test: find the right force for Oracal 810 (and other materials)
 
 New in this build:
 
-- **Calibration cut.** It cuts 5 small squares of 10 mm in one run, left to
+- **Calibration cut.** It cuts 5 small squares of 7 mm in one run (about 5 x 1 cm in all), left to
   right, each with a little more force. Each square has a smaller square inside,
   which is cut first. You weed them and tell me which one is best. I then put
   that force into the preset.
@@ -11,14 +11,17 @@ New in this build:
   the Advanced tab ("Overcut for closed shapes", 0 = off). It is never used with
   the pen.
 
-## Oracal test
+## Oracal 810 test (uses only a 6 x 2 cm piece)
 
 1. Install the new build from `D:\SoftDev\cutter-plugin\dist\` (the .exe or
    the .msi) and restart Inkscape.
-2. Stick a piece of Oracal 651, at least 9 x 3 cm, onto the mat at the top
-   left. Load the mat with the cutter's button.
+2. The squares are cut 10 to 57 mm right and 10 to 17 mm down from the mat's
+   top-left corner. Stick the sheet so that this area is covered: a 6 x 2 cm
+   piece at the top-left corner is enough. If the sheet sits elsewhere, set
+   "Move right / Move down" on the Cut tab, which moves the squares. Load the
+   mat with the cutter's button.
 3. In Inkscape: Extensions > Kroy > Send to Cutter.
-   - On the **Cut** tab, set the material to "Oracal 651 vinyl (kiss cut)".
+   - On the **Cut** tab, set the material to "Oracal/Oramask 810 stencil film (kiss cut)".
    - On the **Cutter** tab, choose "Find the right force", then click Apply.
 4. Inkscape lists the force of each square (by default 6, 8, 10, 12 and 14).
    Unload the mat and weed each square: peel off the frame around it, then
@@ -33,8 +36,8 @@ New in this build:
 The same without Inkscape, from `D:\SoftDev\cutter-plugin\repo`:
 
 ```
-tools\cutter.cmd calibrate --material oracal-651
-tools\cutter.cmd calibrate --material oracal-651 --forces 4,6,8,10,12
+tools\cutter.cmd calibrate --material oramask-810
+tools\cutter.cmd calibrate --material oramask-810 --forces 4,6,8,10,12 --x 20 --y 5
 ```
 
 ## Paper (later)

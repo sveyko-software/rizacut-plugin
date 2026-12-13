@@ -38,7 +38,11 @@ msgstr ""
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:20
+#: extension/kroy_send.inx cutter_engine/presets.py:21
+msgid "Oracal/Oramask 810 stencil film (kiss cut)"
+msgstr ""
+
+#: extension/kroy_send.inx cutter_engine/presets.py:22
 msgid "Pen (draw)"
 msgstr ""
 
@@ -123,7 +127,7 @@ msgid "Cut a 20 mm test square (uses the Cut tab material)"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)"
+msgid "Find the right force: cut 5 small squares (about 5 x 1 cm in all), each a bit stronger (uses the Cut tab material and position)"
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -322,7 +326,7 @@ msgstr ""
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:332
+#: extension/kroy_send.py:333
 msgid "Square %d from the left: force %d"
 msgstr ""
 
@@ -330,6 +334,6 @@ msgstr ""
 msgid "Check only, nothing was sent."
 msgstr ""
 
-#: extension/kroy_send.py:333
+#: extension/kroy_send.py:334
 msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
 msgstr ""

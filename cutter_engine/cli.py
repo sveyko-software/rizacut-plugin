@@ -69,7 +69,7 @@ def cmd_calibrate(args) -> int:
     settings = _settings_from_args(args)
     forces = ([int(f) for f in args.forces.split(",")] if args.forces
               else calibration_forces(settings.force))
-    groups = calibration_squares(forces)
+    groups = calibration_squares(forces, x_mm=args.x, y_mm=args.y)
     _say("Material: %s (speed %d, depth %s, passes %d)" % (
         PRESETS[args.material][0], settings.speed, settings.depth, settings.passes))
     for i, f in enumerate(forces, 1):
@@ -180,6 +180,8 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("--speed", type=int)
     k.add_argument("--depth", type=int)
     k.add_argument("--passes", type=int)
+    k.add_argument("--x", type=float, default=0.0, help="move right by this many mm")
+    k.add_argument("--y", type=float, default=0.0, help="move down by this many mm")
     k.add_argument("--yes", action="store_true", help="do not ask before cutting")
     k.add_argument("--dry-run", action="store_true", help="do not touch the cutter")
     k.set_defaults(func=cmd_calibrate)

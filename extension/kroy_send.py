@@ -328,7 +328,8 @@ class SendToCutter(inkex.EffectExtension):
             elif action == "calibrate":
                 settings = self.settings()
                 forces = calibration_forces(settings.force)
-                cutter.cut_with_forces(calibration_squares(forces), settings)
+                cutter.cut_with_forces(calibration_squares(
+                    forces, x_mm=self.options.x_offset, y_mm=self.options.y_offset), settings)
                 lines = [_("Square %d from the left: force %d") % (i, f) for i, f in enumerate(forces, 1)]
                 self.msg(_("Calibration cut done. Weed each square: the best one cuts the material "
                            "cleanly without cutting into the backing. Then set that force on the "

@@ -40,7 +40,11 @@ msgstr "Вініл Oracal 651 (надріз)"
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr "Вініл Oracal 641 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:20
+#: extension/kroy_send.inx cutter_engine/presets.py:21
+msgid "Oracal/Oramask 810 stencil film (kiss cut)"
+msgstr "Трафаретна плівка Oracal/Oramask 810 (надріз)"
+
+#: extension/kroy_send.inx cutter_engine/presets.py:22
 msgid "Pen (draw)"
 msgstr "Ручка (малювання)"
 
@@ -125,8 +129,8 @@ msgid "Cut a 20 mm test square (uses the Cut tab material)"
 msgstr "Вирізати тестовий квадрат 20 мм (матеріал з вкладки «Різання»)"
 
 #: extension/kroy_send.inx
-msgid "Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)"
-msgstr "Підібрати тиск: вирізати 5 маленьких квадратів, кожен трохи сильніше (матеріал з вкладки «Різання»)"
+msgid "Find the right force: cut 5 small squares (about 5 x 1 cm in all), each a bit stronger (uses the Cut tab material and position)"
+msgstr "Підібрати тиск: вирізати 5 маленьких квадратів (разом приблизно 5 x 1 см), кожен трохи сильніше (матеріал і розташування з вкладки «Різання»)"
 
 #: extension/kroy_send.inx
 msgid "To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter."
@@ -328,7 +332,7 @@ msgstr "Готово."
 msgid "Test cut done: a 20 mm square with a triangle, 10 mm from the mat corner."
 msgstr "Тестове різання виконано: квадрат 20 мм з трикутником, 10 мм від кута килимка."
 
-#: extension/kroy_send.py:332
+#: extension/kroy_send.py:333
 msgid "Square %d from the left: force %d"
 msgstr "Квадрат %d зліва: тиск %d"
 
@@ -336,6 +340,6 @@ msgstr "Квадрат %d зліва: тиск %d"
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
 
-#: extension/kroy_send.py:333
+#: extension/kroy_send.py:334
 msgid "Calibration cut done. Weed each square: the best one cuts the material cleanly without cutting into the backing. Then set that force on the Advanced tab (Use these settings)."
 msgstr "Калібрувальне різання виконано. Виберіть зайве з кожного квадрата: найкращий той, де матеріал прорізаний чисто, а підкладка не прорізана. Потім задайте цей тиск на вкладці «Додатково» («Використовувати ці параметри»)."

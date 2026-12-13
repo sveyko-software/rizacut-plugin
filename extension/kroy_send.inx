@@ -10,6 +10,7 @@
         <option value="sticker-paper">Sticker paper (kiss cut)</option>
         <option value="oracal-651">Oracal 651 vinyl (kiss cut)</option>
         <option value="oracal-641">Oracal 641 vinyl (kiss cut)</option>
+        <option value="oramask-810">Oracal/Oramask 810 stencil film (kiss cut)</option>
         <option value="pen">Pen (draw)</option>
       </param>
       <param name="selection_only" type="bool" gui-text="Cut only the selected objects (when something is selected)">true</param>
@@ -37,7 +38,7 @@
       <param name="cutter_action" type="optiongroup" appearance="radio" gui-text="When you click Apply on this tab:">
         <option value="info">Show cutter information</option>
         <option value="test">Cut a 20 mm test square (uses the Cut tab material)</option>
-        <option value="calibrate">Find the right force: cut 5 small squares, each a bit stronger (uses the Cut tab material)</option>
+        <option value="calibrate">Find the right force: cut 5 small squares (about 5 x 1 cm in all), each a bit stronger (uses the Cut tab material and position)</option>
       </param>
       <label>To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter.</label>
       <label>Close Silhouette Studio before using the cutter from Inkscape.</label>

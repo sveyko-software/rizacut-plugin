@@ -7,14 +7,15 @@ from typing import List, Sequence, Tuple
 from .gpgl import Path
 
 
-def calibration_squares(forces: Sequence[int], size_mm: float = 10.0, gap_mm: float = 5.0,
-                        offset_mm: float = 10.0) -> List[Tuple[List[Path], int]]:
+def calibration_squares(forces: Sequence[int], size_mm: float = 7.0, gap_mm: float = 3.0,
+                        offset_mm: float = 10.0, x_mm: float = 0.0,
+                        y_mm: float = 0.0) -> List[Tuple[List[Path], int]]:
     """One small square per force, left to right, each with a smaller square inside
     (cut first), for testing which force cuts the material cleanly."""
     groups = []
     for i, force in enumerate(forces):
-        x = offset_mm + i * (size_mm + gap_mm)
-        y = offset_mm
+        x = offset_mm + x_mm + i * (size_mm + gap_mm)
+        y = offset_mm + y_mm
         m = size_mm * 0.3
         inner = [(x + m, y + m), (x + size_mm - m, y + m), (x + size_mm - m, y + size_mm - m),
                  (x + m, y + size_mm - m), (x + m, y + m)]
