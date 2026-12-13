@@ -23,6 +23,7 @@ Prior art: [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouett
 ## Repository layout
 
 - `cutter_engine/` - the cutting engine (Python standard library only, no Inkscape dependency)
+- `tools/` - `cutter.cmd`, runs the engine's test tool with Inkscape's Python
 - `tests/` - automated tests, run with `python -m unittest discover -s tests -t .`
 - `docs/` - plan and test instructions ([hardware test](docs/m1-hardware-test.md))
 
