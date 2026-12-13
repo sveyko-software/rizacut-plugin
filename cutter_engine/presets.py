@@ -18,8 +18,9 @@ PRESETS = OrderedDict([
     ("oracal-651", (N_("Oracal 651 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
     ("oracal-641", (N_("Oracal 641 vinyl (kiss cut)"), CutSettings(force=10, speed=8, depth=1))),
     # ORAMASK 810 stencil film (~80 um). Calibrated on a Portrait 3 (Dec 13, 2026):
-    # depth 4, force 10, speed 3 cuts cleanly, barely marking the backing.
-    ("oramask-810", (N_("Oracal/Oramask 810 stencil film (kiss cut)"), CutSettings(force=10, speed=3, depth=4))),
+    # depth 3 (or 4), force 6, speed 3 cuts the film cleanly without marking the backing.
+    # Depth 1 does not cut through at any force; depth matters more than force.
+    ("oramask-810", (N_("Oracal/Oramask 810 stencil film (kiss cut)"), CutSettings(force=6, speed=3, depth=3))),
     ("pen", (N_("Pen (draw)"), CutSettings(force=12, speed=8, depth=None, pen=True))),
 ])
 
