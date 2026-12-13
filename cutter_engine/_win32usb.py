@@ -137,6 +137,10 @@ class UsbPrintTransport(Transport):
             raise TransportError(_("Could not open the cutter (Windows error %d).") % err)
         self._h = h
         self._event = kernel32.CreateEventW(None, True, False, None)
+        if not self._event:
+            err = ctypes.get_last_error()
+            self.close()
+            raise TransportError(_("Could not open the cutter (Windows error %d).") % err)
 
     def _io(self, func, buf, size: int, timeout_s: float) -> int:
         ov = OVERLAPPED()
@@ -150,7 +154,10 @@ class UsbPrintTransport(Transport):
                 raise TransportError(_("USB I/O failed (Windows error %d).") % err)
             if kernel32.WaitForSingleObject(self._event, int(timeout_s * 1000)) != WAIT_OBJECT_0:
                 kernel32.CancelIoEx(self._h, ctypes.byref(ov))
-                kernel32.GetOverlappedResult(self._h, ctypes.byref(ov), ctypes.byref(done), True)
+                # The I/O may have finished just before the cancel: keep its result
+                # (otherwise a reply would be lost, or a sent chunk reported as not sent).
+                if kernel32.GetOverlappedResult(self._h, ctypes.byref(ov), ctypes.byref(done), True):
+                    return done.value
                 return -1
         if not kernel32.GetOverlappedResult(self._h, ctypes.byref(ov), ctypes.byref(done), True):
             err = ctypes.get_last_error()

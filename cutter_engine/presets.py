@@ -11,7 +11,7 @@ from .i18n import N_
 # it automatically; a manual (ratchet) blade must be turned to it by hand.
 #
 # Two sources:
-# - Calibrated on Valeriy's Portrait 3 (Dec 13, 2026) with a manual blade at 5:
+# - Calibrated on a Portrait 3 with a manual blade at 5:
 #   paper and ORAMASK 810.
 # - Not calibrated yet: Silhouette Studio's own material table for the Portrait
 #   (SPEC_S/condition*.csv, cutter class "portrait"; blade depth in mm x 10).

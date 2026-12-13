@@ -43,6 +43,36 @@ stop working, and you can switch back with Zadig if you need them.
 Close Silhouette Studio (including its tray icon) and other cutting programs,
 then try again.
 
+### "No mat is loaded"
+
+Put the material on the mat, push the mat gently against the rollers and press
+the cutter's load button, then click Apply again. Kroy stops at once instead
+of waiting, because Inkscape shows messages only after the extension ends.
+
+### "Point ... is outside the cutting area"
+
+Part of the drawing is beyond the cutting width (Portrait 3: 203 mm) or the
+mat length. Move the drawing onto the page, make it smaller, or change Move
+right / Move down on the Cut tab. Turn on the preview to see where it lands.
+
+### "Nothing to cut"
+
+Kroy cuts only objects with an outline (stroke). Give the shapes a stroke, or
+convert text to paths (Path > Object to Path). If "Cut only the selection" is
+on, check what is selected.
+
+### The cut is in the wrong place
+
+The top-left corner of the Inkscape page is the top-left corner of the mat.
+Check Move right / Move down on the Cut tab (Inkscape remembers them), and use
+the preview. Load the mat so its top-left corner lines up with the cutter's
+left guide.
+
+### The material is not cut through, or the backing is cut too
+
+Do a test cut (see the [user guide](user-guide.md#test-cut-check-or-tune-a-material)).
+With a manual blade, check that its dial is at the number Kroy shows.
+
 ### The mat does not come out
 
 Press the cutter's own unload button. Kroy can't eject the mat: the cutter
@@ -92,6 +122,38 @@ Silhouette Studio з цим драйвером теж працює. Перест
 
 Закрийте Silhouette Studio (разом зі значком біля годинника) та інші програми
 для різання і спробуйте ще раз.
+
+### «Килимок не завантажено»
+
+Покладіть матеріал на килимок, легенько притисніть килимок до роликів,
+натисніть кнопку завантаження на плотері й знову натисніть «Застосувати». Kroy
+зупиняється одразу, а не чекає, бо Inkscape показує повідомлення лише після
+завершення розширення.
+
+### «Точка ... поза зоною різання»
+
+Частина малюнка виходить за ширину різання (Portrait 3: 203 мм) або за довжину
+килимка. Перемістіть малюнок на сторінку, зменште його або змініть «Зсунути
+праворуч» / «Зсунути вниз» на вкладці «Різання». Увімкніть попередній перегляд,
+щоб побачити, де він опиниться.
+
+### «Нема чого різати»
+
+Kroy вирізає лише об'єкти з контуром (обведенням). Додайте фігурам обведення
+або перетворіть текст на контури (Контур > Об'єкт у контур). Якщо увімкнено
+«Вирізати лише виділене», перевірте, що виділено.
+
+### Різ не в тому місці
+
+Верхній лівий кут сторінки Inkscape — це верхній лівий кут килимка. Перевірте
+«Зсунути праворуч» / «Зсунути вниз» на вкладці «Різання» (Inkscape їх
+запам'ятовує) і скористайтеся попереднім переглядом. Вкладайте килимок так,
+щоб його верхній лівий кут був біля лівої напрямної плотера.
+
+### Матеріал не прорізається або прорізається й підкладка
+
+Зробіть тестове різання (див. [посібник користувача](user-guide.md#тестове-різання-перевірити-або-підібрати-матеріал)).
+Для ручного леза перевірте, що коліщатко стоїть на числі, яке показує Kroy.
 
 ### Килимок не виходить
 

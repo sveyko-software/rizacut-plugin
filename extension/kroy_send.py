@@ -137,6 +137,18 @@ def candidate_elements(svg, selection_only: bool):
             yield node
 
 
+def page_origin_uu(svg):
+    """Top-left corner of the page in user units: the viewBox's min-x and min-y.
+
+    Most Inkscape documents have "0 0", but drawings from other programs may not,
+    and then everything would land that far from the mat corner."""
+    try:
+        vb = svg.get_viewbox()
+        return float(vb[0]), float(vb[1])
+    except Exception:
+        return 0.0, 0.0
+
+
 def uu_per_mm(svg) -> float:
     if hasattr(svg, "viewport_to_unit"):
         return svg.viewport_to_unit("1mm")
@@ -147,6 +159,7 @@ def collect_paths(svg, selection_only: bool = True, tolerance_mm: float = 0.05):
     """Return (paths in mm, report). Paths are polylines in document coordinates."""
     report = CollectReport()
     scale = uu_per_mm(svg)
+    ox, oy = page_origin_uu(svg)
     tol_uu = max(tolerance_mm, 0.005) * scale
     paths = []
     for el in candidate_elements(svg, selection_only):
@@ -178,7 +191,7 @@ def collect_paths(svg, selection_only: bool = True, tolerance_mm: float = 0.05):
         bezier.cspsubdiv(csp, tol_uu)
         added = False
         for sub in csp:
-            pts = [(seg[1][0] / scale, seg[1][1] / scale) for seg in sub]
+            pts = [((seg[1][0] - ox) / scale, (seg[1][1] - oy) / scale) for seg in sub]
             if len(pts) >= 2:
                 paths.append(pts)
                 added = True
@@ -237,13 +250,20 @@ class SendToCutter(inkex.EffectExtension):
             except Exception:
                 return None
 
+    def material(self) -> str:
+        """The chosen material. Inkscape replays remembered dialog values, so a
+        material removed or renamed in a later version must not crash the cut."""
+        name = (self.options.material or "").strip('"')
+        return name if name in PRESETS else "paper"
+
     def settings(self) -> CutSettings:
+        base = get_preset(self.material())
         if self.options.custom:
             depth = self.options.depth if self.options.depth > 0 else None
+            # Keep pen mode: a pen must not get the blade offset or the overcut.
             return CutSettings(force=self.options.force, speed=self.options.speed,
-                               depth=depth, passes=self.options.passes,
-                               overcut_mm=self.options.overcut)
-        base = get_preset(self.options.material)
+                               depth=None if base.pen else depth, pen=base.pen,
+                               passes=self.options.passes, overcut_mm=self.options.overcut)
         return CutSettings(force=base.force, speed=base.speed, depth=base.depth,
                            pen=base.pen, passes=max(base.passes, 1),
                            overcut_mm=self.options.overcut)
@@ -303,7 +323,7 @@ class SendToCutter(inkex.EffectExtension):
                  "\n" + UNLOAD_HINT())
 
     def _settings_text(self, s: CutSettings) -> str:
-        name = _("custom") if self.options.custom else _(PRESETS[self.options.material][0])
+        name = _("custom") if self.options.custom else _(PRESETS[self.material()][0])
         text = _("Settings: %s (blade %s, force %d, speed %d, passes %d).") % (
             name, _("keep") if s.depth is None else s.depth, s.force, s.speed, s.passes)
         if s.depth is not None and not s.pen:

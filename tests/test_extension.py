@@ -184,6 +184,24 @@ class ExtensionTests(unittest.TestCase):
         _, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
         self.assertIn("поза зоною різання", err)
 
+    def test_viewbox_origin_is_the_page_corner(self):
+        svg = inkex.load_svg(data("sample_viewbox.svg")).getroot()
+        paths, _ = kroy_send.collect_paths(svg, selection_only=False)
+        self.assertEqual([tuple(round(c, 3) for c in pt) for pt in paths[0]][0], (10, 10))
+
+    def test_pen_stays_a_pen_with_custom_settings(self):
+        fake, _, _ = self.run_ext("--tab=cut", "--material=pen", "--custom=true",
+                                  "--force=5", "--depth=5", "--show_preview=false")
+        stream = fake.all_bytes
+        self.assertIn(b"FC0,1,1\x03FE0,1\x03FF0,0,1", stream)   # no blade offset
+        self.assertNotIn(b"TF", stream)
+        self.assertNotIn(b"FC18,1,1", stream)
+
+    def test_unknown_material_falls_back_to_paper(self):
+        # Inkscape replays a remembered material even after it was renamed.
+        fake, err, _ = self.run_ext("--tab=cut", "--material=old-name", "--show_preview=false")
+        self.assertIn(b"FX6,1\x03", fake.all_bytes)
+        self.assertNotIn("Traceback", err)
 
 if __name__ == "__main__":
     unittest.main()

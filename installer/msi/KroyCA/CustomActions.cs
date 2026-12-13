@@ -1,5 +1,5 @@
 // MSI custom action: find Inkscape 1.x on any drive and set INKSCAPEDIR.
-// Same search as installer/kroy.iss: uninstall keys, App Paths, then
+// Same search as tools/inkscape-common.ps1: uninstall keys, App Paths, then
 // "Program Files\Inkscape" on every fixed drive. Never fails the install
 // itself; the launch condition in Kroy.wxs decides.
 using System;
@@ -35,51 +35,6 @@ namespace KroyCA
             catch (Exception e)
             {
                 session.Log("Kroy: Inkscape search failed: " + e);
-            }
-            return ActionResult.Success;
-        }
-
-        // Early M3 test builds were made with Inno Setup (AppId below, per-user). If one is
-        // still installed, run its uninstaller silently, so Apps & Features shows Kroy once.
-        // Inno's uninstaller restarts itself from a temp copy, so wait for its key to go.
-        const string InnoKey = Uninstall + @"\{6F1C3B52-9E4A-4C7B-A1D5-3B8E2F0C7A41}_is1";
-
-        [CustomAction]
-        public static ActionResult RemoveInnoSetupKroy(Session session)
-        {
-            try
-            {
-                string exe;
-                using (var key = Registry.CurrentUser.OpenSubKey(InnoKey))
-                {
-                    if (key == null) return ActionResult.Success;
-                    exe = Clean(key.GetValue("UninstallString") as string);
-                }
-                if (string.IsNullOrEmpty(exe) || !File.Exists(exe))
-                {
-                    session.Log("Kroy: old Inno Setup entry without uninstaller, removing the entry");
-                    Registry.CurrentUser.DeleteSubKeyTree(InnoKey, false);
-                    return ActionResult.Success;
-                }
-                session.Log("Kroy: removing old Inno Setup install: " + exe);
-                var psi = new System.Diagnostics.ProcessStartInfo(exe, "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART")
-                {
-                    UseShellExecute = false,
-                };
-                using (var p = System.Diagnostics.Process.Start(psi)) { p.WaitForExit(60000); }
-                for (int i = 0; i < 120; i++)
-                {
-                    using (var key = Registry.CurrentUser.OpenSubKey(InnoKey))
-                    {
-                        if (key == null) { session.Log("Kroy: old install removed"); return ActionResult.Success; }
-                    }
-                    System.Threading.Thread.Sleep(500);
-                }
-                session.Log("Kroy: old Inno Setup install still registered after 60 s");
-            }
-            catch (Exception e)
-            {
-                session.Log("Kroy: removing the old install failed: " + e);
             }
             return ActionResult.Success;
         }

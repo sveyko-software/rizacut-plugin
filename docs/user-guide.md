@@ -4,13 +4,20 @@
 
 ## English
 
-Kroy cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter.
+Kroy cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter
+(the Portrait 3 is tested; the Portrait 4 is not yet).
 
 ### Install
 
-1. Install Inkscape 1.x first.
-2. Run `Kroy-Setup-<version>.exe` (or the `.msi`). No administrator rights are needed.
+1. Install Inkscape 1.2 or newer first, with its normal installer.
+2. Download `Kroy-Setup-<version>.msi` (or the `.exe`) from the
+   [Releases](https://github.com/vsveyko/cutter-plugin/releases) page and run
+   it. No administrator rights are needed. If Inkscape isn't found, the
+   installer says so and installs nothing.
 3. Restart Inkscape. Kroy is under **Extensions > Kroy > Send to Cutter**.
+
+To update, run the newer installer. To remove Kroy, open Windows **Settings >
+Apps**, find "Kroy" and choose Uninstall.
 
 If the cutter is not found, see [troubleshooting](troubleshooting.md).
 
@@ -29,6 +36,35 @@ If the cutter is not found, see [troubleshooting](troubleshooting.md).
 **Manual blade:** after the cut, Kroy says which number to turn the blade to (for
 example "turn it to 5"). Turn the blade's dial before you cut. An AutoBlade is
 set automatically.
+
+### What is cut, and where
+
+- The top-left corner of the Inkscape page is the top-left corner of the mat.
+  **Move right** and **Move down** on the Cut tab shift the whole cut.
+- Only objects with an outline (stroke) are cut, along the middle of the
+  outline. Hidden objects are skipped. The message after the cut lists what was
+  skipped and why.
+- Text must be converted to paths, and clones unlinked (Edit > Clone > Unlink
+  Clone), or they are skipped.
+- Holes and inner shapes are cut before the shapes around them, so the piece
+  stays in place.
+- If part of the drawing is outside the cutting area, nothing is cut and Kroy
+  says which point is outside.
+
+### Options on the Cut tab
+
+- **Cut only the selection (if any):** with nothing selected, the whole drawing
+  is cut.
+- **Show a preview before cutting:** opens a window with the mat, the cut lines
+  in order and the moves. Click **Cut now** or **Cancel**.
+- **Preview only, do not cut:** shows the preview and sends nothing.
+- **Pen (draw)** material: draws with a Silhouette pen in the tool holder
+  instead of cutting.
+
+The **Advanced** tab sets your own force, speed, blade and passes (tick "Use
+these settings"), the overcut for closed shapes and the curve accuracy. The
+**Cutter** tab shows the cutter's model, firmware and status, and runs the test
+cut below.
 
 ### Materials
 
@@ -71,13 +107,20 @@ that value.
 
 ## Українська
 
-Kroy вирізає малюнки з Inkscape на плотерах Silhouette Portrait 3 і Portrait 4.
+Kroy вирізає малюнки з Inkscape на плотерах Silhouette Portrait 3 і Portrait 4
+(Portrait 3 перевірено, Portrait 4 ще ні).
 
 ### Встановлення
 
-1. Спершу встановіть Inkscape 1.x.
-2. Запустіть `Kroy-Setup-<версія>.exe` (або `.msi`). Права адміністратора не потрібні.
+1. Спершу встановіть Inkscape 1.2 або новіший звичайним інсталятором.
+2. Завантажте `Kroy-Setup-<версія>.msi` (або `.exe`) зі сторінки
+   [Releases](https://github.com/vsveyko/cutter-plugin/releases) і запустіть.
+   Права адміністратора не потрібні. Якщо Inkscape не знайдено, інсталятор
+   про це скаже і нічого не встановить.
 3. Перезапустіть Inkscape. Kroy знаходиться в меню **Розширення > Kroy > Надіслати на плотер**.
+
+Щоб оновити, запустіть новіший інсталятор. Щоб видалити Kroy, відкрийте
+**Параметри > Програми** Windows, знайдіть «Kroy» і виберіть «Видалити».
 
 Якщо плотер не знайдено, див. [усунення несправностей](troubleshooting.md).
 
@@ -97,6 +140,37 @@ Kroy вирізає малюнки з Inkscape на плотерах Silhouette 
 **Ручне лезо:** після різання Kroy підкаже, на яке число повернути лезо
 (наприклад «поверніть його на 5»). Повертайте коліщатко леза перед різанням.
 AutoBlade налаштовується автоматично.
+
+### Що і де вирізається
+
+- Верхній лівий кут сторінки Inkscape — це верхній лівий кут килимка.
+  **Зсунути праворуч** і **Зсунути вниз** на вкладці «Різання» зсувають усе
+  різання.
+- Вирізаються лише об'єкти з контуром (обведенням), посередині обведення.
+  Приховані об'єкти пропускаються. Повідомлення після різання показує, що
+  пропущено і чому.
+- Текст треба перетворити на контури, а клони від'єднати (Зміни > Клонування >
+  Від'єднати клон), інакше їх буде пропущено.
+- Отвори і внутрішні фігури вирізаються раніше за фігури навколо них, щоб
+  деталь не зсувалася.
+- Якщо частина малюнка виходить за зону різання, нічого не вирізається, а Kroy
+  показує, яка точка поза зоною.
+
+### Параметри на вкладці «Різання»
+
+- **Вирізати лише виділене (якщо є):** якщо нічого не виділено, вирізається
+  весь малюнок.
+- **Показати попередній перегляд перед різанням:** вікно з килимком, лініями
+  різання в порядку виконання і переміщеннями. Натисніть **Різати** або
+  **Скасувати**.
+- **Лише перегляд, не різати:** показує перегляд і нічого не надсилає.
+- Матеріал **Ручка (малювання)**: малює ручкою Silhouette у тримачі замість
+  різання.
+
+На вкладці **Додатково** можна задати власні тиск, швидкість, лезо і кількість
+проходів (позначте «Використовувати ці параметри»), перехід різу для замкнених
+фігур і точність кривих. Вкладка **Плотер** показує модель, прошивку і стан
+плотера та запускає тестове різання, описане нижче.
 
 ### Матеріали
 

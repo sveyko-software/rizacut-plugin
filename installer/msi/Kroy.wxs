@@ -32,12 +32,8 @@
     <CustomAction Id="CheckCutterDriver" BinaryRef="KroyCA" DllEntry="CheckCutterDriver"
                   Execute="immediate" Return="ignore" />
     <Property Id="KROYDRIVERWARNING" Value="!(loc.DriverWarning)" />
-    <!-- Early M3 test builds used Inno Setup: remove such an install first. -->
-    <CustomAction Id="RemoveInnoSetupKroy" BinaryRef="KroyCA" DllEntry="RemoveInnoSetupKroy"
-                  Execute="immediate" Return="ignore" />
     <InstallExecuteSequence>
       <Custom Action="FindInkscape" Before="LaunchConditions" Condition="NOT Installed" />
-      <Custom Action="RemoveInnoSetupKroy" Before="InstallValidate" Condition="NOT Installed" />
       <Custom Action="CheckCutterDriver" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 5" />
     </InstallExecuteSequence>
 

@@ -4,7 +4,7 @@
 #
 #   tools\cutter.cmd list
 #   tools\cutter.cmd info
-#   tools\cutter.cmd test-cut --material paper --unload
+#   tools\cutter.cmd test-cut --material paper
 
 $ErrorActionPreference = 'Stop'
 
