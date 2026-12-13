@@ -47,7 +47,7 @@ msgid "Pen (draw)"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Cut only the selected objects (when something is selected)"
+msgid "Cut only the selection (if any)"
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -95,7 +95,7 @@ msgid "Speed (1-30):"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Blade (1-10; a manual blade must be turned to it, 0 = leave as set):"
+msgid "Blade (1-10, 0 = leave as set):"
 msgstr ""
 
 #: extension/kroy_send.inx
@@ -115,27 +115,27 @@ msgid "Cutter"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "When you click Apply on this tab:"
+msgid "On Apply:"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Show cutter information"
+msgid "Show cutter info"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Cut a 20 mm test square (uses the Cut tab material)"
+msgid "Cut a test square"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Find the right force: cut 5 small squares (about 5 x 1 cm in all), each a bit stronger (uses the Cut tab material and position)"
+msgid "Test the force"
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "To load the mat, push it gently against the rollers and press the load button on the cutter. Loading has to be done on the machine; there is no command for it. The same goes for unloading: press the unload button on the cutter."
+msgid "The test square (20 mm) checks the material settings. The force test cuts 5 small squares, each a bit stronger, for a new material: put the best force on the Advanced tab. Both use the material and position from the Cut tab."
 msgstr ""
 
 #: extension/kroy_send.inx
-msgid "Close Silhouette Studio before using the cutter from Inkscape."
+msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
 msgstr ""
 
 #: extension/kroy_send.inx
