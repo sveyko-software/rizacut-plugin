@@ -20,7 +20,7 @@
                   DowngradeErrorMessage="!(loc.Downgrade)" />
     <MediaTemplate EmbedCab="yes" />
 
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vsveyko/rizacut" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vsveyko/rizacut-plugin" />
     <Property Id="ARPNOMODIFY" Value="1" />
 
     <Binary Id="RizaCutCA" SourceFile="$(CADll)" />

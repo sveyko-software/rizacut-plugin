@@ -17,12 +17,12 @@ public and released. Everything below is a draft: check and adjust before sendin
 | Field | Answer |
 |---|---|
 | Project name | RizaCut |
-| Repository | https://github.com/vsveyko/rizacut |
-| Homepage | https://github.com/vsveyko/rizacut |
+| Repository | https://github.com/vsveyko/rizacut-plugin |
+| Homepage | https://github.com/vsveyko/rizacut-plugin |
 | Description | RizaCut is a free Inkscape extension that cuts drawings on Silhouette Portrait 3 and Portrait 4 vinyl/paper cutters on Windows, without Silhouette Studio and without replacing the cutter's USB driver. It has a one-click per-user installer (.exe and .msi). |
 | License | GPL-2.0-or-later (OSI approved). Based on SangalaStudio (CC0). |
-| Code signing policy URL | https://github.com/vsveyko/rizacut/blob/main/docs/code-signing-policy.md |
-| Download / releases | https://github.com/vsveyko/rizacut/releases |
+| Code signing policy URL | https://github.com/vsveyko/rizacut-plugin/blob/main/docs/code-signing-policy.md |
+| Download / releases | https://github.com/vsveyko/rizacut-plugin/releases |
 | Build system | GitHub Actions, windows-latest runner, WiX Toolset 5 (MSI + Burn bundle). Workflow: .github/workflows/build.yml |
 | Artifacts to sign | RizaCut-Setup-<version>.msi, RizaCut-Setup-<version>.exe (Burn bundle; its embedded MSI and the RizaCutCA.dll custom action) |
 | Platform | Windows 10/11, x64 |

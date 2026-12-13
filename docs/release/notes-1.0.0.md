@@ -11,11 +11,11 @@ Install [Inkscape](https://inkscape.org/release/) 1.x first, then run the
 installer and restart Inkscape. RizaCut is under **Extensions > RizaCut > Send to
 Cutter**. The installers are not code-signed yet, so Windows SmartScreen may ask
 you to confirm (More info > Run anyway). See the
-[code signing policy](https://github.com/vsveyko/rizacut/blob/main/docs/code-signing-policy.md).
+[code signing policy](https://github.com/vsveyko/rizacut-plugin/blob/main/docs/code-signing-policy.md).
 
-- [User guide](https://github.com/vsveyko/rizacut/blob/main/docs/user-guide.md) (English and Ukrainian)
-- [Troubleshooting](https://github.com/vsveyko/rizacut/blob/main/docs/troubleshooting.md)
-- [All changes](https://github.com/vsveyko/rizacut/blob/main/CHANGELOG.md)
+- [User guide](https://github.com/vsveyko/rizacut-plugin/blob/main/docs/user-guide.md) (English and Ukrainian)
+- [Troubleshooting](https://github.com/vsveyko/rizacut-plugin/blob/main/docs/troubleshooting.md)
+- [All changes](https://github.com/vsveyko/rizacut-plugin/blob/main/CHANGELOG.md)
 
 Tested on a Portrait 3 (firmware V5.02) with Inkscape 1.4. The Portrait 4
 profile is included but not yet tested on a real machine.
