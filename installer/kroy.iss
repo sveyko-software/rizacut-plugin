@@ -66,6 +66,10 @@ Type: filesandordirs; Name: "{app}\__pycache__"
 Type: dirifempty; Name: "{app}"
 
 [Code]
+const
+  Uninst = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall';
+  AppPath = 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\inkscape.exe';
+
 var
   InkscapeRoot: String;
 
@@ -77,14 +81,10 @@ begin
             and FileExists(AddBackslash(Root) + 'bin\python.exe');
 end;
 
-function TryRoot(Root: String): Boolean;
+procedure TryRoot(Root: String);
 begin
-  Result := False;
   if (InkscapeRoot = '') and IsInkscapeRoot(Root) then
-  begin
     InkscapeRoot := RemoveBackslashUnlessRoot(RemoveQuotes(Trim(Root)));
-    Result := True;
-  end;
 end;
 
 { "C:\Inkscape\bin\inkscape.exe,0" -> "C:\Inkscape" }
@@ -126,9 +126,6 @@ function FindInkscape(): Boolean;
 var
   Value: String;
   D: Integer;
-const
-  Uninst = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall';
-  AppPath = 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\inkscape.exe';
 begin
   InkscapeRoot := '';
   if IsWin64 then
