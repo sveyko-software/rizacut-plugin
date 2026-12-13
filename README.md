@@ -33,7 +33,7 @@ administrator rights, and Silhouette Studio keeps working.
 ## Install
 
 Download `RizaCut-Setup-<version>.msi` (or the `.exe`, which shows the same
-screens) from the [Releases](https://github.com/vsveyko/rizacut-plugin/releases)
+screens) from the [Releases](https://github.com/sveyko-software/rizacut-plugin/releases)
 page and run it. It installs for the current user only. Restart Inkscape, then
 open **Extensions > RizaCut > Send to Cutter**. To remove RizaCut, use Windows
 **Settings > Apps**.
@@ -50,6 +50,12 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
 - [Troubleshooting](docs/troubleshooting.md) (English/Ukrainian)
 - [Changes](CHANGELOG.md)
 - [Code signing policy](docs/code-signing-policy.md)
+
+## Contact
+
+- Bugs and feature requests: [GitHub issues](https://github.com/sveyko-software/rizacut-plugin/issues)
+- Everything else: valerdos3d@gmail.com
+- Security problems: see [SECURITY.md](SECURITY.md)
 
 ## Known limitations
 
@@ -97,7 +103,7 @@ RizaCut вирізає малюнки з Inkscape на плотерах Silhouet
 - Потрібні: Windows 10 або 11, Inkscape 1.2 або новіший, плотер **Portrait 3**
   (перевірено; профіль Portrait 4 є, але ще не перевірений).
 - Встановлення: завантажте `RizaCut-Setup-<версія>.msi` (або `.exe`) зі сторінки
-  [Releases](https://github.com/vsveyko/rizacut-plugin/releases) і запустіть.
+  [Releases](https://github.com/sveyko-software/rizacut-plugin/releases) і запустіть.
   Перезапустіть Inkscape і відкрийте **Додатки > RizaCut > Надіслати на плотер**.
 - [Посібник користувача](docs/user-guide.md#українська) ·
   [Усунення несправностей](docs/troubleshooting.md#українська)

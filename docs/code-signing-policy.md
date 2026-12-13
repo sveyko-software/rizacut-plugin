@@ -25,6 +25,8 @@ Changes from anyone else (pull requests) are reviewed by a reviewer before they
 are merged. All team members use multi-factor authentication for GitHub and
 SignPath.
 
+Contact: valerdos3d@gmail.com
+
 ## Privacy
 
 This program will not transfer any information to other networked systems
