@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RizaCut – вирізання з Inkscape на плотері Silhouette Portrait (безкоштовно, Windows)</title>
+    <meta
+      name="description"
+      content="RizaCut – безкоштовне розширення для Inkscape з відкритим кодом, яке надсилає малюнок прямо на плотер Silhouette Portrait у Windows 10 і 11. Без заміни драйвера, Silhouette Studio працює далі."
+    />
+    <link rel="canonical" href="https://sveiko.com/2d/rizacut/uk/" />
+    <link rel="alternate" hreflang="en" href="https://sveiko.com/2d/rizacut/" />
+    <link rel="alternate" hreflang="uk" href="https://sveiko.com/2d/rizacut/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://sveiko.com/2d/rizacut/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content="https://sveiko.com/2d/rizacut/uk/" />
+    <meta property="og:title" content="RizaCut – вирізання з Inkscape на плотері Silhouette Portrait" />
+    <meta
+      property="og:description"
+      content="Додатки > RizaCut > Надіслати на плотер: перегляд, готові налаштування матеріалів, тестове різання. Безкоштовно, відкритий код, Windows 10/11."
+    />
+    <meta property="og:image" content="https://sveiko.com/2d/rizacut/img/preview.png" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/3d/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/3d/style.css?v=8" />
+    <link rel="stylesheet" href="/2d/rizacut/page.css?v=1" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RizaCut",
+        "url": "https://sveiko.com/2d/rizacut/uk/",
+        "downloadUrl": "https://github.com/sveyko-software/rizacut-plugin/releases/latest",
+        "description": "Розширення для Inkscape, яке вирізає малюнки на плотерах Silhouette Portrait у Windows без заміни драйвера.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.0.0",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "inLanguage": ["en", "uk"],
+        "image": "https://sveiko.com/2d/rizacut/img/preview.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "RizaCut безкоштовний?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Так. RizaCut безкоштовний і з відкритим кодом (GPL-2.0-or-later). Якщо він заощаджує вам час, можна підтримати проєкт на Ko-fi або GitHub Sponsors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Які плотери підтримує RizaCut?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Перевірено на Silhouette Portrait 3. Профіль Portrait 4 є, але ще не перевірений на справжньому плотері. Плотери Cameo поки не підтримуються."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чи потрібна Silhouette Studio Designer Edition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ні. RizaCut керує плотером прямо з Inkscape. Silhouette Studio може лишатися встановленою і працює далі; просто закрийте її, поки RizaCut ріже."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чи треба замінювати драйвер плотера через Zadig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ні. RizaCut використовує стандартний драйвер Windows «Підтримка USB-друку» (USB Printing Support), який Windows встановлює сама. Права адміністратора не потрібні."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чи працює RizaCut на Mac або Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Поки ні. RizaCut працює у Windows 10 і 11."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "RizaCut зроблений Silhouette America?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ні. RizaCut – незалежний проєкт, не пов'язаний із Silhouette America, Inc. і не схвалений нею."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/2d/rizacut/uk/">Riza<span>Cut</span></a>
+      <nav>
+        <a href="#how">Як це працює</a>
+        <a href="#faq">Питання</a>
+        <a class="app-link" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Завантажити</a>
+        <span class="langs" role="group" aria-label="Language"
+          ><a href="/2d/rizacut/" hreflang="en" lang="en">EN</a>
+          <a href="/2d/rizacut/uk/" hreflang="uk" aria-current="page">UA</a></span
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>RizaCut – вирізайте малюнки з Inkscape на плотері Silhouette Portrait</h1>
+        <p class="lead">
+          RizaCut додає в Inkscape пункт <strong>Додатки &gt; RizaCut &gt; Надіслати
+          на плотер</strong>. Малюйте в Inkscape, оберіть матеріал, перегляньте
+          результат, і Portrait виріже його. Без експорту, без імпорту в іншу
+          програму і без заміни драйвера: Silhouette Studio працює далі.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Завантажити для Windows</a>
+          <a class="btn" href="#how">Як це працює</a>
+        </div>
+        <p class="note">
+          Безкоштовно, відкритий код · Windows 10 і 11 · Inkscape 1.2 або новіший ·
+          перевірено на Portrait 3. Незалежний проєкт, не пов'язаний із
+          Silhouette America.
+        </p>
+      </section>
+
+      <section id="video">
+        <h2>Подивіться за одну хвилину</h2>
+        <figure class="video">
+          <video controls preload="none" playsinline poster="../video/poster-uk.jpg" width="1920" height="1080">
+            <source src="../video/rizacut-uk.mp4" type="../video/mp4" />
+            <a href="../video/rizacut-uk.mp4">Дивитися відео (MP4)</a>
+          </video>
+        </figure>
+      </section>
+
+      <section id="features">
+        <h2>Що вміє RizaCut</h2>
+        <ul class="features">
+          <li>
+            <h3>Різання прямо з Inkscape</h3>
+            <p>
+              Вирізається кожен видимий об'єкт з контуром або лише виділене.
+              Лівий верхній кут сторінки – це кут килимка, тож що де намальовано,
+              там і буде вирізано.
+            </p>
+          </li>
+          <li>
+            <h3>Перегляд перед різанням</h3>
+            <p>
+              Вікно показує килимок, кожну лінію різу в порядку різання і
+              переміщення між ними. Нічого не надсилається, поки ви не натиснете
+              «Різати».
+            </p>
+          </li>
+          <li>
+            <h3>Готові налаштування матеріалів</h3>
+            <p>
+              Офісний папір і плівка Oracal/Oramask 810 відкалібровані на
+              Portrait 3. Для інших матеріалів задайте свою силу, швидкість,
+              глибину і кількість проходів; RizaCut запам'ятовує налаштування.
+            </p>
+          </li>
+          <li>
+            <h3>Тестове різання</h3>
+            <p>
+              П'ять маленьких квадратів зі зростаючою силою за один раз, щоб
+              підібрати налаштування для нового матеріалу, не зіпсувавши аркуш.
+            </p>
+          </li>
+          <li>
+            <h3>Чистий різ</h3>
+            <p>
+              Отвори і внутрішні контури вирізаються раніше за зовнішні, тож
+              деталь не зсувається, а замкнені контури отримують невеликий
+              перехлест, щоб кути чисто відділялися.
+            </p>
+          </li>
+          <li>
+            <h3>Просте встановлення</h3>
+            <p>
+              Один інсталятор (.msi або .exe) для поточного користувача, без
+              прав адміністратора. Якщо Inkscape не встановлено, він нічого не
+              встановлює і повідомляє про це. Українська та англійська.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how">
+        <h2>Як це працює</h2>
+        <div class="split">
+          <div>
+            <ol class="steps">
+              <li>
+                Встановіть Inkscape 1.2 або новіший, потім
+                <a href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">завантажте RizaCut</a>
+                і запустіть інсталятор. Перезапустіть Inkscape.
+              </li>
+              <li>
+                Закрийте Silhouette Studio, покладіть матеріал на килимок і
+                завантажте його в плотер.
+              </li>
+              <li>
+                В Inkscape відкрийте <strong>Додатки &gt; RizaCut &gt; Надіслати на
+                плотер</strong> і оберіть матеріал.
+              </li>
+              <li>Натисніть «Застосувати», перегляньте результат і натисніть <strong>«Різати»</strong>.</li>
+              <li>Натисніть кнопку вивантаження на плотері, щоб вийняти килимок.</li>
+            </ol>
+            <p class="note">
+              Текст спершу треба перетворити на контури (Контур &gt; Об'єкт у контур).
+              Інсталятори поки не підписані, тому Windows може попередити про
+              невідомого видавця: оберіть «Докладніше» &gt; «Усе одно запустити».
+            </p>
+          </div>
+          <figure>
+            <img
+              src="../img/preview.png"
+              alt="Вікно перегляду RizaCut: килимок із квадратом і колом для різання, пронумерованими в порядку різання, кнопки Cancel і Cut now"
+              width="560"
+              height="780"
+              loading="lazy"
+            />
+            <figcaption>Перегляд: лінії різу по порядку, перший різ зеленим</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="requirements">
+        <h2>Що потрібно</h2>
+        <ul class="req">
+          <li>Windows 10 або 11.</li>
+          <li>Inkscape 1.2 або новіший, встановлений звичайним інсталятором.</li>
+          <li>
+            Плотер Silhouette <strong>Portrait 3</strong> (перевірено). Профіль
+            Portrait 4 є, але ще не перевірений; якщо у вас такий плотер, буду
+            вдячний за звіт про перевірку.
+          </li>
+          <li>
+            Плотер на стандартному драйвері Windows «Підтримка USB-друку» (за
+            замовчуванням). Якщо інша програма замінила його через Zadig, див.
+            <a href="https://github.com/sveyko-software/rizacut-plugin/blob/main/docs/troubleshooting.md#українська">усунення несправностей</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>Питання</h2>
+        <details>
+          <summary>RizaCut безкоштовний?</summary>
+          <p>
+            Так. RizaCut безкоштовний і з відкритим кодом (GPL-2.0-or-later).
+            Якщо він заощаджує вам час, можна підтримати проєкт на
+            <a href="https://ko-fi.com/valerdos">Ko-fi</a> або
+            <a href="https://github.com/sponsors/vsveyko">GitHub Sponsors</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Які плотери підтримує RizaCut?</summary>
+          <p>
+            Перевірено на Silhouette Portrait 3. Профіль Portrait 4 є, але ще
+            не перевірений на справжньому плотері. Плотери Cameo поки не
+            підтримуються.
+          </p>
+        </details>
+        <details>
+          <summary>Чи потрібна Silhouette Studio Designer Edition?</summary>
+          <p>
+            Ні. RizaCut керує плотером прямо з Inkscape. Silhouette Studio може
+            лишатися встановленою і працює далі; просто закрийте її, поки
+            RizaCut ріже.
+          </p>
+        </details>
+        <details>
+          <summary>Чи треба замінювати драйвер плотера через Zadig?</summary>
+          <p>
+            Ні. RizaCut використовує стандартний драйвер Windows «Підтримка
+            USB-друку», який Windows встановлює сама. Права адміністратора не
+            потрібні.
+          </p>
+        </details>
+        <details>
+          <summary>Чи працює RizaCut на Mac або Linux?</summary>
+          <p>Поки ні. RizaCut працює у Windows 10 і 11.</p>
+        </details>
+        <details>
+          <summary>Чи вміє він друк і різання (print and cut)?</summary>
+          <p>Поки ні: міток суміщення ще немає. Звичайне різання і малювання ручкою працюють.</p>
+        </details>
+        <details>
+          <summary>Щось не працює. Куди звертатися?</summary>
+          <p>
+            Створіть issue на
+            <a href="https://github.com/sveyko-software/rizacut-plugin/issues">GitHub</a>
+            або напишіть на <a href="mailto:valerdos3d@gmail.com">valerdos3d@gmail.com</a>.
+            У <a href="https://github.com/sveyko-software/rizacut-plugin/blob/main/docs/user-guide.md#українська">посібнику користувача</a>
+            є все про різання, матеріали і тестове різання.
+          </p>
+        </details>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Завантажити для Windows</a>
+          <a class="btn" href="https://github.com/sveyko-software/rizacut-plugin">Вихідний код</a>
+          <a class="btn" href="https://ko-fi.com/valerdos">Підтримати на Ko-fi</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <span id="copyright">© 2026</span> ·
+        <a href="/3d/pima-pata/legal/imprint">Impressum</a> ·
+        <a href="/3d/pima-pata/legal/privacy">Datenschutz</a> ·
+        <a href="/3d/">Valerdos 3D</a>
+      </p>
+      <p>
+        «Silhouette» і «Portrait» – торговельні марки Silhouette America, Inc.
+        RizaCut не пов'язаний з нею і не схвалений нею.
+      </p>
+    </footer>
+    <script src="/3d/footer.js" defer></script>
+  </body>
+</html>

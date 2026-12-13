@@ -1,0 +1,50 @@
+/* sveiko.com/2d/rizacut/ - additions to the shared /3d/style.css */
+.video {
+  max-width: 960px;
+  margin: 8px 0 0;
+}
+
+.video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.split figure img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-width: 420px;
+}
+
+@media (max-width: 800px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.req {
+  max-width: 760px;
+  padding-left: 1.2em;
+}
+
+.req li {
+  margin-bottom: 6px;
+}
+
+code {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.95em;
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RizaCut – cut from Inkscape on a Silhouette Portrait (free, Windows)</title>
+    <meta
+      name="description"
+      content="RizaCut is a free, open source Inkscape extension that sends your drawing straight to a Silhouette Portrait cutter on Windows 10 and 11. No driver swap, Silhouette Studio keeps working."
+    />
+    <link rel="canonical" href="https://sveiko.com/2d/rizacut/" />
+    <link rel="alternate" hreflang="en" href="https://sveiko.com/2d/rizacut/" />
+    <link rel="alternate" hreflang="uk" href="https://sveiko.com/2d/rizacut/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://sveiko.com/2d/rizacut/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://sveiko.com/2d/rizacut/" />
+    <meta property="og:title" content="RizaCut – cut from Inkscape on a Silhouette Portrait" />
+    <meta
+      property="og:description"
+      content="Extensions > RizaCut > Send to Cutter: preview, material presets, test cut. Free and open source, Windows 10/11."
+    />
+    <meta property="og:image" content="https://sveiko.com/2d/rizacut/img/preview.png" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/3d/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/3d/style.css?v=8" />
+    <link rel="stylesheet" href="/2d/rizacut/page.css?v=1" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RizaCut",
+        "url": "https://sveiko.com/2d/rizacut/",
+        "downloadUrl": "https://github.com/sveyko-software/rizacut-plugin/releases/latest",
+        "description": "Inkscape extension that cuts drawings on Silhouette Portrait cutters on Windows, without replacing the driver.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.0.0",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "inLanguage": ["en", "uk"],
+        "image": "https://sveiko.com/2d/rizacut/img/preview.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is RizaCut free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. RizaCut is free and open source (GPL-2.0-or-later). If it saves you time, you can support it on Ko-fi or GitHub Sponsors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cutters does RizaCut support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Silhouette Portrait 3 is tested. A Portrait 4 profile is included but not yet tested on hardware. Cameo cutters are not supported yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Silhouette Studio Designer Edition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RizaCut talks to the cutter directly from Inkscape. Silhouette Studio can stay installed and keeps working; just close it while RizaCut cuts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to replace the cutter's driver with Zadig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RizaCut uses the standard Windows driver USB Printing Support, which Windows installs by itself. No administrator rights are needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does RizaCut work on Mac or Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. RizaCut runs on Windows 10 and 11."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is RizaCut made by Silhouette America?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RizaCut is an independent project and is not affiliated with or endorsed by Silhouette America, Inc."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/2d/rizacut/">Riza<span>Cut</span></a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#faq">Questions</a>
+        <a class="app-link" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Download</a>
+        <span class="langs" role="group" aria-label="Language"
+          ><a href="/2d/rizacut/" hreflang="en" aria-current="page">EN</a>
+          <a href="/2d/rizacut/uk/" hreflang="uk" lang="uk">UA</a></span
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>RizaCut – cut your Inkscape drawings on a Silhouette Portrait</h1>
+        <p class="lead">
+          RizaCut adds <strong>Extensions &gt; RizaCut &gt; Send to Cutter</strong>
+          to Inkscape. Draw in Inkscape, pick your material, check the preview,
+          and your Portrait cuts it. No exporting, no importing into another
+          program, and no driver swap: Silhouette Studio keeps working.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Download for Windows</a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+        <p class="note">
+          Free and open source · Windows 10 and 11 · Inkscape 1.2 or newer ·
+          tested on the Portrait 3. Independent project, not affiliated with or
+          endorsed by Silhouette America.
+        </p>
+      </section>
+
+      <section id="video">
+        <h2>See it in one minute</h2>
+        <figure class="video">
+          <video controls preload="none" playsinline poster="video/poster-en.jpg" width="1920" height="1080">
+            <source src="video/rizacut-en.mp4" type="video/mp4" />
+            <a href="video/rizacut-en.mp4">Watch the video (MP4)</a>
+          </video>
+        </figure>
+      </section>
+
+      <section id="features">
+        <h2>What RizaCut does</h2>
+        <ul class="features">
+          <li>
+            <h3>Cut straight from Inkscape</h3>
+            <p>
+              Every visible object with an outline is cut, or only your
+              selection. The top-left corner of the page is the corner of the
+              mat, so what you draw is where it is cut.
+            </p>
+          </li>
+          <li>
+            <h3>Preview before cutting</h3>
+            <p>
+              A window shows the mat, every cut line in cutting order and the
+              moves in between. Nothing is sent until you click Cut now.
+            </p>
+          </li>
+          <li>
+            <h3>Material presets</h3>
+            <p>
+              Copy paper and Oracal/Oramask 810 vinyl are calibrated on a
+              Portrait 3. For anything else set your own force, speed, depth
+              and passes; RizaCut remembers your settings.
+            </p>
+          </li>
+          <li>
+            <h3>Test cut</h3>
+            <p>
+              Five small squares with rising force, in one go, to find the
+              right setting for a new material without wasting a sheet.
+            </p>
+          </li>
+          <li>
+            <h3>Clean cuts</h3>
+            <p>
+              Holes and inner shapes are cut before the shapes around them, so
+              the piece stays in place, and closed shapes get a small overcut
+              so corners lift cleanly.
+            </p>
+          </li>
+          <li>
+            <h3>Simple install</h3>
+            <p>
+              One installer (.msi or .exe) for the current user, no
+              administrator rights. If Inkscape isn't installed, it installs
+              nothing and tells you. English and Ukrainian.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how">
+        <h2>How it works</h2>
+        <div class="split">
+          <div>
+            <ol class="steps">
+              <li>
+                Install Inkscape 1.2 or newer, then
+                <a href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">download RizaCut</a>
+                and run the installer. Restart Inkscape.
+              </li>
+              <li>
+                Close Silhouette Studio, put the material on the mat and load
+                it into the cutter.
+              </li>
+              <li>
+                In Inkscape open <strong>Extensions &gt; RizaCut &gt; Send to
+                Cutter</strong> and choose your material.
+              </li>
+              <li>Click Apply, check the preview and click <strong>Cut now</strong>.</li>
+              <li>Press the cutter's unload button to take the mat out.</li>
+            </ol>
+            <p class="note">
+              Text must be converted to paths first (Path &gt; Object to Path).
+              The installers are not code-signed yet, so Windows may warn about
+              an unknown publisher: choose More info &gt; Run anyway.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="img/preview.png"
+              alt="RizaCut preview window: the mat with a square and a circle to cut, numbered in cutting order, with Cancel and Cut now buttons"
+              width="560"
+              height="780"
+              loading="lazy"
+            />
+            <figcaption>The preview: cut lines in order, first cut in green</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="requirements">
+        <h2>What you need</h2>
+        <ul class="req">
+          <li>Windows 10 or 11.</li>
+          <li>Inkscape 1.2 or newer, installed with its normal installer.</li>
+          <li>
+            A Silhouette <strong>Portrait 3</strong> (tested). The Portrait 4
+            profile is included but not yet tested; if you have one, I'd be glad
+            of a test report.
+          </li>
+          <li>
+            The cutter on Windows' own driver "USB Printing Support" (the
+            default). If another tool replaced it with Zadig, see
+            <a href="https://github.com/sveyko-software/rizacut-plugin/blob/main/docs/troubleshooting.md">troubleshooting</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>Questions</h2>
+        <details>
+          <summary>Is RizaCut free?</summary>
+          <p>
+            Yes. RizaCut is free and open source (GPL-2.0-or-later). If it saves
+            you time, you can support it on
+            <a href="https://ko-fi.com/valerdos">Ko-fi</a> or
+            <a href="https://github.com/sponsors/vsveyko">GitHub Sponsors</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Which cutters does RizaCut support?</summary>
+          <p>
+            The Silhouette Portrait 3 is tested. A Portrait 4 profile is
+            included but not yet tested on hardware. Cameo cutters are not
+            supported yet.
+          </p>
+        </details>
+        <details>
+          <summary>Do I need Silhouette Studio Designer Edition?</summary>
+          <p>
+            No. RizaCut talks to the cutter directly from Inkscape. Silhouette
+            Studio can stay installed and keeps working; just close it while
+            RizaCut cuts.
+          </p>
+        </details>
+        <details>
+          <summary>Do I have to replace the cutter's driver with Zadig?</summary>
+          <p>
+            No. RizaCut uses the standard Windows driver "USB Printing Support",
+            which Windows installs by itself. No administrator rights are needed.
+          </p>
+        </details>
+        <details>
+          <summary>Does RizaCut work on Mac or Linux?</summary>
+          <p>Not yet. RizaCut runs on Windows 10 and 11.</p>
+        </details>
+        <details>
+          <summary>Can it do print and cut?</summary>
+          <p>Not yet: there are no registration marks so far. Plain cutting and drawing with a pen work.</p>
+        </details>
+        <details>
+          <summary>Something doesn't work. Where do I ask?</summary>
+          <p>
+            Open an issue on
+            <a href="https://github.com/sveyko-software/rizacut-plugin/issues">GitHub</a>
+            or write to <a href="mailto:valerdos3d@gmail.com">valerdos3d@gmail.com</a>.
+            The <a href="https://github.com/sveyko-software/rizacut-plugin/blob/main/docs/user-guide.md">user guide</a>
+            covers cutting, materials and the test cut.
+          </p>
+        </details>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sveyko-software/rizacut-plugin/releases/latest">Download for Windows</a>
+          <a class="btn" href="https://github.com/sveyko-software/rizacut-plugin">Source code</a>
+          <a class="btn" href="https://ko-fi.com/valerdos">Support on Ko-fi</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <span id="copyright">© 2026</span> ·
+        <a href="/3d/pima-pata/legal/imprint">Impressum</a> ·
+        <a href="/3d/pima-pata/legal/privacy">Datenschutz</a> ·
+        <a href="/3d/">Valerdos 3D</a>
+      </p>
+      <p>
+        "Silhouette" and "Portrait" are trademarks of Silhouette America, Inc.
+        RizaCut is not affiliated with or endorsed by them.
+      </p>
+    </footer>
+    <script src="/3d/footer.js" defer></script>
+  </body>
+</html>

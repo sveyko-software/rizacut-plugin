@@ -1,0 +1,57 @@
+--- a/deploy/seller-cockpit.caddy
++++ b/deploy/seller-cockpit.caddy
+@@ -2,6 +2,7 @@
+ # Caddyfile imports it (import /etc/caddy/sites/*.caddy, file
+ # /opt/corbum/sites/seller-cockpit.caddy).
+ #   /3d/                            the public page about the designs (site/, static, in /srv/sites/sveiko-3d)
++#   /2d/rizacut/                    the RizaCut page (rizacut-plugin repo, site/2d/, static, in /srv/sites/sveiko-2d)
+ #   /3d/pima-pata/                  the app (PWA build in /srv/sites/seller-cockpit)
+ #   /3d/pima-pata/api/*             the API (container seller-cockpit-api), prefix /3d/pima-pata removed
+ #   /3d/pima-pata/swagger/*         API documentation (if SWAGGER_ENABLED=true)
+@@ -20,12 +21,14 @@
+ 	handle /robots.txt {
+ 		respond "User-agent: *
+ Allow: /3d/
++Allow: /2d/
+ Disallow: /3d/pima-pata/
+ Disallow: /3d/pimapata/
+ Disallow: /3d/creator-cockpit/
+ Disallow: /3d/seller-cockpit/
+ Disallow: /
+ Sitemap: https://sveiko.com/3d/sitemap.xml
++Sitemap: https://sveiko.com/2d/sitemap.xml
+ " 200
+ 	}
+ 
+@@ -33,6 +36,9 @@
+ 	redir / /3d/ 302
+ 	redir /3d /3d/ 308
+ 	redir /3d/pima-pata /3d/pima-pata/ 308
++	redir /2d /2d/rizacut/ 302
++	redir /2d/ /2d/rizacut/ 302
++	redir /2d/rizacut /2d/rizacut/ 308
+ 
+ 	# other and former paths (/3d/pimapata; Seller Cockpit until 2026-10-29, Creator Cockpit
+ 	# until 2026-11-01): every old link, bookmark or installed app lands on the
+@@ -104,6 +110,21 @@
+ 			Cache-Control "no-cache"
+ 		}
+ 		file_server
++	}
++
++	# the RizaCut page: static files, the shared /3d/style.css and footer.js;
++	# its videos are self-hosted MP4s (media-src), nothing from other sites
++	handle_path /2d/* {
++		root * /srv/sites/sveiko-2d
++		header {
++			X-Content-Type-Options nosniff
++			Referrer-Policy strict-origin-when-cross-origin
++			X-Frame-Options DENY
++			Permissions-Policy "camera=(), microphone=(), geolocation=()"
++			Content-Security-Policy "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
++			Cache-Control "no-cache"
++		}
++		file_server
+ 	}
+ 
+ 	handle {
