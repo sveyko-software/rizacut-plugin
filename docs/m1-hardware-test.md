@@ -13,7 +13,7 @@ Nothing gets installed; the commands run with the Python that comes with Inkscap
 
 ```powershell
 cd D:\SoftDev\cutter-plugin\repo
-$py = "C:\Program Files\Inkscape\bin\python.exe"   # adjust if Inkscape is elsewhere
+$py = "D:\Program Files\Inkscape\bin\python.exe"   # Valeriy's PC; usually C:\Program Files\Inkscape
 
 & $py -m cutter_engine list            # 1. is the cutter found?
 & $py -m cutter_engine info            # 2. model, firmware, status (no movement)
