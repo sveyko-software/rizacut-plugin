@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kroy MSI (WiX Toolset 5). Per-user: no administrator rights needed.
-  Installs into %APPDATA%\inkscape\extensions\kroy. Installs NOTHING when
+  RizaCut MSI (WiX Toolset 5). Per-user: no administrator rights needed.
+  Installs into %APPDATA%\inkscape\extensions\rizacut. Installs NOTHING when
   Inkscape 1.x is not found (launch condition).
 
   Build: see .github/workflows/build.yml (tools/make_wxs.py writes files.wxs).
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="Kroy - Inkscape extension for Silhouette cutters"
+  <Package Name="RizaCut - Inkscape extension for Silhouette cutters"
            Manufacturer="Valeriy Sveyko"
            Version="$(Version)"
            UpgradeCode="{B3E0C7A2-5D41-4F86-9C2B-7A1E64D0F315}"
            Scope="perUser"
            Language="!(loc.ProductLanguage)"
            Codepage="1251">
-    <SummaryInformation Description="Kroy: cut Inkscape drawings on Silhouette Portrait cutters" />
+    <SummaryInformation Description="RizaCut: cut Inkscape drawings on Silhouette Portrait cutters" />
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="!(loc.Downgrade)" />
     <MediaTemplate EmbedCab="yes" />
@@ -23,15 +23,15 @@
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/vsveyko/cutter-plugin" />
     <Property Id="ARPNOMODIFY" Value="1" />
 
-    <Binary Id="KroyCA" SourceFile="$(CADll)" />
-    <CustomAction Id="FindInkscape" BinaryRef="KroyCA" DllEntry="FindInkscape"
+    <Binary Id="RizaCutCA" SourceFile="$(CADll)" />
+    <CustomAction Id="FindInkscape" BinaryRef="RizaCutCA" DllEntry="FindInkscape"
                   Execute="immediate" Return="check" />
     <InstallUISequence>
       <Custom Action="FindInkscape" Before="LaunchConditions" Condition="NOT Installed" />
     </InstallUISequence>
-    <CustomAction Id="CheckCutterDriver" BinaryRef="KroyCA" DllEntry="CheckCutterDriver"
+    <CustomAction Id="CheckCutterDriver" BinaryRef="RizaCutCA" DllEntry="CheckCutterDriver"
                   Execute="immediate" Return="ignore" />
-    <Property Id="KROYDRIVERWARNING" Value="!(loc.DriverWarning)" />
+    <Property Id="RIZACUTDRIVERWARNING" Value="!(loc.DriverWarning)" />
     <InstallExecuteSequence>
       <Custom Action="FindInkscape" Before="LaunchConditions" Condition="NOT Installed" />
       <Custom Action="CheckCutterDriver" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 5" />
@@ -43,7 +43,7 @@
     <StandardDirectory Id="AppDataFolder">
       <Directory Id="d_inkscape" Name="inkscape">
         <Directory Id="d_extensions" Name="extensions">
-          <Directory Id="INSTALLFOLDER" Name="kroy" />
+          <Directory Id="INSTALLFOLDER" Name="rizacut" />
         </Directory>
       </Directory>
     </StandardDirectory>
@@ -51,7 +51,7 @@
     <!-- Wizard: Welcome > Ready to install > Progress > Finished (no license page,
          no folder choice: the folder is fixed by Inkscape). -->
     <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="!(loc.ExitText)" />
-    <UI Id="KroyUI">
+    <UI Id="RizaCutUI">
       <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
       <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
       <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
@@ -76,8 +76,8 @@
     </UI>
     <UIRef Id="WixUI_Common" />
 
-    <Feature Id="Main" Title="Kroy">
-      <ComponentGroupRef Id="KroyFiles" />
+    <Feature Id="Main" Title="RizaCut">
+      <ComponentGroupRef Id="RizaCutFiles" />
     </Feature>
   </Package>
 </Wix>

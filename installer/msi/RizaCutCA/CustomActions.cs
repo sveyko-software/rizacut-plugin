@@ -1,14 +1,14 @@
 // MSI custom action: find Inkscape 1.x on any drive and set INKSCAPEDIR.
 // Same search as tools/inkscape-common.ps1: uninstall keys, App Paths, then
 // "Program Files\Inkscape" on every fixed drive. Never fails the install
-// itself; the launch condition in Kroy.wxs decides.
+// itself; the launch condition in RizaCut.wxs decides.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 using WixToolset.Dtf.WindowsInstaller;
 
-namespace KroyCA
+namespace RizaCutCA
 {
     public static class CustomActions
     {
@@ -26,21 +26,21 @@ namespace KroyCA
                     if (IsInkscapeRoot(root))
                     {
                         session["INKSCAPEDIR"] = root;
-                        session.Log("Kroy: Inkscape found at " + root);
+                        session.Log("RizaCut: Inkscape found at " + root);
                         return ActionResult.Success;
                     }
                 }
-                session.Log("Kroy: Inkscape 1.x not found");
+                session.Log("RizaCut: Inkscape 1.x not found");
             }
             catch (Exception e)
             {
-                session.Log("Kroy: Inkscape search failed: " + e);
+                session.Log("RizaCut: Inkscape search failed: " + e);
             }
             return ActionResult.Success;
         }
 
         // Warn when Zadig replaced the cutter's usbprint driver (libusb0 / WinUSB / libusbK).
-        // The text comes from the localized KROYDRIVERWARNING property, with {device} and {driver}.
+        // The text comes from the localized RIZACUTDRIVERWARNING property, with {device} and {driver}.
         [CustomAction]
         public static ActionResult CheckCutterDriver(Session session)
         {
@@ -59,8 +59,8 @@ namespace KroyCA
                                 var service = inst == null ? null : inst.GetValue("Service") as string;
                                 if (string.IsNullOrEmpty(service) ||
                                     string.Equals(service, "usbprint", StringComparison.OrdinalIgnoreCase)) continue;
-                                session.Log("Kroy: cutter " + device + " uses driver " + service);
-                                string text = (session["KROYDRIVERWARNING"] ?? "")
+                                session.Log("RizaCut: cutter " + device + " uses driver " + service);
+                                string text = (session["RIZACUTDRIVERWARNING"] ?? "")
                                     .Replace("{device}", device).Replace("{driver}", service);
                                 var record = new Record(0);
                                 record.FormatString = text;
@@ -74,7 +74,7 @@ namespace KroyCA
             }
             catch (Exception e)
             {
-                session.Log("Kroy: driver check failed: " + e);
+                session.Log("RizaCut: driver check failed: " + e);
             }
             return ActionResult.Success;
         }

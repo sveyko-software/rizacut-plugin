@@ -14,7 +14,7 @@ if (-not $python) {
 Write-Host "Inkscape found: $(Split-Path (Split-Path $python -Parent) -Parent)" -ForegroundColor DarkGray
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
-$target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+$target = Join-Path $env:APPDATA 'inkscape\extensions\rizacut'
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 
 Get-ChildItem (Join-Path $repoRoot 'extension') -File |
@@ -33,4 +33,4 @@ if (Test-Path -LiteralPath $localeTarget) { Remove-Item -LiteralPath $localeTarg
 if (Test-Path -LiteralPath $localeSource) { Copy-Item -LiteralPath $localeSource -Destination $localeTarget -Recurse -Force }
 
 Write-Host "Installed to $target" -ForegroundColor Green
-Write-Host 'Restart Inkscape, then use Extensions > Kroy > Send to Cutter...'
+Write-Host 'Restart Inkscape, then use Extensions > RizaCut > Send to Cutter...'

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<WixLocalization Culture="uk-UA" Codepage="1251" xmlns="http://wixtoolset.org/schemas/v4/wxl">
-  <String Id="ProductLanguage" Value="1058" />
-  <String Id="InkscapeMissing" Value="Inkscape на цьому комп'ютері не знайдено, тому нічого не встановлено. Kroy — це розширення для Inkscape: встановіть Inkscape 1.2 або новіший з https://inkscape.org і запустіть цей інсталятор ще раз." />
-  <String Id="Downgrade" Value="Уже встановлено новішу версію Kroy." />
-  <String Id="ExitText" Value="Kroy встановлено. Перезапустіть Inkscape і відкрийте Додатки &gt; Kroy &gt; Надіслати на плотер. Під час різання з Inkscape тримайте Silhouette Studio закритою." />
-  <String Id="DriverWarning" Value="Плотер ({device}) використовує драйвер &quot;{driver}&quot;, імовірно встановлений програмою Zadig для іншої програми. Kroy потребує стандартного драйвера Windows &quot;USB Printing Support&quot; (&quot;Підтримка USB-принтера&quot;). Як виправити: відкрийте Диспетчер пристроїв, клацніть плотер правою кнопкою, виберіть Оновити драйвер &gt; Знайти драйвери на цьому комп'ютері &gt; Вибрати драйвер зі списку і виберіть &quot;USB Printing Support&quot;. Покрокова інструкція: https://github.com/vsveyko/cutter-plugin/blob/main/docs/troubleshooting.md . Kroy все одно встановлено; після виправлення він знайде плотер." />
-</WixLocalization>

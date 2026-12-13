@@ -2,10 +2,10 @@
 
 ## 1.0.0 (December 2026)
 
-First release.
+First release. (Development builds were called "Kroy"; installing RizaCut replaces them.)
 
 ### Cutting
-- Inkscape extension: **Extensions > Kroy > Send to Cutter**, with Cut,
+- Inkscape extension: **Extensions > RizaCut > Send to Cutter**, with Cut,
   Advanced, Cutter and About tabs.
 - Cuts every visible object with an outline (stroke), or only the selection.
   Paths, shapes and groups with transforms are cut; text and clones are skipped
@@ -18,7 +18,7 @@ First release.
   cardstock, sticker paper and Oracal 651/641 vinyl use Silhouette Studio's own
   Portrait values. A pen preset for drawing.
 - Advanced settings: force, speed, blade, passes, overcut and curve accuracy.
-- Manual blades: Kroy says which number to turn the blade to. An AutoBlade is
+- Manual blades: RizaCut says which number to turn the blade to. An AutoBlade is
   set automatically.
 - **Test cut**: 5 small squares in a row, the middle one with the current
   settings, the others weaker or stronger.

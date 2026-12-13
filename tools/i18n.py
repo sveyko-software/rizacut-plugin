@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Translation helper for the "kroy" gettext domain. Standard library only.
+"""Translation helper for the "rizacut" gettext domain. Standard library only.
 
-    python tools/i18n.py extract   # po/kroy.pot from the .inx and the Python sources
+    python tools/i18n.py extract   # po/rizacut.pot from the .inx and the Python sources
     python tools/i18n.py update    # add new strings to po/*.po (keeps translations)
-    python tools/i18n.py compile   # po/*.po -> extension/locale/<lang>/LC_MESSAGES/kroy.mo
+    python tools/i18n.py compile   # po/*.po -> extension/locale/<lang>/LC_MESSAGES/rizacut.mo
     python tools/i18n.py check     # fail if a .po misses strings or a .mo is stale
 
 Strings in Python are marked with _("...") or N_("..."). In the .inx file every
@@ -23,9 +23,9 @@ from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PO_DIR = ROOT / "po"
-POT = PO_DIR / "kroy.pot"
+POT = PO_DIR / "rizacut.pot"
 LOCALE_DIR = ROOT / "extension" / "locale"
-DOMAIN = "kroy"
+DOMAIN = "rizacut"
 PY_SOURCES = sorted(list((ROOT / "extension").glob("*.py")) + list((ROOT / "cutter_engine").glob("*.py")))
 INX_SOURCES = sorted((ROOT / "extension").glob("*.inx"))
 
@@ -44,7 +44,7 @@ def _inx_strings(path: Path) -> List[Tuple[str, str]]:
             if el.get(attr):
                 out.append((el.get(attr), rel))
         if tag in ("name", "label", "option", "item") and el.text and el.text.strip():
-            if tag == "name" and el.text.strip() == "Kroy":
+            if tag == "name" and el.text.strip() == "RizaCut":
                 continue
             out.append((el.text.strip(), rel))
     return out
@@ -149,7 +149,7 @@ def write_po(path: Path, header: str, cat: "Catalog", comment: str = "") -> None
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-POT_HEADER = ("Project-Id-Version: kroy\n"
+POT_HEADER = ("Project-Id-Version: rizacut\n"
               "MIME-Version: 1.0\n"
               "Content-Type: text/plain; charset=UTF-8\n"
               "Content-Transfer-Encoding: 8bit\n")
@@ -157,7 +157,7 @@ POT_HEADER = ("Project-Id-Version: kroy\n"
 
 def cmd_extract() -> int:
     PO_DIR.mkdir(exist_ok=True)
-    write_po(POT, POT_HEADER, extract(), "Kroy: strings to translate. Made by tools/i18n.py extract.")
+    write_po(POT, POT_HEADER, extract(), "RizaCut: strings to translate. Made by tools/i18n.py extract.")
     print("Wrote", POT.relative_to(ROOT))
     return 0
 
@@ -169,7 +169,7 @@ def cmd_update() -> int:
         header, old = read_po(po)
         merged = OrderedDict((k, (old.get(k, ("", []))[0], refs)) for k, (_, refs) in template.items())
         dropped = [k for k in old if k not in template]
-        comment = "Kroy: %s translation." % po.stem
+        comment = "RizaCut: %s translation." % po.stem
         write_po(po, header or POT_HEADER, merged, comment)
         missing = sum(1 for v in merged.values() if not v[0])
         print("%s: %d strings, %d untranslated, %d dropped" % (po.name, len(merged), missing, len(dropped)))

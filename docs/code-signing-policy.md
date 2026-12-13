@@ -1,6 +1,6 @@
 # Code signing policy
 
-Kroy's Windows installers (`Kroy-Setup-<version>.exe` and `.msi`) are signed.
+RizaCut's Windows installers (`RizaCut-Setup-<version>.exe` and `.msi`) are signed.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/),
 certificate by [SignPath Foundation](https://signpath.org/).
@@ -12,7 +12,7 @@ certificate by [SignPath Foundation](https://signpath.org/).
   clean Windows machine. No file is built or changed by hand.
 - Only tagged releases are signed. Each signing request is approved by hand by
   an approver (see below) before it is signed.
-- Signed files carry the product name "Kroy" and the release version.
+- Signed files carry the product name "RizaCut" and the release version.
 
 ## Team roles
 
@@ -31,14 +31,14 @@ This program will not transfer any information to other networked systems
 unless specifically requested by the user or the person installing or operating
 it.
 
-Kroy talks only to the Silhouette cutter connected by USB. It has no network
-code. The installer and Kroy's messages show links to the project's help pages,
+RizaCut talks only to the Silhouette cutter connected by USB. It has no network
+code. The installer and RizaCut's messages show links to the project's help pages,
 which open only when you click them.
 
 ## Install and uninstall
 
-The installer changes nothing outside Kroy's own folder
-(`%APPDATA%\inkscape\extensions\kroy`) and its uninstall entry. It needs no
+The installer changes nothing outside RizaCut's own folder
+(`%APPDATA%\inkscape\extensions\rizacut`) and its uninstall entry. It needs no
 administrator rights and does not change drivers. To uninstall, use
-Windows Settings > Apps (Apps & Features) > Kroy > Uninstall. This removes
+Windows Settings > Apps (Apps & Features) > RizaCut > Uninstall. This removes
 everything the installer added.

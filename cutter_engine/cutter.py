@@ -61,7 +61,7 @@ class Cutter:
             if foreign:
                 raise CutterNotFoundError(
                     _("The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for "
-                      "another program. Kroy needs the standard Windows driver \"USB Printing "
+                      "another program. RizaCut needs the standard Windows driver \"USB Printing "
                       "Support\". How to switch back: %s") % (foreign[0][0], foreign[0][1], TROUBLESHOOTING_URL))
             raise CutterNotFoundError(
                 _("No Silhouette cutter found. Is it switched on and connected by USB?")

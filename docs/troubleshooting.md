@@ -15,11 +15,11 @@
 
 ### The cutter uses the wrong driver (Zadig, libusb, WinUSB)
 
-Kroy talks to the cutter through the standard Windows driver **USB Printing
+RizaCut talks to the cutter through the standard Windows driver **USB Printing
 Support**. It needs no extra software and no administrator rights. Some other
 cutting programs ask you to install a different driver with **Zadig**
-(libusb0, libusbK or WinUSB). With such a driver, Kroy can't see the cutter.
-The installer and Kroy warn you when they detect this.
+(libusb0, libusbK or WinUSB). With such a driver, RizaCut can't see the cutter.
+The installer and RizaCut warn you when they detect this.
 
 To switch back (this needs administrator rights once):
 
@@ -46,7 +46,7 @@ then try again.
 ### "No mat is loaded"
 
 Put the material on the mat, push the mat gently against the rollers and press
-the cutter's load button, then click Apply again. Kroy stops at once instead
+the cutter's load button, then click Apply again. RizaCut stops at once instead
 of waiting, because Inkscape shows messages only after the extension ends.
 
 ### "Point ... is outside the cutting area"
@@ -57,7 +57,7 @@ right / Move down on the Cut tab. Turn on the preview to see where it lands.
 
 ### "Nothing to cut"
 
-Kroy cuts only objects with an outline (stroke). Give the shapes a stroke, or
+RizaCut cuts only objects with an outline (stroke). Give the shapes a stroke, or
 convert text to paths (Path > Object to Path). If "Cut only the selection" is
 on, check what is selected.
 
@@ -71,16 +71,16 @@ left guide.
 ### The material is not cut through, or the backing is cut too
 
 Do a test cut (see the [user guide](user-guide.md#test-cut-check-or-tune-a-material)).
-With a manual blade, check that its dial is at the number Kroy shows.
+With a manual blade, check that its dial is at the number RizaCut shows.
 
 ### Windows warns about an unknown publisher
 
 The installers are not code-signed yet. In the SmartScreen window choose
 **More info > Run anyway**.
 
-### Kroy is not in the Extensions menu
+### RizaCut is not in the Extensions menu
 
-Restart Inkscape after installing. If Kroy is not listed in Windows
+Restart Inkscape after installing. If RizaCut is not listed in Windows
 Settings > Apps, the installer did not find Inkscape and installed nothing. It
 finds Inkscape installed with its own installer from
 [inkscape.org](https://inkscape.org/release/), on any drive; the Microsoft
@@ -88,7 +88,7 @@ Store and portable versions are not found.
 
 ### The mat does not come out
 
-Press the cutter's own unload button. Kroy can't eject the mat: the cutter
+Press the cutter's own unload button. RizaCut can't eject the mat: the cutter
 has no command for it.
 
 ## Українська
@@ -104,11 +104,11 @@ has no command for it.
 
 ### Плотер використовує не той драйвер (Zadig, libusb, WinUSB)
 
-Kroy працює з плотером через стандартний драйвер Windows **Підтримка
+RizaCut працює з плотером через стандартний драйвер Windows **Підтримка
 USB-принтера** (USB Printing Support). Для нього не потрібні ні додаткові
 програми, ні права адміністратора. Деякі інші програми для різання просять
 встановити інший драйвер через **Zadig** (libusb0, libusbK або WinUSB). З таким
-драйвером Kroy плотера не бачить. Інсталятор і Kroy попереджають, коли
+драйвером RizaCut плотера не бачить. Інсталятор і RizaCut попереджають, коли
 виявляють таку ситуацію.
 
 Як повернути стандартний драйвер (один раз знадобляться права адміністратора):
@@ -139,7 +139,7 @@ Silhouette Studio з цим драйвером теж працює. Перест
 ### «Килимок не завантажено»
 
 Покладіть матеріал на килимок, легенько притисніть килимок до роликів,
-натисніть кнопку завантаження на плотері й знову натисніть «Застосувати». Kroy
+натисніть кнопку завантаження на плотері й знову натисніть «Застосувати». RizaCut
 зупиняється одразу, а не чекає, бо Inkscape показує повідомлення лише після
 завершення розширення.
 
@@ -152,7 +152,7 @@ Silhouette Studio з цим драйвером теж працює. Перест
 
 ### «Нема чого різати»
 
-Kroy вирізає лише об'єкти з контуром (обведенням). Додайте фігурам обведення
+RizaCut вирізає лише об'єкти з контуром (обведенням). Додайте фігурам обведення
 або перетворіть текст на контури (Контур > Об'єкт у контур). Якщо увімкнено
 «Вирізати лише виділене», перевірте, що виділено.
 
@@ -166,16 +166,16 @@ Kroy вирізає лише об'єкти з контуром (обведенн
 ### Матеріал не прорізається або прорізається й підкладка
 
 Зробіть тестове різання (див. [посібник користувача](user-guide.md#тестове-різання-перевірити-або-підібрати-матеріал)).
-Для ручного леза перевірте, що коліщатко стоїть на числі, яке показує Kroy.
+Для ручного леза перевірте, що коліщатко стоїть на числі, яке показує RizaCut.
 
 ### Windows попереджає про невідомого видавця
 
 Інсталятори ще не мають цифрового підпису. У вікні SmartScreen виберіть
 **Докладніше > Виконати все одно**.
 
-### Kroy немає в меню «Додатки»
+### RizaCut немає в меню «Додатки»
 
-Після встановлення перезапустіть Inkscape. Якщо Kroy немає в «Параметри >
+Після встановлення перезапустіть Inkscape. Якщо RizaCut немає в «Параметри >
 Програми», інсталятор не знайшов Inkscape і нічого не встановив. Він знаходить
 Inkscape, встановлений власним інсталятором з
 [inkscape.org](https://inkscape.org/release/), на будь-якому диску; версії з
@@ -183,5 +183,5 @@ Microsoft Store і портативні не знаходяться.
 
 ### Килимок не виходить
 
-Натисніть кнопку вивантаження на самому плотері. Kroy не може вивести килимок,
+Натисніть кнопку вивантаження на самому плотері. RizaCut не може вивести килимок,
 бо в плотера немає для цього команди.

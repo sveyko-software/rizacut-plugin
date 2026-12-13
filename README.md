@@ -1,4 +1,4 @@
-# Kroy
+# RizaCut
 
 Cut your Inkscape drawings on a Silhouette Portrait cutter, straight from the
 Inkscape **Extensions** menu, on Windows 10 and 11. No driver swap, no
@@ -8,7 +8,7 @@ administrator rights, and Silhouette Studio keeps working.
 
 ## Features
 
-- **Extensions > Kroy > Send to Cutter** cuts every visible object with an
+- **Extensions > RizaCut > Send to Cutter** cuts every visible object with an
   outline (stroke), or only the selection.
 - A preview window shows the mat, the cut lines in cutting order and the
   moves, before anything is sent.
@@ -22,7 +22,7 @@ administrator rights, and Silhouette Studio keeps working.
 ## Requirements
 
 - Windows 10 or 11.
-- Inkscape 1.2 or newer, installed with its installer (the Kroy installer
+- Inkscape 1.2 or newer, installed with its installer (the RizaCut installer
   installs nothing if it can't find Inkscape).
 - A Silhouette **Portrait 3** (tested). The Portrait 4 profile is included but
   not yet tested on hardware.
@@ -32,10 +32,10 @@ administrator rights, and Silhouette Studio keeps working.
 
 ## Install
 
-Download `Kroy-Setup-<version>.msi` (or the `.exe`, which shows the same
+Download `RizaCut-Setup-<version>.msi` (or the `.exe`, which shows the same
 screens) from the [Releases](https://github.com/vsveyko/cutter-plugin/releases)
 page and run it. It installs for the current user only. Restart Inkscape, then
-open **Extensions > Kroy > Send to Cutter**. To remove Kroy, use Windows
+open **Extensions > RizaCut > Send to Cutter**. To remove RizaCut, use Windows
 **Settings > Apps**.
 
 The installers are not code-signed yet, so Windows SmartScreen may warn about
@@ -66,8 +66,8 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
   library only, no Inkscape dependency). `python -m cutter_engine --help` is a
   command-line test tool; on Windows run it through `tools\cutter.cmd`, which
   uses Inkscape's Python.
-- `extension/` - the Inkscape extension (`kroy_send.inx`, `kroy_send.py`, the
-  preview window `kroy_preview.py`) and its translations.
+- `extension/` - the Inkscape extension (`rizacut_send.inx`, `rizacut_send.py`, the
+  preview window `rizacut_preview.py`) and its translations.
 - `installer/msi/` - the per-user WiX 5 MSI and the Burn `.exe` wrapper, built
   by GitHub Actions (`.github/workflows/build.yml`). A `v*` tag must match
   `__version__` in `cutter_engine/__init__.py`.
@@ -75,12 +75,12 @@ provided by [SignPath.io](https://about.signpath.io/), certificate by
 - `tests/` - run with `python -m unittest discover -s tests -t .`; the extension
   tests need `inkex` (see the workflow).
 
-Translations live in `po/` (gettext domain `kroy`). After changing a message:
+Translations live in `po/` (gettext domain `rizacut`). After changing a message:
 
 ```
 python tools/i18n.py update    # add new strings to po/*.po
 # translate the empty msgstr entries
-python tools/i18n.py compile   # build extension/locale/<lang>/LC_MESSAGES/kroy.mo
+python tools/i18n.py compile   # build extension/locale/<lang>/LC_MESSAGES/rizacut.mo
 ```
 
 The USB method comes from
@@ -90,15 +90,15 @@ The USB method comes from
 
 ## Українська
 
-Kroy вирізає малюнки з Inkscape на плотерах Silhouette Portrait прямо з меню
+RizaCut вирізає малюнки з Inkscape на плотерах Silhouette Portrait прямо з меню
 **Додатки** в Windows 10 і 11. Без заміни драйвера, без прав адміністратора,
 і Silhouette Studio працює далі.
 
 - Потрібні: Windows 10 або 11, Inkscape 1.2 або новіший, плотер **Portrait 3**
   (перевірено; профіль Portrait 4 є, але ще не перевірений).
-- Встановлення: завантажте `Kroy-Setup-<версія>.msi` (або `.exe`) зі сторінки
+- Встановлення: завантажте `RizaCut-Setup-<версія>.msi` (або `.exe`) зі сторінки
   [Releases](https://github.com/vsveyko/cutter-plugin/releases) і запустіть.
-  Перезапустіть Inkscape і відкрийте **Додатки > Kroy > Надіслати на плотер**.
+  Перезапустіть Inkscape і відкрийте **Додатки > RizaCut > Надіслати на плотер**.
 - [Посібник користувача](docs/user-guide.md#українська) ·
   [Усунення несправностей](docs/troubleshooting.md#українська)
 

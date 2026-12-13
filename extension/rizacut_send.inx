@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<inkscape-extension translationdomain="kroy" xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+<inkscape-extension translationdomain="rizacut" xmlns="http://www.inkscape.org/namespace/inkscape/extension">
   <name>Send to Cutter</name>
-  <id>org.kroy.send_to_cutter</id>
+  <id>org.rizacut.send_to_cutter</id>
   <param name="tab" type="notebook">
     <page name="cut" gui-text="Cut">
       <param name="material" type="optiongroup" appearance="combo" gui-text="Material:">
@@ -49,7 +49,7 @@
       <label>Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first.</label>
     </page>
     <page name="about" gui-text="About">
-      <label appearance="header">Kroy 1.0</label>
+      <label appearance="header">RizaCut 1.0</label>
       <label>Author: Valeriy Sveyko</label>
       <label>Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later.</label>
       <label>"Silhouette" and "Portrait" are trademarks of Silhouette America, Inc. Not affiliated with them.</label>
@@ -58,10 +58,10 @@
   <effect needs-live-preview="false">
     <object-type>all</object-type>
     <effects-menu>
-      <submenu name="Kroy"/>
+      <submenu name="RizaCut"/>
     </effects-menu>
   </effect>
   <script>
-    <command location="inx" interpreter="python">kroy_send.py</command>
+    <command location="inx" interpreter="python">rizacut_send.py</command>
   </script>
 </inkscape-extension>

@@ -1,23 +1,23 @@
-# Kroy user guide
+# RizaCut user guide
 
 [English](#english) · [Українська](#українська)
 
 ## English
 
-Kroy cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter
+RizaCut cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter
 (the Portrait 3 is tested; the Portrait 4 is not yet).
 
 ### Install
 
 1. Install Inkscape 1.2 or newer first, with its normal installer.
-2. Download `Kroy-Setup-<version>.msi` (or the `.exe`) from the
+2. Download `RizaCut-Setup-<version>.msi` (or the `.exe`) from the
    [Releases](https://github.com/vsveyko/cutter-plugin/releases) page and run
    it. No administrator rights are needed. If Inkscape isn't found, the
    installer says so and installs nothing.
-3. Restart Inkscape. Kroy is under **Extensions > Kroy > Send to Cutter**.
+3. Restart Inkscape. RizaCut is under **Extensions > RizaCut > Send to Cutter**.
 
-To update, run the newer installer. To remove Kroy, open Windows **Settings >
-Apps**, find "Kroy" and choose Uninstall.
+To update, run the newer installer. To remove RizaCut, open Windows **Settings >
+Apps**, find "RizaCut" and choose Uninstall.
 
 If the cutter is not found, see [troubleshooting](troubleshooting.md).
 
@@ -26,14 +26,14 @@ If the cutter is not found, see [troubleshooting](troubleshooting.md).
 1. Close Silhouette Studio. Only one program can talk to the cutter at a time.
 2. Put the material on the mat, push the mat gently against the rollers and press
    the cutter's load button.
-3. In Inkscape, open **Extensions > Kroy > Send to Cutter**.
-4. On the **Cut** tab, choose the material. Kroy cuts every visible object that has
+3. In Inkscape, open **Extensions > RizaCut > Send to Cutter**.
+4. On the **Cut** tab, choose the material. RizaCut cuts every visible object that has
    an outline (stroke). Fill is ignored. Convert text to paths first
    (Path > Object to Path).
 5. Click **Apply**. A preview shows what will be cut. Confirm it to cut.
 6. Press the cutter's unload button to take the mat out.
 
-**Manual blade:** after the cut, Kroy says which number to turn the blade to (for
+**Manual blade:** after the cut, RizaCut says which number to turn the blade to (for
 example "turn it to 5"). Turn the blade's dial before you cut. An AutoBlade is
 set automatically.
 
@@ -48,7 +48,7 @@ set automatically.
   Clone), or they are skipped.
 - Holes and inner shapes are cut before the shapes around them, so the piece
   stays in place.
-- If part of the drawing is outside the cutting area, nothing is cut and Kroy
+- If part of the drawing is outside the cutting area, nothing is cut and RizaCut
   says which point is outside.
 
 ### Options on the Cut tab
@@ -88,7 +88,7 @@ material doesn't come out, or the backing is cut too).
    position set there (Move right / Move down), so several tests fit side by
    side on one sheet. With a manual blade, turn it to the material's blade
    number first (see the table above).
-2. On the **Cutter** tab, choose **Test cut** and click **Apply**. Kroy cuts
+2. On the **Cutter** tab, choose **Test cut** and click **Apply**. RizaCut cuts
    5 small squares in a row, about 5 x 1 cm in all. The middle square (3) uses
    the material's settings. Squares 1 and 2 are weaker, 4 and 5 stronger
    (force -4, -2, +2, +4).
@@ -107,20 +107,20 @@ that value.
 
 ## Українська
 
-Kroy вирізає малюнки з Inkscape на плотерах Silhouette Portrait 3 і Portrait 4
+RizaCut вирізає малюнки з Inkscape на плотерах Silhouette Portrait 3 і Portrait 4
 (Portrait 3 перевірено, Portrait 4 ще ні).
 
 ### Встановлення
 
 1. Спершу встановіть Inkscape 1.2 або новіший звичайним інсталятором.
-2. Завантажте `Kroy-Setup-<версія>.msi` (або `.exe`) зі сторінки
+2. Завантажте `RizaCut-Setup-<версія>.msi` (або `.exe`) зі сторінки
    [Releases](https://github.com/vsveyko/cutter-plugin/releases) і запустіть.
    Права адміністратора не потрібні. Якщо Inkscape не знайдено, інсталятор
    про це скаже і нічого не встановить.
-3. Перезапустіть Inkscape. Kroy знаходиться в меню **Додатки > Kroy > Надіслати на плотер**.
+3. Перезапустіть Inkscape. RizaCut знаходиться в меню **Додатки > RizaCut > Надіслати на плотер**.
 
-Щоб оновити, запустіть новіший інсталятор. Щоб видалити Kroy, відкрийте
-**Параметри > Програми** Windows, знайдіть «Kroy» і виберіть «Видалити».
+Щоб оновити, запустіть новіший інсталятор. Щоб видалити RizaCut, відкрийте
+**Параметри > Програми** Windows, знайдіть «RizaCut» і виберіть «Видалити».
 
 Якщо плотер не знайдено, див. [усунення несправностей](troubleshooting.md).
 
@@ -129,15 +129,15 @@ Kroy вирізає малюнки з Inkscape на плотерах Silhouette 
 1. Закрийте Silhouette Studio. З плотером може працювати лише одна програма.
 2. Покладіть матеріал на килимок, легенько притисніть килимок до роликів і
    натисніть кнопку завантаження на плотері.
-3. В Inkscape відкрийте **Додатки > Kroy > Надіслати на плотер**.
-4. На вкладці **Різання** виберіть матеріал. Kroy вирізає кожен видимий об'єкт
+3. В Inkscape відкрийте **Додатки > RizaCut > Надіслати на плотер**.
+4. На вкладці **Різання** виберіть матеріал. RizaCut вирізає кожен видимий об'єкт
    із контуром (обведенням). Заливка не враховується. Текст спершу перетворіть
    на контури (Контур > Об'єкт у контур).
 5. Натисніть **Застосувати**. Попередній перегляд покаже, що буде вирізано.
    Підтвердьте, щоб вирізати.
 6. Натисніть кнопку вивантаження на плотері, щоб вийняти килимок.
 
-**Ручне лезо:** після різання Kroy підкаже, на яке число повернути лезо
+**Ручне лезо:** після різання RizaCut підкаже, на яке число повернути лезо
 (наприклад «поверніть його на 5»). Повертайте коліщатко леза перед різанням.
 AutoBlade налаштовується автоматично.
 
@@ -153,7 +153,7 @@ AutoBlade налаштовується автоматично.
   Від'єднати клон), інакше їх буде пропущено.
 - Отвори і внутрішні фігури вирізаються раніше за фігури навколо них, щоб
   деталь не зсувалася.
-- Якщо частина малюнка виходить за зону різання, нічого не вирізається, а Kroy
+- Якщо частина малюнка виходить за зону різання, нічого не вирізається, а RizaCut
   показує, яка точка поза зоною.
 
 ### Параметри на вкладці «Різання»
@@ -195,7 +195,7 @@ AutoBlade налаштовується автоматично.
    аркуші поміститься кілька тестів. Ручне лезо спершу поверніть на число
    леза для цього матеріалу (див. таблицю вище).
 2. На вкладці **Плотер** виберіть **Тестове різання** і натисніть
-   **Застосувати**. Kroy виріже в ряд 5 маленьких квадратів, разом приблизно
+   **Застосувати**. RizaCut виріже в ряд 5 маленьких квадратів, разом приблизно
    5 x 1 см. Середній квадрат (3) — з параметрами матеріалу. Квадрати 1 і 2
    слабше, 4 і 5 сильніше (тиск -4, -2, +2, +4).
 3. Відділіть квадрати. Найкращий — **найслабший**, що чисто прорізає матеріал

@@ -1,4 +1,4 @@
-"""Translations for messages the user sees (gettext domain "kroy").
+"""Translations for messages the user sees (gettext domain "rizacut").
 
 The engine stays English until ``setup()`` is called; the Inkscape extension
 calls it with its own ``locale`` folder. The language comes from the usual
@@ -14,7 +14,7 @@ import os
 import sys
 from typing import List, Optional
 
-DOMAIN = "kroy"
+DOMAIN = "rizacut"
 _translation: gettext.NullTranslations = gettext.NullTranslations()
 _languages_used: Optional[List[str]] = None
 

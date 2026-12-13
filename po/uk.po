@@ -1,174 +1,174 @@
-# Kroy: uk translation.
+# RizaCut: uk translation.
 msgid ""
 msgstr ""
-"Project-Id-Version: kroy\n"
+"Project-Id-Version: rizacut\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: uk\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Send to Cutter"
 msgstr "Надіслати на плотер"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cut"
 msgstr "Різання"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Material:"
 msgstr "Матеріал:"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:22
+#: extension/rizacut_send.inx cutter_engine/presets.py:22
 msgid "Copy paper, 80 g/m²"
 msgstr "Офісний папір, 80 г/м²"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:24
+#: extension/rizacut_send.inx cutter_engine/presets.py:24
 msgid "Cardstock, 200-250 g/m²"
 msgstr "Картон, 200-250 г/м²"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:26
+#: extension/rizacut_send.inx cutter_engine/presets.py:26
 msgid "Sticker paper (kiss cut)"
 msgstr "Папір для наліпок (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:28
+#: extension/rizacut_send.inx cutter_engine/presets.py:28
 msgid "Oracal 651 vinyl (kiss cut)"
 msgstr "Вініл Oracal 651 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:29
+#: extension/rizacut_send.inx cutter_engine/presets.py:29
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr "Вініл Oracal 641 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:32
+#: extension/rizacut_send.inx cutter_engine/presets.py:32
 msgid "Oracal/Oramask 810 stencil film (kiss cut)"
 msgstr "Трафаретна плівка Oracal/Oramask 810 (надріз)"
 
-#: extension/kroy_send.inx cutter_engine/presets.py:33
+#: extension/rizacut_send.inx cutter_engine/presets.py:33
 msgid "Pen (draw)"
 msgstr "Ручка (малювання)"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cut only the selection (if any)"
 msgstr "Вирізати лише виділене (якщо є)"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Show a preview before cutting"
 msgstr "Показати попередній перегляд перед різанням"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Preview only, do not cut"
 msgstr "Лише перегляд, не різати"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Position on the mat"
 msgstr "Розташування на килимку"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "The top-left corner of the page is the top-left corner of the mat."
 msgstr "Верхній лівий кут сторінки відповідає верхньому лівому куту килимка."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Move right (mm):"
 msgstr "Зсунути праворуч (мм):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Move down (mm):"
 msgstr "Зсунути вниз (мм):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Every visible object with an outline (stroke) is cut. Fill is ignored. Convert text to paths first."
 msgstr "Ріжеться кожен видимий об'єкт з обведенням. Заливка не враховується. Текст спершу перетворіть на контури."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Advanced"
 msgstr "Додатково"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Use these settings instead of the material preset"
 msgstr "Використовувати ці параметри замість налаштувань матеріалу"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Force (1-33):"
 msgstr "Тиск (1-33):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Speed (1-30):"
 msgstr "Швидкість (1-30):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Blade (1-10, 0 = leave as set):"
 msgstr "Лезо (1-10, 0 = не змінювати):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Passes:"
 msgstr "Проходів:"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Overcut for closed shapes (mm, 0 = off):"
 msgstr "Перекриття різу для замкнених фігур (мм, 0 = вимкнено):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Curve accuracy (mm):"
 msgstr "Точність кривих (мм):"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cutter"
 msgstr "Плотер"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "On Apply:"
 msgstr "Після «Застосувати»:"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Show cutter info"
 msgstr "Показати відомості про плотер"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Test cut"
 msgstr "Тестове різання"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Test cut: check or tune a material"
 msgstr "Тестове різання: перевірити або підібрати матеріал"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "1. Choose the material on the Cut tab."
 msgstr "1. Виберіть матеріал на вкладці «Різання»."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5)."
 msgstr "2. «Застосувати» виріже в ряд 5 маленьких квадратів. Середній (3) — з параметрами матеріалу, інші слабше (1, 2) або сильніше (4, 5)."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr "3. Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "4. If it is not square 3: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
 msgstr "4. Якщо це не квадрат 3: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його значення. Вони запам'ятовуються."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
 msgstr "Завантажуйте й вивантажуйте килимок кнопками на плотері. Спершу закрийте Silhouette Studio."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "About"
 msgstr "Про програму"
 
-#: extension/kroy_send.inx
-msgid "Kroy 1.0"
-msgstr "Kroy 1.0"
+#: extension/rizacut_send.inx
+msgid "RizaCut 1.0"
+msgstr "RizaCut 1.0"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Author: Valeriy Sveyko"
 msgstr "Автор: Valeriy Sveyko"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
 msgstr "Ріже малюнки з Inkscape на плотерах Silhouette Portrait 3 і 4. Вільне програмне забезпечення, GPL-2.0-or-later."
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "\"Silhouette\" and \"Portrait\" are trademarks of Silhouette America, Inc. Not affiliated with them."
 msgstr "«Silhouette» і «Portrait» є торговельними марками Silhouette America, Inc. Проєкт з ними не пов'язаний."
 
@@ -196,7 +196,7 @@ msgstr "Помилка обміну через USB (помилка Windows %d)."
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr "На плотер записано не все (%d з %d байтів)."
 
-#: cutter_engine/cutter.py:172 cutter_engine/cutter.py:197 extension/kroy_send.py:287
+#: cutter_engine/cutter.py:172 cutter_engine/cutter.py:197 extension/rizacut_send.py:287
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
@@ -217,8 +217,8 @@ msgid "Note: USB id says %s but firmware says %r."
 msgstr "Увага: за USB-ідентифікатором це %s, а прошивка повідомляє %r."
 
 #: cutter_engine/cutter.py:63
-msgid "The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for another program. Kroy needs the standard Windows driver \"USB Printing Support\". How to switch back: %s"
-msgstr "Плотер (%s) використовує драйвер \"%s\", імовірно встановлений програмою Zadig для іншої програми. Kroy потребує стандартного драйвера Windows \"USB Printing Support\" (\"Підтримка USB-принтера\"). Як повернути його: %s"
+msgid "The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for another program. RizaCut needs the standard Windows driver \"USB Printing Support\". How to switch back: %s"
+msgstr "Плотер (%s) використовує драйвер \"%s\", імовірно встановлений програмою Zadig для іншої програми. RizaCut потребує стандартного драйвера Windows \"USB Printing Support\" (\"Підтримка USB-принтера\"). Як повернути його: %s"
 
 #: cutter_engine/cutter.py:67
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
@@ -236,115 +236,115 @@ msgstr "Плотер не перейшов у стан готовності (о�
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr "Точка (%.1f мм, %.1f мм) поза зоною різання (%.0f x %.0f мм)."
 
-#: extension/kroy_preview.py:86
+#: extension/rizacut_preview.py:86
 msgid "this edge goes into the cutter first"
 msgstr "цей край заходить у плотер першим"
 
-#: extension/kroy_preview.py:197
+#: extension/rizacut_preview.py:197
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: extension/kroy_preview.py:199
+#: extension/rizacut_preview.py:199
 msgid "Cut now"
 msgstr "Різати"
 
-#: extension/kroy_preview.py:206
+#: extension/rizacut_preview.py:206
 msgid "Close"
 msgstr "Закрити"
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "cut line"
 msgstr "лінія різу"
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "first cut"
 msgstr "перший різ"
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "move (blade up)"
 msgstr "переміщення (лезо підняте)"
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "Inkscape page"
 msgstr "сторінка Inkscape"
 
-#: extension/kroy_send.py:56
+#: extension/rizacut_send.py:56
 msgid "To take the mat out, press the unload button on the cutter."
 msgstr "Щоб вийняти килимок, натисніть кнопку вивантаження на плотері."
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "ready"
 msgstr "готовий"
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "moving"
 msgstr "рухається"
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "unloaded"
 msgstr "килимок не завантажено"
 
-#: extension/kroy_send.py:291
+#: extension/rizacut_send.py:291
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr "Об'єктів: %d, ліній різу: %d. Розмір малюнка %.1f x %.1f мм, відступ від кута килимка: %.1f мм праворуч і %.1f мм униз."
 
-#: extension/kroy_send.py:326
+#: extension/rizacut_send.py:326
 msgid "custom"
 msgstr "власні"
 
-#: extension/kroy_send.py:327
+#: extension/rizacut_send.py:327
 msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
 msgstr "Параметри: %s (лезо %s, тиск %d, швидкість %d, проходів %d)."
 
-#: extension/kroy_send.py:367 extension/kroy_send.py:328
+#: extension/rizacut_send.py:367 extension/rizacut_send.py:328
 msgid "keep"
 msgstr "без змін"
 
-#: extension/kroy_send.py:363
+#: extension/rizacut_send.py:363
 msgid "Square %d: force %d"
 msgstr "Квадрат %d: тиск %d"
 
-#: extension/kroy_send.py:77
+#: extension/rizacut_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
 msgstr "Пропущено об'єктів без обведення: %d. Ріжуться лише об'єкти з обведенням."
 
-#: extension/kroy_send.py:80
+#: extension/rizacut_send.py:80
 msgid "%d text object(s) were skipped. Convert text to paths first (Path > Object to Path)."
 msgstr "Пропущено текстових об'єктів: %d. Спершу перетворіть текст на контури (Контур > Об'єкт у контур)."
 
-#: extension/kroy_send.py:83
+#: extension/rizacut_send.py:83
 msgid "%d clone(s) were skipped. Unlink them first (Edit > Clone > Unlink Clone)."
 msgstr "Пропущено клонів: %d. Спершу від'єднайте їх (Зміни > Клонування > Від'єднати клон)."
 
-#: extension/kroy_send.py:86
+#: extension/rizacut_send.py:86
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:330
+#: extension/rizacut_send.py:330
 msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
 msgstr "Ручне лезо: перед різанням поверніть його на %d. AutoBlade налаштовується автоматично."
 
-#: extension/kroy_send.py:365
+#: extension/rizacut_send.py:365
 msgid "(current settings)"
 msgstr "(поточні параметри)"
 
-#: extension/kroy_send.py:296
+#: extension/rizacut_send.py:296
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr "Частина малюнка виходить вище або лівіше кута сторінки (верхнього лівого кута килимка). Пересуньте її на сторінку або задайте зсув."
 
-#: extension/kroy_send.py:308
-msgid "Kroy: cut preview (%s)"
-msgstr "Kroy: попередній перегляд різання (%s)"
+#: extension/rizacut_send.py:308
+msgid "RizaCut: cut preview (%s)"
+msgstr "RizaCut: попередній перегляд різання (%s)"
 
-#: extension/kroy_send.py:313
+#: extension/rizacut_send.py:313
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:375
+#: extension/rizacut_send.py:375
 msgid "If all are too weak or too strong, enter a higher or lower force there and test again."
 msgstr "Якщо всі заслабкі або засильні, введіть там більший або менший тиск і повторіть тест."
 
-#: extension/kroy_send.py:346
+#: extension/rizacut_send.py:346
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -356,26 +356,26 @@ msgstr ""
 "Стан: %s\n"
 "Ширина різання: %.0f мм, килимок %g x %g дюймів"
 
-#: extension/kroy_send.py:322
+#: extension/rizacut_send.py:322
 msgid "Done."
 msgstr "Готово."
 
-#: extension/kroy_send.py:316
+#: extension/rizacut_send.py:316
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
 
-#: extension/kroy_send.py:373
+#: extension/rizacut_send.py:373
 msgid "If it is not the current one: on the Advanced tab, tick \"Use these settings\" and enter its force, speed %d and blade %s."
 msgstr "Якщо це не поточний: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його тиск, швидкість %d і лезо %s."
 
-#: extension/kroy_send.py:371
+#: extension/rizacut_send.py:371
 msgid "Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr "Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
 
-#: extension/kroy_send.py:370
+#: extension/rizacut_send.py:370
 msgid "All squares: speed %d, blade %s."
 msgstr "Усі квадрати: швидкість %d, лезо %s."
 
-#: extension/kroy_send.py:369
+#: extension/rizacut_send.py:369
 msgid "Test cut done, from left to right:"
 msgstr "Тестове різання виконано, зліва направо:"

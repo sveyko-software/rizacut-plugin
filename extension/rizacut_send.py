@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inkscape extension: send the drawing to a Silhouette cutter.
 
-Extensions > Kroy > Send to Cutter...
+Extensions > RizaCut > Send to Cutter...
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from cutter_engine.shapes import calibration_forces, calibration_squares  # noqa
 from cutter_engine.profiles import PORTRAIT_3, profile_for_product_id  # noqa: E402
 from cutter_engine.transport import TransportError, find_devices  # noqa: E402
 
-import kroy_preview  # noqa: E402
+import rizacut_preview  # noqa: E402
 
 LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locale")
 
@@ -225,8 +225,8 @@ class SendToCutter(inkex.EffectExtension):
 
     # Hooks for tests: replaced to inject a fake cutter and a fake window.
     connect = staticmethod(Cutter.connect)
-    preview_window = staticmethod(kroy_preview.show_preview)
-    preview_available = staticmethod(kroy_preview.available)
+    preview_window = staticmethod(rizacut_preview.show_preview)
+    preview_available = staticmethod(rizacut_preview.available)
 
     def expected_profile(self):
         """The connected cutter's profile if one is plugged in, else Portrait 3."""
@@ -305,7 +305,7 @@ class SendToCutter(inkex.EffectExtension):
                 mat_h = prof.mat_size_in[1] * 25.4
                 go = self.preview_window(
                     paths, mat_w, mat_h, prof.width_mm, self.page_size_mm(),
-                    _("Kroy: cut preview (%s)") % prof.name, details, notes,
+                    _("RizaCut: cut preview (%s)") % prof.name, details, notes,
                     can_cut=not check_only)
                 if check_only:
                     return
@@ -346,9 +346,9 @@ class SendToCutter(inkex.EffectExtension):
                 self.msg(_("Model: %s\nFirmware: %s\nStatus: %s\nCutting width: %.0f mm, mat %g x %g in")
                          % (cutter.profile.name, fw, _(cutter.status()), cutter.profile.width_mm,
                             cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1])
-                         + "\n\nKroy %s, language: %s, Inkscape catalog: %s" % (
+                         + "\n\nRizaCut %s, language: %s, Inkscape catalog: %s" % (
                              __version__, i18n.describe(),
-                             "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "kroy" else "not found"))
+                             "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "rizacut" else "not found"))
             else:
                 self.test_cut(cutter)
 

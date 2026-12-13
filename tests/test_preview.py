@@ -13,7 +13,7 @@ try:
 except ImportError:  # pragma: no cover
     cairo = None
 
-import kroy_preview
+import rizacut_preview
 from cutter_engine.geometry import order_for_cutting
 
 
@@ -30,8 +30,8 @@ class PreviewRender(unittest.TestCase):
         paths = order_for_cutting([square(20, 20, 60), circle, square(120, 40, 30), [(20, 150), (180, 150)]])
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, 420, 600)
         ctx = cairo.Context(surf)
-        kroy_preview.draw_preview(ctx, 420, 600, paths, 203.2, 304.8, 203.0, (210.0, 297.0))
-        out = os.environ.get("PREVIEW_PNG") or os.path.join(tempfile.gettempdir(), "kroy_preview_test.png")
+        rizacut_preview.draw_preview(ctx, 420, 600, paths, 203.2, 304.8, 203.0, (210.0, 297.0))
+        out = os.environ.get("PREVIEW_PNG") or os.path.join(tempfile.gettempdir(), "rizacut_preview_test.png")
         surf.write_to_png(out)
         self.assertGreater(os.path.getsize(out), 1000)
 

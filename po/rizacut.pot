@@ -1,172 +1,172 @@
-# Kroy: strings to translate. Made by tools/i18n.py extract.
+# RizaCut: strings to translate. Made by tools/i18n.py extract.
 msgid ""
 msgstr ""
-"Project-Id-Version: kroy\n"
+"Project-Id-Version: rizacut\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Send to Cutter"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cut"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Material:"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:22
+#: extension/rizacut_send.inx cutter_engine/presets.py:22
 msgid "Copy paper, 80 g/m²"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:24
+#: extension/rizacut_send.inx cutter_engine/presets.py:24
 msgid "Cardstock, 200-250 g/m²"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:26
+#: extension/rizacut_send.inx cutter_engine/presets.py:26
 msgid "Sticker paper (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:28
+#: extension/rizacut_send.inx cutter_engine/presets.py:28
 msgid "Oracal 651 vinyl (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:29
+#: extension/rizacut_send.inx cutter_engine/presets.py:29
 msgid "Oracal 641 vinyl (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:32
+#: extension/rizacut_send.inx cutter_engine/presets.py:32
 msgid "Oracal/Oramask 810 stencil film (kiss cut)"
 msgstr ""
 
-#: extension/kroy_send.inx cutter_engine/presets.py:33
+#: extension/rizacut_send.inx cutter_engine/presets.py:33
 msgid "Pen (draw)"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cut only the selection (if any)"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Show a preview before cutting"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Preview only, do not cut"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Position on the mat"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "The top-left corner of the page is the top-left corner of the mat."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Move right (mm):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Move down (mm):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Every visible object with an outline (stroke) is cut. Fill is ignored. Convert text to paths first."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Advanced"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Use these settings instead of the material preset"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Force (1-33):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Speed (1-30):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Blade (1-10, 0 = leave as set):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Passes:"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Overcut for closed shapes (mm, 0 = off):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Curve accuracy (mm):"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cutter"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "On Apply:"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Show cutter info"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Test cut"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Test cut: check or tune a material"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "1. Choose the material on the Cut tab."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5)."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "4. If it is not square 3: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "About"
 msgstr ""
 
-#: extension/kroy_send.inx
-msgid "Kroy 1.0"
+#: extension/rizacut_send.inx
+msgid "RizaCut 1.0"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Author: Valeriy Sveyko"
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
 msgstr ""
 
-#: extension/kroy_send.inx
+#: extension/rizacut_send.inx
 msgid "\"Silhouette\" and \"Portrait\" are trademarks of Silhouette America, Inc. Not affiliated with them."
 msgstr ""
 
@@ -194,7 +194,7 @@ msgstr ""
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr ""
 
-#: cutter_engine/cutter.py:172 cutter_engine/cutter.py:197 extension/kroy_send.py:287
+#: cutter_engine/cutter.py:172 cutter_engine/cutter.py:197 extension/rizacut_send.py:287
 msgid "Nothing to cut."
 msgstr ""
 
@@ -215,7 +215,7 @@ msgid "Note: USB id says %s but firmware says %r."
 msgstr ""
 
 #: cutter_engine/cutter.py:63
-msgid "The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for another program. Kroy needs the standard Windows driver \"USB Printing Support\". How to switch back: %s"
+msgid "The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for another program. RizaCut needs the standard Windows driver \"USB Printing Support\". How to switch back: %s"
 msgstr ""
 
 #: cutter_engine/cutter.py:67
@@ -234,115 +234,115 @@ msgstr ""
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr ""
 
-#: extension/kroy_preview.py:86
+#: extension/rizacut_preview.py:86
 msgid "this edge goes into the cutter first"
 msgstr ""
 
-#: extension/kroy_preview.py:197
+#: extension/rizacut_preview.py:197
 msgid "Cancel"
 msgstr ""
 
-#: extension/kroy_preview.py:199
+#: extension/rizacut_preview.py:199
 msgid "Cut now"
 msgstr ""
 
-#: extension/kroy_preview.py:206
+#: extension/rizacut_preview.py:206
 msgid "Close"
 msgstr ""
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "cut line"
 msgstr ""
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "first cut"
 msgstr ""
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "move (blade up)"
 msgstr ""
 
-#: extension/kroy_preview.py:181
+#: extension/rizacut_preview.py:181
 msgid "Inkscape page"
 msgstr ""
 
-#: extension/kroy_send.py:56
+#: extension/rizacut_send.py:56
 msgid "To take the mat out, press the unload button on the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "ready"
 msgstr ""
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "moving"
 msgstr ""
 
-#: extension/kroy_send.py:60
+#: extension/rizacut_send.py:60
 msgid "unloaded"
 msgstr ""
 
-#: extension/kroy_send.py:291
+#: extension/rizacut_send.py:291
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr ""
 
-#: extension/kroy_send.py:326
+#: extension/rizacut_send.py:326
 msgid "custom"
 msgstr ""
 
-#: extension/kroy_send.py:327
+#: extension/rizacut_send.py:327
 msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
 msgstr ""
 
-#: extension/kroy_send.py:367 extension/kroy_send.py:328
+#: extension/rizacut_send.py:367 extension/rizacut_send.py:328
 msgid "keep"
 msgstr ""
 
-#: extension/kroy_send.py:363
+#: extension/rizacut_send.py:363
 msgid "Square %d: force %d"
 msgstr ""
 
-#: extension/kroy_send.py:77
+#: extension/rizacut_send.py:77
 msgid "%d object(s) without an outline (stroke) were skipped. Only objects with a stroke are cut."
 msgstr ""
 
-#: extension/kroy_send.py:80
+#: extension/rizacut_send.py:80
 msgid "%d text object(s) were skipped. Convert text to paths first (Path > Object to Path)."
 msgstr ""
 
-#: extension/kroy_send.py:83
+#: extension/rizacut_send.py:83
 msgid "%d clone(s) were skipped. Unlink them first (Edit > Clone > Unlink Clone)."
 msgstr ""
 
-#: extension/kroy_send.py:86
+#: extension/rizacut_send.py:86
 msgid "%d hidden object(s) were skipped."
 msgstr ""
 
-#: extension/kroy_send.py:330
+#: extension/rizacut_send.py:330
 msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
 msgstr ""
 
-#: extension/kroy_send.py:365
+#: extension/rizacut_send.py:365
 msgid "(current settings)"
 msgstr ""
 
-#: extension/kroy_send.py:296
+#: extension/rizacut_send.py:296
 msgid "Part of the drawing is above or left of the page corner (top-left of the mat). Move it onto the page, or use the offsets."
 msgstr ""
 
-#: extension/kroy_send.py:308
-msgid "Kroy: cut preview (%s)"
+#: extension/rizacut_send.py:308
+msgid "RizaCut: cut preview (%s)"
 msgstr ""
 
-#: extension/kroy_send.py:313
+#: extension/rizacut_send.py:313
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr ""
 
-#: extension/kroy_send.py:375
+#: extension/rizacut_send.py:375
 msgid "If all are too weak or too strong, enter a higher or lower force there and test again."
 msgstr ""
 
-#: extension/kroy_send.py:346
+#: extension/rizacut_send.py:346
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -350,26 +350,26 @@ msgid ""
 "Cutting width: %.0f mm, mat %g x %g in"
 msgstr ""
 
-#: extension/kroy_send.py:322
+#: extension/rizacut_send.py:322
 msgid "Done."
 msgstr ""
 
-#: extension/kroy_send.py:316
+#: extension/rizacut_send.py:316
 msgid "Check only, nothing was sent."
 msgstr ""
 
-#: extension/kroy_send.py:373
+#: extension/rizacut_send.py:373
 msgid "If it is not the current one: on the Advanced tab, tick \"Use these settings\" and enter its force, speed %d and blade %s."
 msgstr ""
 
-#: extension/kroy_send.py:371
+#: extension/rizacut_send.py:371
 msgid "Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr ""
 
-#: extension/kroy_send.py:370
+#: extension/rizacut_send.py:370
 msgid "All squares: speed %d, blade %s."
 msgstr ""
 
-#: extension/kroy_send.py:369
+#: extension/rizacut_send.py:369
 msgid "Test cut done, from left to right:"
 msgstr ""

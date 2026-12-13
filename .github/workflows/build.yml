@@ -56,39 +56,39 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $v = "${{ steps.ver.outputs.version }}"
           $mv = "${{ steps.ver.outputs.msiversion }}"
-          dotnet build installer/msi/KroyCA/KroyCA.csproj -c Release | Out-Host
+          dotnet build installer/msi/RizaCutCA/RizaCutCA.csproj -c Release | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "custom action build failed" }
-          $ca = (Get-ChildItem installer/msi/KroyCA/bin/Release -Recurse -Filter 'KroyCA.CA.dll')[0].FullName
+          $ca = (Get-ChildItem installer/msi/RizaCutCA/bin/Release -Recurse -Filter 'RizaCutCA.CA.dll')[0].FullName
           dotnet tool install --global wix --version 5.0.2 | Out-Host
           wix extension add -g WixToolset.UI.wixext/5.0.2 | Out-Host
           wix extension add -g WixToolset.BootstrapperApplications.wixext/5.0.2 | Out-Host
           python tools/make_wxs.py
           New-Item -ItemType Directory -Force build, dist | Out-Null
           foreach ($c in 'en-US', 'uk-UA') {
-            wix build installer/msi/Kroy.wxs installer/msi/files.wxs -arch x64 -ext WixToolset.UI.wixext `
-              -culture $c -loc installer/msi/kroy.$c.wxl -d Version=$mv -d CADll=$ca -o build/kroy-$c.msi
+            wix build installer/msi/RizaCut.wxs installer/msi/files.wxs -arch x64 -ext WixToolset.UI.wixext `
+              -culture $c -loc installer/msi/rizacut.$c.wxl -d Version=$mv -d CADll=$ca -o build/rizacut-$c.msi
             if ($LASTEXITCODE -ne 0) { throw "wix build $c failed" }
           }
           # One MSI: English, with the Ukrainian screens embedded as language transform 1058.
-          wix msi transform -t language -o build/uk.mst build/kroy-en-US.msi build/kroy-uk-UA.msi
+          wix msi transform -t language -o build/uk.mst build/rizacut-en-US.msi build/rizacut-uk-UA.msi
           if ($LASTEXITCODE -ne 0) { throw "transform failed" }
           $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter WiSubStg.vbs |
                  Where-Object { $_.FullName -match '\\x86\\' } | Select-Object -Last 1
           if (-not $kit) { throw "WiSubStg.vbs not found" }
-          $msi = "dist/Kroy-Setup-$v.msi"
-          Copy-Item build/kroy-en-US.msi $msi
+          $msi = "dist/RizaCut-Setup-$v.msi"
+          Copy-Item build/rizacut-en-US.msi $msi
           cscript //nologo $kit.FullName $msi build/uk.mst 1058 | Out-Host
           cscript //nologo (Join-Path $kit.DirectoryName 'WiLangId.vbs') $msi Package 1033,1058 | Out-Host
           wix build installer/msi/Bundle.wxs -ext WixToolset.BootstrapperApplications.wixext -arch x64 `
-            -d Version=$mv -d MsiPath=$msi -o "dist/Kroy-Setup-$v.exe"
+            -d Version=$mv -d MsiPath=$msi -o "dist/RizaCut-Setup-$v.exe"
           if ($LASTEXITCODE -ne 0) { throw "bundle build failed" }
           Remove-Item dist/*.wixpdb -ErrorAction SilentlyContinue
           Get-ChildItem dist | Out-Host
       - name: Smoke test the MSI
         shell: pwsh
         run: |
-          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi')[0].FullName
-          $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+          $msi = (Get-ChildItem dist -Filter 'RizaCut-Setup-*.msi')[0].FullName
+          $target = Join-Path $env:APPDATA 'inkscape\extensions\rizacut'
           $fake = 'D:\Program Files\Inkscape'
           function Install($argList, $log) {
             $p = Start-Process msiexec -ArgumentList ($argList + @('/qn', '/l*v', $log)) -Wait -PassThru
@@ -99,7 +99,7 @@ jobs:
           # 1. No Inkscape: must install nothing.
           if ((Install @('/i', "`"$msi`"") 'msi1.log') -eq 0) { throw "MSI installed without Inkscape" }
           if (Test-Path $target) { throw "MSI left files without Inkscape" }
-          Select-String -Path msi1.log -Pattern 'Kroy:' | Out-Host
+          Select-String -Path msi1.log -Pattern 'RizaCut:' | Out-Host
           # 2. Fake Inkscape on D:, install with the Ukrainian transform, check, uninstall.
           New-Item -ItemType Directory -Force "$fake\bin" | Out-Null
           New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
@@ -108,20 +108,20 @@ jobs:
             Select-String -Path msi2.log -Pattern 'Return value 3' -Context 25,3 | Out-Host
             throw "MSI install failed: $code"
           }
-          Select-String -Path msi2.log -Pattern 'Kroy:|ProductLanguage = ' | Out-Host
-          foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
+          Select-String -Path msi2.log -Pattern 'RizaCut:|ProductLanguage = ' | Out-Host
+          foreach ($f in 'rizacut_send.inx','rizacut_send.py','rizacut_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\rizacut.mo') {
             if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
           }
           New-Item -ItemType Directory -Force (Join-Path $target '__pycache__') | Out-Null
-          New-Item -ItemType File -Force (Join-Path $target '__pycache__\kroy_send.cpython-312.pyc') | Out-Null
+          New-Item -ItemType File -Force (Join-Path $target '__pycache__\rizacut_send.cpython-312.pyc') | Out-Null
           if ((Install @('/x', "`"$msi`"") 'msi3.log') -ne 0) { throw "MSI uninstall failed" }
           if (Test-Path $target) { Get-ChildItem $target -Recurse | Out-Host; throw "MSI uninstall left files" }
           Write-Host "MSI smoke test passed"
       - name: Smoke test the .exe
         shell: pwsh
         run: |
-          $exe = (Get-ChildItem dist -Filter 'Kroy-Setup-*.exe')[0].FullName
-          $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+          $exe = (Get-ChildItem dist -Filter 'RizaCut-Setup-*.exe')[0].FullName
+          $target = Join-Path $env:APPDATA 'inkscape\extensions\rizacut'
           $fake = 'D:\Program Files\Inkscape'
           if (Test-Path $fake) { Remove-Item $fake -Recurse -Force }
           $p = Start-Process $exe -ArgumentList '/quiet', '/log', 'exe1.log' -Wait -PassThru
@@ -131,24 +131,24 @@ jobs:
           New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
           $p = Start-Process $exe -ArgumentList '/quiet', '/log', 'exe2.log' -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content exe2.log -Tail 60 | Out-Host; throw ".exe install failed: $($p.ExitCode)" }
-          if (-not (Test-Path (Join-Path $target 'kroy_send.inx'))) { throw ".exe did not install" }
-          # Apps & Features must list Kroy exactly once (the MSI; the bundle is hidden).
+          if (-not (Test-Path (Join-Path $target 'rizacut_send.inx'))) { throw ".exe did not install" }
+          # Apps & Features must list RizaCut exactly once (the MSI; the bundle is hidden).
           # Burn bundles register in HKCU\...\Uninstall; a per-user MSI under Installer\UserData\<SID>.
           $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
           $keys = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall') +
             @(Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\$sid\Products" -ErrorAction SilentlyContinue |
               ForEach-Object { Get-Item (Join-Path $_.PSPath 'InstallProperties') -ErrorAction SilentlyContinue })
           $arp = $keys | Where-Object { $_ } | ForEach-Object { Get-ItemProperty $_.PSPath } |
-            Where-Object { $_.DisplayName -like 'Kroy*' -and $_.SystemComponent -ne 1 }
+            Where-Object { $_.DisplayName -like 'RizaCut*' -and $_.SystemComponent -ne 1 }
           $arp | Select-Object PSChildName, DisplayName, DisplayVersion, EstimatedSize | Out-Host
-          if (@($arp).Count -ne 1) { throw "Apps & Features lists Kroy $(@($arp).Count) times" }
+          if (@($arp).Count -ne 1) { throw "Apps & Features lists RizaCut $(@($arp).Count) times" }
           $p = Start-Process $exe -ArgumentList '/uninstall', '/quiet', '/log', 'exe3.log' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw ".exe uninstall failed: $($p.ExitCode)" }
-          if (Test-Path (Join-Path $target 'kroy_send.inx')) { throw ".exe uninstall left files" }
+          if (Test-Path (Join-Path $target 'rizacut_send.inx')) { throw ".exe uninstall left files" }
           Write-Host ".exe smoke test passed"
       - uses: actions/upload-artifact@v4
         with:
-          name: Kroy-Setup-${{ steps.ver.outputs.version }}
+          name: RizaCut-Setup-${{ steps.ver.outputs.version }}
           path: |
             dist/*.exe
             dist/*.msi
@@ -165,7 +165,7 @@ jobs:
           foreach ($old in (gh release view dev-build --json assets -q '.assets[].name')) {
             if ($old) { gh release delete-asset dev-build $old -y }
           }
-          Get-ChildItem dist -Include 'Kroy-Setup-*.exe','Kroy-Setup-*.msi' -Recurse | ForEach-Object { gh release upload dev-build $_.FullName --clobber }
+          Get-ChildItem dist -Include 'RizaCut-Setup-*.exe','RizaCut-Setup-*.msi' -Recurse | ForEach-Object { gh release upload dev-build $_.FullName --clobber }
       - name: Create a draft release for a v* tag
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
@@ -176,8 +176,8 @@ jobs:
           $v = "${{ steps.ver.outputs.version }}"
           $notes = "docs/release/notes-$v.md"
           if (-not (Test-Path $notes)) { $notes = $null }
-          $files = (Get-ChildItem dist -Include 'Kroy-Setup-*.exe','Kroy-Setup-*.msi' -Recurse).FullName
-          $ghArgs = @('release', 'create', $env:GITHUB_REF_NAME, '--draft', '--title', "Kroy $v", '--verify-tag')
+          $files = (Get-ChildItem dist -Include 'RizaCut-Setup-*.exe','RizaCut-Setup-*.msi' -Recurse).FullName
+          $ghArgs = @('release', 'create', $env:GITHUB_REF_NAME, '--draft', '--title', "RizaCut $v", '--verify-tag')
           if ($notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += @('--generate-notes') }
           & gh @ghArgs @files
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }

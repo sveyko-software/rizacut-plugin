@@ -18,11 +18,11 @@ from xml.sax.saxutils import quoteattr
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = uuid.UUID("0c5e2f4e-8a7b-4d7e-9b1a-2f6c3d8e4a10")
-REG_KEY = r"Software\Kroy\Installed"
+REG_KEY = r"Software\RizaCut\Installed"
 
 
 def payload():
-    """(source path, path inside the kroy folder)."""
+    """(source path, path inside the rizacut folder)."""
     ext = ROOT / "extension"
     items = [(p, p.name) for p in sorted(ext.glob("*.inx")) + sorted(ext.glob("*.py"))]
     items += [(p, p.relative_to(ext).as_posix()) for p in sorted((ext / "locale").rglob("*")) if p.is_file()]
@@ -67,7 +67,7 @@ def build() -> str:
     emit_tree("", "      ")
     out.append("    </DirectoryRef>")
 
-    out.append('    <ComponentGroup Id="KroyFiles">')
+    out.append('    <ComponentGroup Id="RizaCutFiles">')
 
     def keypath(name: str) -> str:
         return ('<RegistryValue Root="HKCU" Key="%s" Name=%s Type="integer" Value="1" KeyPath="yes" />'
@@ -82,7 +82,7 @@ def build() -> str:
         out.append("      </Component>")
 
     folder_dirs = [("d_inkscape", "inkscape"), ("d_extensions", "inkscape/extensions")]
-    folder_dirs += [(dir_id(d), "kroy/" + d if d else "kroy") for d in sorted(dirs)]
+    folder_dirs += [(dir_id(d), "rizacut/" + d if d else "rizacut") for d in sorted(dirs)]
     for did, name in folder_dirs:
         out.append('      <Component Id="%s" Guid="%s" Directory="%s">' % (ident("rf", name), guid("folder:" + name), did))
         if did == "INSTALLFOLDER":

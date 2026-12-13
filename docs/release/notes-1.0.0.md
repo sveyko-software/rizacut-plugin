@@ -1,14 +1,14 @@
-First release of Kroy: cut your Inkscape drawings on a Silhouette Portrait 3 or
+First release of RizaCut: cut your Inkscape drawings on a Silhouette Portrait 3 or
 Portrait 4 from Inkscape's Extensions menu, on Windows 10 and 11. No driver
 swap, no administrator rights, and Silhouette Studio keeps working.
 
 **Download** one of the files below. They install the same thing:
 
-- `Kroy-Setup-1.0.0.exe`
-- `Kroy-Setup-1.0.0.msi`
+- `RizaCut-Setup-1.0.0.exe`
+- `RizaCut-Setup-1.0.0.msi`
 
 Install [Inkscape](https://inkscape.org/release/) 1.x first, then run the
-installer and restart Inkscape. Kroy is under **Extensions > Kroy > Send to
+installer and restart Inkscape. RizaCut is under **Extensions > RizaCut > Send to
 Cutter**. The installers are not code-signed yet, so Windows SmartScreen may ask
 you to confirm (More info > Run anyway). See the
 [code signing policy](https://github.com/vsveyko/cutter-plugin/blob/main/docs/code-signing-policy.md).

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kroy-Setup.exe: a thin wrapper around the MSI (WiX Burn). It shows the MSI's
+  RizaCut-Setup.exe: a thin wrapper around the MSI (WiX Burn). It shows the MSI's
   own screens, so the .exe and the .msi look and behave the same. It picks the
   Ukrainian screens on a Ukrainian Windows (embedded language transform 1058).
   Apps & Features shows only the MSI's entry (Visible="yes"); the bundle itself
   is hidden (DisableModify + DisableRemove make Burn register it as a system
-  component). So there is one "Kroy" entry whether the .exe or the .msi was used.
+  component). So there is one "RizaCut" entry whether the .exe or the .msi was used.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
-  <Bundle Name="Kroy - Inkscape extension for Silhouette cutters"
+  <Bundle Name="RizaCut - Inkscape extension for Silhouette cutters"
           Version="$(Version)"
           Manufacturer="Valeriy Sveyko"
           UpgradeCode="{4A9D2E61-7C3B-4F58-B0E2-91D6A8C5F724}"
@@ -18,12 +18,12 @@
     <BootstrapperApplication>
       <bal:WixInternalUIBootstrapperApplication />
     </BootstrapperApplication>
-    <Variable Name="KroyTransforms" Value="" Type="string" />
-    <SetVariable Id="SetUkrainian" Variable="KroyTransforms" Value=":1058" Type="string"
+    <Variable Name="RizaCutTransforms" Value="" Type="string" />
+    <SetVariable Id="SetUkrainian" Variable="RizaCutTransforms" Value=":1058" Type="string"
                  Condition="UserUILanguageID = 1058" />
     <Chain>
       <MsiPackage SourceFile="$(MsiPath)" Visible="yes" bal:PrimaryPackageType="default">
-        <MsiProperty Name="TRANSFORMS" Value="[KroyTransforms]" />
+        <MsiProperty Name="TRANSFORMS" Value="[RizaCutTransforms]" />
       </MsiPackage>
     </Chain>
   </Bundle>

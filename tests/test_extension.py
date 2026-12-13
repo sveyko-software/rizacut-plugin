@@ -12,9 +12,9 @@ sys.path.insert(0, os.path.join(ROOT, "extension"))
 
 try:
     import inkex  # noqa: F401
-    import kroy_send
+    import rizacut_send
 except ImportError:  # pragma: no cover
-    kroy_send = None
+    rizacut_send = None
 
 from cutter_engine import gpgl
 from cutter_engine.cutter import Cutter
@@ -26,7 +26,7 @@ def data(name):
     return os.path.join(HERE, "data", name)
 
 
-@unittest.skipIf(kroy_send is None, "inkex not installed")
+@unittest.skipIf(rizacut_send is None, "inkex not installed")
 class ExtensionTests(unittest.TestCase):
     def setUp(self):
         self._lang = os.environ.get("LANGUAGE")
@@ -42,7 +42,7 @@ class ExtensionTests(unittest.TestCase):
 
     def run_ext(self, *args, svg="sample.svg", window=None):
         fake = FakeTransport()
-        ext = kroy_send.SendToCutter()
+        ext = rizacut_send.SendToCutter()
         ext.connect = lambda notify: Cutter(fake, PORTRAIT_3, notify=notify, poll_interval_s=0)
         ext.expected_profile = lambda: PORTRAIT_3
         ext.preview_available = lambda: window is not None
@@ -59,7 +59,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_collect_paths_in_mm(self):
         svg = inkex.load_svg(data("sample.svg")).getroot()
-        paths, report = kroy_send.collect_paths(svg, selection_only=False)
+        paths, report = rizacut_send.collect_paths(svg, selection_only=False)
         self.assertEqual(report.cut, 2)            # rect + circle
         self.assertEqual(report.no_stroke, 1)      # filled path
         self.assertEqual(report.text, 1)
@@ -70,7 +70,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_px_document_is_converted_to_mm(self):
         svg = inkex.load_svg(data("sample_px.svg")).getroot()
-        paths, _ = kroy_send.collect_paths(svg, selection_only=False)
+        paths, _ = rizacut_send.collect_paths(svg, selection_only=False)
         self.assertAlmostEqual(paths[0][0][0], 25.4, places=3)   # 96 px = 1 inch
 
     def test_cut_sends_hole_before_outline(self):
@@ -166,10 +166,10 @@ class ExtensionTests(unittest.TestCase):
         with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as f:
             f.write('<inkscape><group id="options"/><group id="ui" language="uk"/></inkscape>')
         try:
-            self.assertEqual(kroy_send.inkscape_ui_language(f.name), "uk")
+            self.assertEqual(rizacut_send.inkscape_ui_language(f.name), "uk")
         finally:
             os.unlink(f.name)
-        self.assertIsNone(kroy_send.inkscape_ui_language("/nonexistent/preferences.xml"))
+        self.assertIsNone(rizacut_send.inkscape_ui_language("/nonexistent/preferences.xml"))
 
     def test_out_of_bounds_is_refused(self):
         fake, err, _ = self.run_ext("--tab=cut", "--x_offset=190")
@@ -186,7 +186,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_viewbox_origin_is_the_page_corner(self):
         svg = inkex.load_svg(data("sample_viewbox.svg")).getroot()
-        paths, _ = kroy_send.collect_paths(svg, selection_only=False)
+        paths, _ = rizacut_send.collect_paths(svg, selection_only=False)
         self.assertEqual([tuple(round(c, 3) for c in pt) for pt in paths[0]][0], (10, 10))
 
     def test_pen_stays_a_pen_with_custom_settings(self):
