@@ -10,3 +10,6 @@ dist/
 .idea/
 *.log
 Output/
+installer/msi/files.wxs
+installer/msi/KroyCA/bin/
+installer/msi/KroyCA/obj/

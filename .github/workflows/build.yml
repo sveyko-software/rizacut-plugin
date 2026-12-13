@@ -39,6 +39,8 @@ jobs:
           if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.Substring(1) }
           else { $v = "$base-dev.$env:GITHUB_RUN_NUMBER" }
           "version=$v" >> $env:GITHUB_OUTPUT
+          # MSI versions are numbers only: 0.2.0.<run>
+          "msiversion=$base.$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_OUTPUT
       - name: Find or install Inno Setup
         id: iscc
         shell: pwsh
@@ -52,11 +54,54 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: '& "${{ steps.iscc.outputs.path }}" /DAppVersion=${{ steps.ver.outputs.version }} installer\kroy.iss'
+      - name: Build MSI
+        shell: pwsh
+        run: |
+          dotnet build installer/msi/KroyCA/KroyCA.csproj -c Release | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "custom action build failed" }
+          $ca = (Get-ChildItem installer/msi/KroyCA/bin/Release -Recurse -Filter 'KroyCA.CA.dll')[0].FullName
+          dotnet tool install --global wix --version 5.0.2 | Out-Host
+          python tools/make_wxs.py
+          wix build installer/msi/Kroy.wxs installer/msi/files.wxs -arch x64 `
+            -d Version=${{ steps.ver.outputs.msiversion }} -d CADll=$ca `
+            -o dist/Kroy-Setup-${{ steps.ver.outputs.version }}.msi
+          if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
+          Remove-Item dist/*.wixpdb -ErrorAction SilentlyContinue
+      - name: Smoke test the MSI
+        shell: pwsh
+        run: |
+          $msi = (Get-ChildItem dist -Filter 'Kroy-Setup-*.msi')[0].FullName
+          $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+          $fake = 'D:\Program Files\Inkscape'
+          if (Test-Path $fake) { Remove-Item $fake -Recurse -Force }
+          if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+          # 1. No Inkscape: must install nothing.
+          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'msi1.log' -Wait -PassThru
+          if ($p.ExitCode -eq 0) { throw "MSI installed without Inkscape" }
+          if (Test-Path $target) { throw "MSI left files without Inkscape" }
+          Select-String -Path msi1.log -Pattern 'Kroy:' | Out-Host
+          # 2. Fake Inkscape on D:, install, check, uninstall.
+          New-Item -ItemType Directory -Force "$fake\bin" | Out-Null
+          New-Item -ItemType File -Force "$fake\bin\inkscape.exe", "$fake\bin\python.exe" | Out-Null
+          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'msi2.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content msi2.log -Tail 80 | Out-Host; throw "MSI install failed: $($p.ExitCode)" }
+          Select-String -Path msi2.log -Pattern 'Kroy:' | Out-Host
+          foreach ($f in 'kroy_send.inx','kroy_send.py','kroy_preview.py','cutter_engine\cutter.py','locale\uk\LC_MESSAGES\kroy.mo') {
+            if (-not (Test-Path (Join-Path $target $f))) { throw "Missing $f" }
+          }
+          New-Item -ItemType Directory -Force (Join-Path $target '__pycache__') | Out-Null
+          New-Item -ItemType File -Force (Join-Path $target '__pycache__\kroy_send.cpython-312.pyc') | Out-Null
+          $p = Start-Process msiexec -ArgumentList '/x', "`"$msi`"", '/qn', '/l*v', 'msi3.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "MSI uninstall failed: $($p.ExitCode)" }
+          if (Test-Path $target) { Get-ChildItem $target -Recurse | Out-Host; throw "MSI uninstall left files" }
+          Write-Host "MSI smoke test passed"
       - name: Smoke test the installer
         shell: pwsh
         run: |
           $setup = (Get-ChildItem dist -Filter 'Kroy-Setup-*.exe')[0].FullName
           $target = Join-Path $env:APPDATA 'inkscape\extensions\kroy'
+          if (Test-Path 'D:\Program Files\Inkscape') { Remove-Item 'D:\Program Files\Inkscape' -Recurse -Force }
+          if (Test-Path $target) { Remove-Item $target -Recurse -Force }
           # 1. No Inkscape on the runner: must install nothing.
           $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
           if ($p.ExitCode -eq 0) { throw "Installer succeeded without Inkscape" }
@@ -78,7 +123,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Kroy-Setup-${{ steps.ver.outputs.version }}
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/*.msi
       - name: Publish to the "dev-build" pre-release
         if: startsWith(github.ref, 'refs/heads/')
         shell: pwsh
@@ -92,4 +139,4 @@ jobs:
           foreach ($old in (gh release view dev-build --json assets -q '.assets[].name')) {
             if ($old) { gh release delete-asset dev-build $old -y }
           }
-          Get-ChildItem dist -Filter 'Kroy-Setup-*.exe' | ForEach-Object { gh release upload dev-build $_.FullName --clobber }
+          Get-ChildItem dist -Include 'Kroy-Setup-*.exe','Kroy-Setup-*.msi' -Recurse | ForEach-Object { gh release upload dev-build $_.FullName --clobber }
