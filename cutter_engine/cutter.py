@@ -47,6 +47,10 @@ class Cutter:
         self.notify = notify
         self.poll_interval_s = poll_interval_s
         self.firmware_version: Optional[str] = None
+        # True: wait (up to the timeout) for the user to load the mat, as the CLI
+        # does. False: stop at once with a clear message. Inkscape shows messages
+        # only after the extension ends, so waiting there looks like a hang.
+        self.wait_for_mat = True
 
     # ------------------------------------------------------------ connect
     @classmethod
@@ -108,6 +112,9 @@ class Cutter:
             state = self.status()
             if state == "ready":
                 return
+            if state == "unloaded" and not self.wait_for_mat:
+                raise CutterError(_("No mat is loaded. Push the mat gently against the rollers, "
+                                    "press the load button on the cutter, then try again."))
             if state == "unloaded" and not told_to_load:
                 self.notify(_("Load the cutting mat into the cutter..."))
                 told_to_load = True

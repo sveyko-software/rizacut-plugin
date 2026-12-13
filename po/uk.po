@@ -196,39 +196,43 @@ msgstr "Помилка обміну через USB (помилка Windows %d)."
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr "На плотер записано не все (%d з %d байтів)."
 
-#: cutter_engine/cutter.py:154 cutter_engine/cutter.py:179 extension/kroy_send.py:267
+#: cutter_engine/cutter.py:161 cutter_engine/cutter.py:186 extension/kroy_send.py:267
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
-#: cutter_engine/cutter.py:69
+#: cutter_engine/cutter.py:73
 msgid "Found a Silhouette device with product id %s, which this version does not support yet (supported: Portrait 3, Portrait 4)."
 msgstr "Знайдено пристрій Silhouette з ідентифікатором %s, який ця версія ще не підтримує (підтримуються: Portrait 3, Portrait 4)."
 
-#: cutter_engine/cutter.py:112
+#: cutter_engine/cutter.py:116
+msgid "No mat is loaded. Push the mat gently against the rollers, press the load button on the cutter, then try again."
+msgstr "Килимок не завантажено. Легенько притисніть килимок до роликів, натисніть кнопку завантаження на плотері й спробуйте ще раз."
+
+#: cutter_engine/cutter.py:119
 msgid "Load the cutting mat into the cutter..."
 msgstr "Завантажте килимок у плотер..."
 
-#: cutter_engine/cutter.py:125
+#: cutter_engine/cutter.py:132
 msgid "Note: USB id says %s but firmware says %r."
 msgstr "Увага: за USB-ідентифікатором це %s, а прошивка повідомляє %r."
 
-#: cutter_engine/cutter.py:59
+#: cutter_engine/cutter.py:63
 msgid "The cutter (%s) uses the \"%s\" driver, probably installed by Zadig for another program. Kroy needs the standard Windows driver \"USB Printing Support\". How to switch back: %s"
 msgstr "Плотер (%s) використовує драйвер \"%s\", імовірно встановлений програмою Zadig для іншої програми. Kroy потребує стандартного драйвера Windows \"USB Printing Support\" (\"Підтримка USB-принтера\"). Як повернути його: %s"
 
-#: cutter_engine/cutter.py:63
+#: cutter_engine/cutter.py:67
 msgid "No Silhouette cutter found. Is it switched on and connected by USB?"
 msgstr "Плотер Silhouette не знайдено. Чи він увімкнений і підключений через USB?"
 
-#: cutter_engine/cutter.py:64
+#: cutter_engine/cutter.py:68
 msgid "Help: %s"
 msgstr "Довідка: %s"
 
-#: cutter_engine/cutter.py:115
+#: cutter_engine/cutter.py:122
 msgid "The cutter did not become ready (last status: %s)."
 msgstr "Плотер не перейшов у стан готовності (останній стан: %s)."
 
-#: cutter_engine/cutter.py:143
+#: cutter_engine/cutter.py:150
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr "Точка (%.1f мм, %.1f мм) поза зоною різання (%.0f x %.0f мм)."
 
@@ -284,19 +288,19 @@ msgstr "килимок не завантажено"
 msgid "%d object(s), %d cut line(s). Drawing spans %.1f x %.1f mm, from %.1f mm right and %.1f mm down of the mat corner."
 msgstr "Об'єктів: %d, ліній різу: %d. Розмір малюнка %.1f x %.1f мм, відступ від кута килимка: %.1f мм праворуч і %.1f мм униз."
 
-#: extension/kroy_send.py:305
+#: extension/kroy_send.py:306
 msgid "custom"
 msgstr "власні"
 
-#: extension/kroy_send.py:306
+#: extension/kroy_send.py:307
 msgid "Settings: %s (blade %s, force %d, speed %d, passes %d)."
 msgstr "Параметри: %s (лезо %s, тиск %d, швидкість %d, проходів %d)."
 
-#: extension/kroy_send.py:345 extension/kroy_send.py:307
+#: extension/kroy_send.py:347 extension/kroy_send.py:308
 msgid "keep"
 msgstr "без змін"
 
-#: extension/kroy_send.py:341
+#: extension/kroy_send.py:343
 msgid "Square %d: force %d"
 msgstr "Квадрат %d: тиск %d"
 
@@ -316,11 +320,11 @@ msgstr "Пропущено клонів: %d. Спершу від'єднайте 
 msgid "%d hidden object(s) were skipped."
 msgstr "Пропущено прихованих об'єктів: %d."
 
-#: extension/kroy_send.py:309
+#: extension/kroy_send.py:310
 msgid "Manual blade: turn it to %d before cutting. An AutoBlade is set automatically."
 msgstr "Ручне лезо: перед різанням поверніть його на %d. AutoBlade налаштовується автоматично."
 
-#: extension/kroy_send.py:343
+#: extension/kroy_send.py:345
 msgid "(current settings)"
 msgstr "(поточні параметри)"
 
@@ -336,11 +340,11 @@ msgstr "Kroy: попередній перегляд різання (%s)"
 msgid "Canceled. Nothing was sent to the cutter."
 msgstr "Скасовано. На плотер нічого не надіслано."
 
-#: extension/kroy_send.py:353
+#: extension/kroy_send.py:355
 msgid "If all are too weak or too strong, enter a higher or lower force there and test again."
 msgstr "Якщо всі заслабкі або засильні, введіть там більший або менший тиск і повторіть тест."
 
-#: extension/kroy_send.py:324
+#: extension/kroy_send.py:326
 msgid ""
 "Model: %s\n"
 "Firmware: %s\n"
@@ -352,7 +356,7 @@ msgstr ""
 "Стан: %s\n"
 "Ширина різання: %.0f мм, килимок %g x %g дюймів"
 
-#: extension/kroy_send.py:301
+#: extension/kroy_send.py:302
 msgid "Done."
 msgstr "Готово."
 
@@ -360,18 +364,18 @@ msgstr "Готово."
 msgid "Check only, nothing was sent."
 msgstr "Лише перевірка, нічого не надіслано."
 
-#: extension/kroy_send.py:351
+#: extension/kroy_send.py:353
 msgid "If it is not the current one: on the Advanced tab, tick \"Use these settings\" and enter its force, speed %d and blade %s."
 msgstr "Якщо це не поточний: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його тиск, швидкість %d і лезо %s."
 
-#: extension/kroy_send.py:349
+#: extension/kroy_send.py:351
 msgid "Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr "Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
 
-#: extension/kroy_send.py:348
+#: extension/kroy_send.py:350
 msgid "All squares: speed %d, blade %s."
 msgstr "Усі квадрати: швидкість %d, лезо %s."
 
-#: extension/kroy_send.py:347
+#: extension/kroy_send.py:349
 msgid "Test cut done, from left to right:"
 msgstr "Тестове різання виконано, зліва направо:"

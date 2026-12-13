@@ -77,6 +77,12 @@ class CutJob(unittest.TestCase):
         with self.assertRaises(CutterError):
             c.wait_ready(timeout_s=0.05)
 
+    def test_no_mat_stops_at_once_when_not_waiting(self):
+        fake = FakeTransport(lambda d: b"2\x03" if d == gpgl.CMD_STATUS else b"")
+        c = Cutter(fake, PORTRAIT_3, poll_interval_s=0)
+        c.wait_for_mat = False
+        with self.assertRaisesRegex(CutterError, "No mat is loaded"):
+            c.wait_ready(timeout_s=5)
 
 
 if __name__ == "__main__":

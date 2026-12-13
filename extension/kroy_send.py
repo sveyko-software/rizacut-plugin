@@ -297,6 +297,7 @@ class SendToCutter(inkex.EffectExtension):
                          ("\n" + "\n".join(notes) if notes else ""))
                 return
         with self.connect(notify=self.msg) as cutter:
+            cutter.wait_for_mat = False
             cutter.cut(paths, settings)
         self.msg(_("Done.") + " " + summary + ("\n" + "\n".join(notes) if notes else "") +
                  "\n" + UNLOAD_HINT())
@@ -318,6 +319,7 @@ class SendToCutter(inkex.EffectExtension):
         if action not in ("info", "test"):
             action = "info"
         with self.connect(notify=self.msg) as cutter:
+            cutter.wait_for_mat = False
             if action == "info":
                 cutter.initialize()
                 fw = cutter.firmware()
