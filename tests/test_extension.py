@@ -28,10 +28,14 @@ def data(name):
 
 @unittest.skipIf(kroy_send is None, "inkex not installed")
 class ExtensionTests(unittest.TestCase):
-    def run_ext(self, *args, svg="sample.svg"):
+    def run_ext(self, *args, svg="sample.svg", window=None):
         fake = FakeTransport()
         ext = kroy_send.SendToCutter()
         ext.connect = lambda notify: Cutter(fake, PORTRAIT_3, notify=notify, poll_interval_s=0)
+        ext.expected_profile = lambda: PORTRAIT_3
+        ext.preview_available = lambda: window is not None
+        if window is not None:
+            ext.preview_window = window
         err = io.StringIO()
         out = io.BytesIO()
         with redirect_stderr(err):
@@ -91,6 +95,42 @@ class ExtensionTests(unittest.TestCase):
     def test_selection_only(self):
         fake, _, _ = self.run_ext("--tab=cut", "--id=hole", "--unload=false")
         self.assertNotIn(b"M400,400\x03", fake.all_bytes)
+
+    def test_preview_window_cancel_sends_nothing(self):
+        calls = []
+
+        def window(paths, mat_w, mat_h, cut_w, page, title, summary, notes, can_cut):
+            calls.append((len(paths), round(mat_w, 1), round(mat_h, 1), cut_w, page, can_cut))
+            return False
+
+        fake, err, _ = self.run_ext("--tab=cut", window=window)
+        self.assertEqual(calls, [(2, 203.2, 304.8, 203.0, (210.0, 297.0), True)])
+        self.assertEqual(fake.written, [])
+        self.assertIn("Canceled", err)
+
+    def test_preview_window_cut_now(self):
+        fake, err, _ = self.run_ext("--tab=cut", "--unload=false",
+                                    window=lambda *a, **k: True)
+        self.assertIn(b"M400,400\x03", fake.all_bytes)
+        self.assertIn("Done.", err)
+
+    def test_preview_only_opens_window_without_cut_button(self):
+        seen = {}
+
+        def window(*a, can_cut):
+            seen["can_cut"] = can_cut
+            return True   # even if it said yes, preview-only must not cut
+
+        fake, _, _ = self.run_ext("--tab=cut", "--preview=true", window=window)
+        self.assertEqual(seen, {"can_cut": False})
+        self.assertEqual(fake.written, [])
+
+    def test_no_preview_when_turned_off(self):
+        called = []
+        fake, _, _ = self.run_ext("--tab=cut", "--show_preview=false", "--unload=false",
+                                  window=lambda *a, **k: called.append(1))
+        self.assertEqual(called, [])
+        self.assertIn(b"M400,400\x03", fake.all_bytes)
 
     def test_machine_info(self):
         _, err, _ = self.run_ext("--tab=machine", "--machine_action=info")

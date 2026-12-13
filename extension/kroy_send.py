@@ -19,7 +19,10 @@ from cutter_engine.geometry import bbox_all, order_for_cutting, translate  # noq
 from cutter_engine.gpgl import CutSettings  # noqa: E402
 from cutter_engine.presets import PRESETS, get_preset  # noqa: E402
 from cutter_engine.shapes import test_square  # noqa: E402
-from cutter_engine.transport import TransportError  # noqa: E402
+from cutter_engine.profiles import PORTRAIT_3, profile_for_product_id  # noqa: E402
+from cutter_engine.transport import TransportError, find_devices  # noqa: E402
+
+import kroy_preview  # noqa: E402
 
 # Elements whose content is never drawn directly.
 NON_RENDERED = ("defs", "clipPath", "mask", "marker", "pattern", "symbol", "metadata")
@@ -158,6 +161,7 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--y_offset", type=float, default=0.0)
         pars.add_argument("--unload", type=inkex.Boolean, default=True)
         pars.add_argument("--preview", type=inkex.Boolean, default=False)
+        pars.add_argument("--show_preview", type=inkex.Boolean, default=True)
         pars.add_argument("--custom", type=inkex.Boolean, default=False)
         pars.add_argument("--force", type=int, default=14)
         pars.add_argument("--speed", type=int, default=8)
@@ -171,8 +175,32 @@ class SendToCutter(inkex.EffectExtension):
         # which would otherwise make Inkscape replace the document (and add an undo step).
         return False
 
-    # Hook for tests: replaced to inject a fake cutter.
+    # Hooks for tests: replaced to inject a fake cutter and a fake window.
     connect = staticmethod(Cutter.connect)
+    preview_window = staticmethod(kroy_preview.show_preview)
+    preview_available = staticmethod(kroy_preview.available)
+
+    def expected_profile(self):
+        """The connected cutter's profile if one is plugged in, else Portrait 3."""
+        try:
+            for dev in find_devices():
+                prof = profile_for_product_id(dev.product_id)
+                if prof:
+                    return prof
+        except Exception:
+            pass
+        return PORTRAIT_3
+
+    def page_size_mm(self):
+        scale = uu_per_mm(self.svg)
+        try:
+            box = self.svg.get_page_bbox()
+            return box.width / scale, box.height / scale
+        except Exception:
+            try:
+                return self.svg.viewbox_width / scale, self.svg.viewbox_height / scale
+            except Exception:
+                return None
 
     def settings(self) -> CutSettings:
         if self.options.custom:
@@ -210,10 +238,26 @@ class SendToCutter(inkex.EffectExtension):
                 "Part of the drawing is above or left of the page corner (top-left of the mat). "
                 "Move it onto the page, or use the offsets.\n" + summary)
         settings = self.settings()
-        if self.options.preview:
-            self.msg("Check only, nothing was sent.\n" + summary + "\n" +
-                     self._settings_text(settings) + ("\n" + "\n".join(notes) if notes else ""))
-            return
+        details = summary + "\n" + self._settings_text(settings)
+        check_only = self.options.preview
+        if check_only or self.options.show_preview:
+            if self.preview_available():
+                prof = self.expected_profile()
+                mat_w = prof.mat_size_in[0] * 25.4
+                mat_h = prof.mat_size_in[1] * 25.4
+                go = self.preview_window(
+                    paths, mat_w, mat_h, prof.width_mm, self.page_size_mm(),
+                    "Kroy: cut preview (%s)" % prof.name, details, notes,
+                    can_cut=not check_only)
+                if check_only:
+                    return
+                if not go:
+                    self.msg("Canceled. Nothing was sent to the cutter.")
+                    return
+            elif check_only:
+                self.msg("Check only, nothing was sent.\n" + details +
+                         ("\n" + "\n".join(notes) if notes else ""))
+                return
         with self.connect(notify=self.msg) as cutter:
             cutter.cut(paths, settings)
             if self.options.unload:

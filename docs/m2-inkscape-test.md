@@ -19,10 +19,14 @@ update. Then restart Inkscape.
 2. In Inkscape, draw a few shapes on the page with an outline (stroke), for
    example a rectangle with a circle inside it. Fill does not matter.
 3. Open **Extensions > Kroy > Send to Cutter...**
-4. On the **Cut** tab pick **Copy paper**, tick **Check only**, and click
-   **Apply**. A message shows the size and position of what would be cut.
-5. Untick **Check only**, put paper on the mat, load the mat, and click
-   **Apply** again. Inkscape waits while the cutter works, then shows "Done".
+4. On the **Cut** tab pick **Copy paper** and click **Apply**. A preview window
+   opens: it shows the mat, your page, every cut line in red with its order
+   number (1 = first cut, green dot), and the blade-up moves as dashed lines.
+5. Put paper on the mat, load the mat, and click **Cut now** in the preview
+   (or **Cancel**). Inkscape waits while the cutter works, then shows "Done".
+
+**Preview only, do not cut** opens the same window with just a Close button.
+**Show a preview before cutting** can be turned off to cut straight away.
 
 How the drawing maps to the mat: the top-left corner of the Inkscape page is
 the top-left corner of the mat. Use **Move right / Move down** to shift the cut.

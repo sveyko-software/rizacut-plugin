@@ -14,7 +14,8 @@
       </param>
       <param name="selection_only" type="bool" gui-text="Cut only the selected objects (when something is selected)">true</param>
       <param name="unload" type="bool" gui-text="Unload the mat when done">true</param>
-      <param name="preview" type="bool" gui-text="Check only, do not send to the cutter">false</param>
+      <param name="show_preview" type="bool" gui-text="Show a preview before cutting">true</param>
+      <param name="preview" type="bool" gui-text="Preview only, do not cut">false</param>
       <separator/>
       <label appearance="header">Position on the mat</label>
       <label>The top-left corner of the page is the top-left corner of the mat.</label>
