@@ -38,10 +38,18 @@ page and run it. It installs for the current user only. Restart Inkscape, then
 open **Extensions > Kroy > Send to Cutter**. To remove Kroy, use Windows
 **Settings > Apps**.
 
+The installers are not code-signed yet, so Windows SmartScreen may warn about
+an unknown publisher: choose **More info > Run anyway**. Free code signing
+provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/), is planned (see the
+[code signing policy](docs/code-signing-policy.md)).
+
 ## Documentation
 
 - [User guide](docs/user-guide.md) (English/Ukrainian): cutting, materials, test cut
 - [Troubleshooting](docs/troubleshooting.md) (English/Ukrainian)
+- [Changes](CHANGELOG.md)
+- [Code signing policy](docs/code-signing-policy.md)
 
 ## Known limitations
 

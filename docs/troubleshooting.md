@@ -73,6 +73,19 @@ left guide.
 Do a test cut (see the [user guide](user-guide.md#test-cut-check-or-tune-a-material)).
 With a manual blade, check that its dial is at the number Kroy shows.
 
+### Windows warns about an unknown publisher
+
+The installers are not code-signed yet. In the SmartScreen window choose
+**More info > Run anyway**.
+
+### Kroy is not in the Extensions menu
+
+Restart Inkscape after installing. If Kroy is not listed in Windows
+Settings > Apps, the installer did not find Inkscape and installed nothing. It
+finds Inkscape installed with its own installer from
+[inkscape.org](https://inkscape.org/release/), on any drive; the Microsoft
+Store and portable versions are not found.
+
 ### The mat does not come out
 
 Press the cutter's own unload button. Kroy can't eject the mat: the cutter
@@ -154,6 +167,19 @@ Kroy вирізає лише об'єкти з контуром (обведенн
 
 Зробіть тестове різання (див. [посібник користувача](user-guide.md#тестове-різання-перевірити-або-підібрати-матеріал)).
 Для ручного леза перевірте, що коліщатко стоїть на числі, яке показує Kroy.
+
+### Windows попереджає про невідомого видавця
+
+Інсталятори ще не мають цифрового підпису. У вікні SmartScreen виберіть
+**Докладніше > Виконати все одно**.
+
+### Kroy немає в меню «Розширення»
+
+Після встановлення перезапустіть Inkscape. Якщо Kroy немає в «Параметри >
+Програми», інсталятор не знайшов Inkscape і нічого не встановив. Він знаходить
+Inkscape, встановлений власним інсталятором з
+[inkscape.org](https://inkscape.org/release/), на будь-якому диску; версії з
+Microsoft Store і портативні не знаходяться.
 
 ### Килимок не виходить
 
