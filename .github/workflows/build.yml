@@ -45,7 +45,7 @@ jobs:
             $mv = $v
           } else {
             $v = "$base-dev.$env:GITHUB_RUN_NUMBER"
-            # MSI versions are numbers only: 0.2.0.<run>
+            # MSI versions are numbers only: <version>.<run>
             $mv = "$base.$env:GITHUB_RUN_NUMBER"
           }
           "version=$v" >> $env:GITHUB_OUTPUT
