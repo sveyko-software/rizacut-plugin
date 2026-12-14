@@ -42,16 +42,16 @@
       <separator/>
       <label appearance="header">Test cut: check or tune a material</label>
       <label>1. Choose the material on the Cut tab.</label>
-      <label>2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5).</label>
+      <label>2. Apply cuts 5 small squares in a row, from weaker to stronger. One of them, usually the middle one (3), uses the material's settings; the message after the cut says which.</label>
       <label>3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing.</label>
-      <label>4. If it is not square 3: on the Advanced tab, tick "Use these settings" and enter its values. They are remembered.</label>
+      <label>4. If it is not the one with the material's settings: on the Advanced tab, tick "Use these settings" and enter its values. They are remembered.</label>
       <separator/>
       <label>Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first.</label>
     </page>
     <page name="about" gui-text="About">
       <label appearance="header">RizaCut 1.0</label>
       <label>Author: Valeriy Sveyko</label>
-      <label>Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later.</label>
+      <label>Cuts Inkscape drawings on Silhouette Portrait 3 cutters (Portrait 4: not yet tested). Free software, GPL-2.0-or-later.</label>
       <label>"Silhouette" and "Portrait" are trademarks of Silhouette America, Inc. Not affiliated with them.</label>
     </page>
   </param>

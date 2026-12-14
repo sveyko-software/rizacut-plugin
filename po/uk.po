@@ -137,16 +137,16 @@ msgid "1. Choose the material on the Cut tab."
 msgstr "1. Виберіть матеріал на вкладці «Різання»."
 
 #: extension/rizacut_send.inx
-msgid "2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5)."
-msgstr "2. «Застосувати» виріже в ряд 5 маленьких квадратів. Середній (3) — з параметрами матеріалу, інші слабше (1, 2) або сильніше (4, 5)."
+msgid "2. Apply cuts 5 small squares in a row, from weaker to stronger. One of them, usually the middle one (3), uses the material's settings; the message after the cut says which."
+msgstr "2. «Застосувати» виріже в ряд 5 маленьких квадратів, від слабшого до сильнішого. Один із них, зазвичай середній (3), — з параметрами матеріалу; повідомлення після різання скаже, який."
 
 #: extension/rizacut_send.inx
 msgid "3. Peel the squares. The best is the weakest one that cuts cleanly without marking the backing."
 msgstr "3. Відділіть квадрати. Найкращий — найслабший, що чисто прорізає матеріал і не залишає слідів на підкладці."
 
 #: extension/rizacut_send.inx
-msgid "4. If it is not square 3: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
-msgstr "4. Якщо це не квадрат 3: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його значення. Вони запам'ятовуються."
+msgid "4. If it is not the one with the material's settings: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
+msgstr "4. Якщо це не квадрат з параметрами матеріалу: на вкладці «Додатково» позначте «Використовувати ці параметри» і введіть його значення. Вони запам'ятовуються."
 
 #: extension/rizacut_send.inx
 msgid "Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first."
@@ -165,8 +165,8 @@ msgid "Author: Valeriy Sveyko"
 msgstr "Автор: Valeriy Sveyko"
 
 #: extension/rizacut_send.inx
-msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
-msgstr "Ріже малюнки з Inkscape на плотерах Silhouette Portrait 3 і 4. Вільне програмне забезпечення, GPL-2.0-or-later."
+msgid "Cuts Inkscape drawings on Silhouette Portrait 3 cutters (Portrait 4: not yet tested). Free software, GPL-2.0-or-later."
+msgstr "Ріже малюнки з Inkscape на плотерах Silhouette Portrait 3 (Portrait 4 ще не перевірено). Вільне програмне забезпечення, GPL-2.0-or-later."
 
 #: extension/rizacut_send.inx
 msgid "\"Silhouette\" and \"Portrait\" are trademarks of Silhouette America, Inc. Not affiliated with them."

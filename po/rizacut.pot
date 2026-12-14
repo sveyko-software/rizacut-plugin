@@ -135,7 +135,7 @@ msgid "1. Choose the material on the Cut tab."
 msgstr ""
 
 #: extension/rizacut_send.inx
-msgid "2. Apply cuts 5 small squares in a row. The middle one (3) uses the material's settings, the others are weaker (1, 2) or stronger (4, 5)."
+msgid "2. Apply cuts 5 small squares in a row, from weaker to stronger. One of them, usually the middle one (3), uses the material's settings; the message after the cut says which."
 msgstr ""
 
 #: extension/rizacut_send.inx
@@ -143,7 +143,7 @@ msgid "3. Peel the squares. The best is the weakest one that cuts cleanly withou
 msgstr ""
 
 #: extension/rizacut_send.inx
-msgid "4. If it is not square 3: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
+msgid "4. If it is not the one with the material's settings: on the Advanced tab, tick \"Use these settings\" and enter its values. They are remembered."
 msgstr ""
 
 #: extension/rizacut_send.inx
@@ -163,7 +163,7 @@ msgid "Author: Valeriy Sveyko"
 msgstr ""
 
 #: extension/rizacut_send.inx
-msgid "Cuts Inkscape drawings on Silhouette Portrait 3 and 4 cutters. Free software, GPL-2.0-or-later."
+msgid "Cuts Inkscape drawings on Silhouette Portrait 3 cutters (Portrait 4: not yet tested). Free software, GPL-2.0-or-later."
 msgstr ""
 
 #: extension/rizacut_send.inx

@@ -1,9 +1,12 @@
 # Code signing policy
 
-RizaCut's Windows installers (`RizaCut-Setup-<version>.exe` and `.msi`) are signed.
+**Status: not signed yet.** RizaCut's Windows installers
+(`RizaCut-Setup-<version>.exe` and `.msi`) are not code-signed at the moment.
+We plan to apply for free code signing for open source projects from
+[SignPath Foundation](https://signpath.org/). Once it is approved, releases will
+be signed as described below, and this page will say so.
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/),
-certificate by [SignPath Foundation](https://signpath.org/).
+The rules below are the policy that signed releases will follow.
 
 ## How releases are signed
 
