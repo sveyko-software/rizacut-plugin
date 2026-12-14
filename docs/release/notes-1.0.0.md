@@ -1,5 +1,6 @@
-First release of RizaCut: cut your Inkscape drawings on a Silhouette Portrait 3 or
-Portrait 4 from Inkscape's Extensions menu, on Windows 10 and 11. No driver
+First release of RizaCut: cut your Inkscape drawings on a Silhouette Portrait 3
+from Inkscape's Extensions menu, on Windows 10 and 11. (A Portrait 4 profile is
+included but not yet tested.) No driver
 swap, no administrator rights, and Silhouette Studio keeps working.
 
 **Download** one of the files below. They install the same thing:
@@ -7,7 +8,7 @@ swap, no administrator rights, and Silhouette Studio keeps working.
 - `RizaCut-Setup-1.0.0.exe`
 - `RizaCut-Setup-1.0.0.msi`
 
-Install [Inkscape](https://inkscape.org/release/) 1.x first, then run the
+Install [Inkscape](https://inkscape.org/release/) 1.2 or newer first, then run the
 installer and restart Inkscape. RizaCut is under **Extensions > RizaCut > Send to
 Cutter**. The installers are not code-signed yet, so Windows SmartScreen may ask
 you to confirm (More info > Run anyway). See the

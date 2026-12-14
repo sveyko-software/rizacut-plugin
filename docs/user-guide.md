@@ -4,8 +4,8 @@
 
 ## English
 
-RizaCut cuts Inkscape drawings on a Silhouette Portrait 3 or Portrait 4 cutter
-(the Portrait 3 is tested; the Portrait 4 is not yet).
+RizaCut cuts Inkscape drawings on a Silhouette Portrait 3 cutter. A Portrait 4
+profile is included but not yet tested on a real machine.
 
 ### Install
 
@@ -33,9 +33,10 @@ If the cutter is not found, see [troubleshooting](troubleshooting.md).
 5. Click **Apply**. A preview shows what will be cut. Confirm it to cut.
 6. Press the cutter's unload button to take the mat out.
 
-**Manual blade:** after the cut, RizaCut says which number to turn the blade to (for
-example "turn it to 5"). Turn the blade's dial before you cut. An AutoBlade is
-set automatically.
+**Manual blade:** turn the blade's dial to the material's blade number *before*
+you click Apply (see the [Materials](#materials) table, for example 5 for copy
+paper). The preview window shows the number too ("turn it to 5"). An AutoBlade
+is set automatically.
 
 ### What is cut, and where
 
@@ -91,10 +92,12 @@ material doesn't come out, or the backing is cut too).
 2. On the **Cutter** tab, choose **Test cut** and click **Apply**. RizaCut cuts
    5 small squares in a row, about 5 x 1 cm in all. The middle square (3) uses
    the material's settings. Squares 1 and 2 are weaker, 4 and 5 stronger
-   (force -4, -2, +2, +4).
+   (force -4, -2, +2, +4). Near the lowest or highest force the row shifts, so
+   another square has the current settings; the message after the test says
+   which.
 3. Peel the squares. The best one is the **weakest** square that cuts the
    material cleanly without marking the backing.
-4. If that is square 3, the material's settings are right. Otherwise, on the
+4. If that is the square with the current settings, the material's settings are right. Otherwise, on the
    **Advanced** tab tick **Use these settings instead of the material preset**
    and enter that square's force, and the speed and blade from the message.
 
@@ -107,8 +110,8 @@ that value.
 
 ## Українська
 
-RizaCut вирізає малюнки з Inkscape на плотерах Silhouette Portrait 3 і Portrait 4
-(Portrait 3 перевірено, Portrait 4 ще ні).
+RizaCut вирізає малюнки з Inkscape на плотері Silhouette Portrait 3. Профіль
+для Portrait 4 є, але ще не перевірений на справжньому плотері.
 
 ### Встановлення
 
@@ -137,9 +140,10 @@ RizaCut вирізає малюнки з Inkscape на плотерах Silhouet
    Підтвердьте, щоб вирізати.
 6. Натисніть кнопку вивантаження на плотері, щоб вийняти килимок.
 
-**Ручне лезо:** після різання RizaCut підкаже, на яке число повернути лезо
-(наприклад «поверніть його на 5»). Повертайте коліщатко леза перед різанням.
-AutoBlade налаштовується автоматично.
+**Ручне лезо:** *перед* натисканням «Застосувати» поверніть коліщатко леза на
+число для цього матеріалу (див. таблицю матеріалів нижче, наприклад 5 для
+офісного паперу). Вікно попереднього перегляду теж показує це число
+(«поверніть його на 5»). AutoBlade налаштовується автоматично.
 
 ### Що і де вирізається
 
@@ -197,10 +201,12 @@ AutoBlade налаштовується автоматично.
 2. На вкладці **Плотер** виберіть **Тестове різання** і натисніть
    **Застосувати**. RizaCut виріже в ряд 5 маленьких квадратів, разом приблизно
    5 x 1 см. Середній квадрат (3) — з параметрами матеріалу. Квадрати 1 і 2
-   слабше, 4 і 5 сильніше (тиск -4, -2, +2, +4).
+   слабше, 4 і 5 сильніше (тиск -4, -2, +2, +4). Біля найменшого чи найбільшого
+   тиску ряд зсувається, і поточні параметри має інший квадрат: повідомлення
+   після тесту скаже, який.
 3. Відділіть квадрати. Найкращий — **найслабший**, що чисто прорізає матеріал
    і не залишає слідів на підкладці.
-4. Якщо це квадрат 3, параметри матеріалу правильні. Інакше на вкладці
+4. Якщо це квадрат з поточними параметрами, параметри матеріалу правильні. Інакше на вкладці
    **Додатково** позначте **Використовувати ці параметри замість налаштувань
    матеріалу** і введіть тиск цього квадрата, а також швидкість і лезо з
    повідомлення.
