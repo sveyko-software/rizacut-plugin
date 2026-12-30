@@ -31,7 +31,7 @@ jobs:
     needs: test
     runs-on: windows-latest
     permissions:
-      contents: write   # creates the draft release for a v* tag
+      contents: write   # test pre-releases, and the draft release for a v* tag
     steps:
       - uses: actions/checkout@v4
       - name: Version
@@ -153,6 +153,19 @@ jobs:
           path: |
             dist/*.exe
             dist/*.msi
+      - name: Publish a test pre-release (only builds started by hand)
+        if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A pre-release never becomes the "latest" download. The tag has no "v",
+          # so it is not taken for a real release.
+          $v = "${{ steps.ver.outputs.version }}"
+          $files = (Get-ChildItem dist -Include 'RizaCut-Setup-*.exe','RizaCut-Setup-*.msi' -Recurse).FullName
+          & gh release create "test-$v" @files docs/release/curio-test-de.md --prerelease `
+            --title "RizaCut $v (Curio test)" --notes-file docs/release/test-build-notes.md --target $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
       - name: Create a draft release for a v* tag
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
