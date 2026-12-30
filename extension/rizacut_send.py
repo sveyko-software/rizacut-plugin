@@ -56,6 +56,11 @@ def UNLOAD_HINT() -> str:
     return _("To take the mat out, press the unload button on the cutter.")
 
 
+def EXPERIMENTAL_NOTE() -> str:
+    return _("Experimental: RizaCut has not been verified on a %s yet. Try it with a pen first. "
+             "If the head hits something, switch the cutter off.")
+
+
 # Statuses, translated where they are shown.
 _STATUS_WORDS = (N_("ready"), N_("moving"), N_("unloaded"))
 
@@ -217,6 +222,7 @@ class SendToCutter(inkex.EffectExtension):
         pars.add_argument("--tolerance", type=float, default=0.05)
         pars.add_argument("--overcut", type=float, default=0.5)
         pars.add_argument("--cutter_action", default="info")
+        pars.add_argument("--curio_mat", default="8.5x6")
 
     def has_changed(self, ret):
         # We never edit the drawing. Reading transforms can re-format attributes,
@@ -234,10 +240,24 @@ class SendToCutter(inkex.EffectExtension):
             for dev in find_devices():
                 prof = profile_for_product_id(dev.product_id)
                 if prof:
-                    return prof
+                    return self.with_chosen_mat(prof)
         except Exception:
             pass
         return PORTRAIT_3
+
+    def with_chosen_mat(self, prof):
+        return prof.with_mat((self.options.curio_mat or "").strip('"'))
+
+    def open_cutter(self):
+        cutter = self.connect(notify=self.msg)
+        cutter.profile = self.with_chosen_mat(cutter.profile)
+        cutter.wait_for_mat = False
+        self.log_path = cutter.log_path
+        return cutter
+
+    def log_hint(self) -> str:
+        """Where the log of an experimental model is, or nothing."""
+        return "\n\n" + _("Log file for the developer: %s") % self.log_path if self.log_path else ""
 
     def page_size_mm(self):
         scale = uu_per_mm(self.svg)
@@ -270,6 +290,7 @@ class SendToCutter(inkex.EffectExtension):
 
     def effect(self):
         setup_language()
+        self.log_path = None
         tab = (self.options.tab or "cut").strip('"')
         try:
             if tab == "machine":
@@ -277,7 +298,7 @@ class SendToCutter(inkex.EffectExtension):
             else:
                 self.cut_drawing()
         except (CutterError, TransportError) as e:
-            raise inkex.AbortExtension(str(e))
+            raise inkex.AbortExtension(str(e) + self.log_hint())
 
     # -------------------------------------------------------------- cut
     def cut_drawing(self):
@@ -295,12 +316,14 @@ class SendToCutter(inkex.EffectExtension):
             raise inkex.AbortExtension(
                 _("Part of the drawing is above or left of the page corner (top-left of the mat). "
                   "Move it onto the page, or use the offsets.") + "\n" + summary)
-        settings = self.settings()
-        details = summary + "\n" + self._settings_text(settings)
+        prof = self.expected_profile()
+        settings = self.settings().clamped(prof)
+        details = summary + "\n" + self._settings_text(settings, prof)
+        if prof.experimental:
+            notes.append(EXPERIMENTAL_NOTE() % prof.name)
         check_only = self.options.preview
         if check_only or self.options.show_preview:
             if self.preview_available():
-                prof = self.expected_profile()
                 mat_w = prof.mat_size_in[0] * 25.4
                 mat_h = prof.mat_size_in[1] * 25.4
                 go = self.preview_window(
@@ -316,19 +339,21 @@ class SendToCutter(inkex.EffectExtension):
                 self.msg(_("Check only, nothing was sent.") + "\n" + details +
                          ("\n" + "\n".join(notes) if notes else ""))
                 return
-        with self.connect(notify=self.msg) as cutter:
-            cutter.wait_for_mat = False
+        with self.open_cutter() as cutter:
             cutter.cut(paths, settings)
         self.msg(_("Done.") + " " + summary + ("\n" + "\n".join(notes) if notes else "") +
-                 "\n" + UNLOAD_HINT())
+                 "\n" + UNLOAD_HINT() + self.log_hint())
 
-    def _settings_text(self, s: CutSettings) -> str:
+    def _settings_text(self, s: CutSettings, prof) -> str:
         name = _("custom") if self.options.custom else _(PRESETS[self.material()][0])
         text = _("Settings: %s (blade %s, force %d, speed %d, passes %d).") % (
             name, _("keep") if s.depth is None else s.depth, s.force, s.speed, s.passes)
         if s.depth is not None and not s.pen:
-            text += "\n" + _("Manual blade: turn it to %d before cutting. An AutoBlade is set "
-                              "automatically.") % s.depth
+            if prof.autoblade:
+                text += "\n" + _("Manual blade: turn it to %d before cutting. An AutoBlade is set "
+                                  "automatically.") % s.depth
+            else:
+                text += "\n" + _("Turn the blade to %d before cutting.") % s.depth
         return text
 
     # -------------------------------------------------------------- machine tab
@@ -338,8 +363,7 @@ class SendToCutter(inkex.EffectExtension):
             action = "test"
         if action not in ("info", "test"):
             action = "info"
-        with self.connect(notify=self.msg) as cutter:
-            cutter.wait_for_mat = False
+        with self.open_cutter() as cutter:
             if action == "info":
                 cutter.initialize()
                 fw = cutter.firmware()
@@ -348,13 +372,15 @@ class SendToCutter(inkex.EffectExtension):
                             cutter.profile.mat_size_in[0], cutter.profile.mat_size_in[1])
                          + "\n\nRizaCut %s, language: %s, Inkscape catalog: %s" % (
                              __version__, i18n.describe(),
-                             "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "rizacut" else "not found"))
+                             "found" if os.environ.get("INKEX_GETTEXT_DOMAIN") == "rizacut" else "not found")
+                         + ("\n\n" + EXPERIMENTAL_NOTE() % cutter.profile.name
+                            if cutter.profile.experimental else "") + self.log_hint())
             else:
                 self.test_cut(cutter)
 
     def test_cut(self, cutter):
         """5 squares in a row; the middle one uses the current settings."""
-        settings = self.settings()
+        settings = self.settings().clamped(cutter.profile)
         forces = calibration_forces(settings.force)
         cutter.cut_with_forces(calibration_squares(
             forces, x_mm=self.options.x_offset, y_mm=self.options.y_offset), settings)
@@ -365,7 +391,7 @@ class SendToCutter(inkex.EffectExtension):
                 line += "  " + _("(current settings)")
             lines.append(line)
         blade = _("keep") if settings.depth is None else settings.depth
-        self.msg(self._settings_text(settings) + "\n\n"
+        self.msg(self._settings_text(settings, cutter.profile) + "\n\n"
                  + _("Test cut done, from left to right:") + "\n" + "\n".join(lines)
                  + "\n" + _("All squares: speed %d, blade %s.") % (settings.speed, blade)
                  + "\n\n" + _("Peel the squares. The best is the weakest one that cuts cleanly "
@@ -374,7 +400,8 @@ class SendToCutter(inkex.EffectExtension):
                              "settings\" and enter its force, speed %d and blade %s.") % (settings.speed, blade)
                  + "\n" + _("If all are too weak or too strong, enter a higher or lower force there "
                              "and test again.")
-                 + "\n" + UNLOAD_HINT())
+                 + "\n" + UNLOAD_HINT() + self.log_hint())
+
 
 if __name__ == "__main__":
     SendToCutter().run()

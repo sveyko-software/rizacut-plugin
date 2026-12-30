@@ -26,8 +26,9 @@ def data(name):
     return os.path.join(HERE, "data", name)
 
 
-@unittest.skipIf(rizacut_send is None, "inkex not installed")
-class ExtensionTests(unittest.TestCase):
+class ExtensionBase(unittest.TestCase):
+    profile = PORTRAIT_3
+
     def setUp(self):
         self._lang = os.environ.get("LANGUAGE")
         os.environ["LANGUAGE"] = "en"
@@ -43,8 +44,8 @@ class ExtensionTests(unittest.TestCase):
     def run_ext(self, *args, svg="sample.svg", window=None):
         fake = FakeTransport()
         ext = rizacut_send.SendToCutter()
-        ext.connect = lambda notify: Cutter(fake, PORTRAIT_3, notify=notify, poll_interval_s=0)
-        ext.expected_profile = lambda: PORTRAIT_3
+        ext.connect = lambda notify: Cutter(fake, self.profile, notify=notify, poll_interval_s=0)
+        ext.expected_profile = lambda: ext.with_chosen_mat(self.profile)
         ext.preview_available = lambda: window is not None
         if window is not None:
             ext.preview_window = window
@@ -57,6 +58,9 @@ class ExtensionTests(unittest.TestCase):
                 pass
         return fake, err.getvalue(), out.getvalue()
 
+
+@unittest.skipIf(rizacut_send is None, "inkex not installed")
+class ExtensionTests(ExtensionBase):
     def test_collect_paths_in_mm(self):
         svg = inkex.load_svg(data("sample.svg")).getroot()
         paths, report = rizacut_send.collect_paths(svg, selection_only=False)

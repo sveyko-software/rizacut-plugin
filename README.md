@@ -25,7 +25,9 @@ administrator rights, and Silhouette Studio keeps working.
 - Inkscape 1.2 or newer, installed with its installer (the RizaCut installer
   installs nothing if it can't find Inkscape).
 - A Silhouette **Portrait 3** (tested). The Portrait 4 profile is included but
-  not yet tested on hardware.
+  not yet tested on hardware. The first **Curio** (not the Curio 2) is
+  experimental: left tool holder only, see the
+  [user guide](docs/user-guide.md#curio-experimental).
 - The cutter on the standard Windows driver "USB Printing Support", which
   Windows installs by itself. If another program swapped it with Zadig, see
   [troubleshooting](docs/troubleshooting.md).
@@ -107,7 +109,8 @@ RizaCut вирізає малюнки з Inkscape на плотерах Silhouet
 і Silhouette Studio працює далі.
 
 - Потрібні: Windows 10 або 11, Inkscape 1.2 або новіший, плотер **Portrait 3**
-  (перевірено; профіль Portrait 4 є, але ще не перевірений).
+  (перевірено; профіль Portrait 4 є, але ще не перевірений). Перший **Curio**
+  (не Curio 2) підтримується експериментально.
 - Встановлення: завантажте `RizaCut-Setup-<версія>.msi` (або `.exe`) зі сторінки
   [Releases](https://github.com/sveyko-software/rizacut-plugin/releases) і запустіть.
   Перезапустіть Inkscape і відкрийте **Додатки > RizaCut > Надіслати на плотер**.

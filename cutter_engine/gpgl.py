@@ -70,6 +70,8 @@ def setup_commands(profile: MachineProfile, settings: CutSettings,
     and 4 belong to it).
     """
     s = settings.clamped(profile)
+    if profile.classic_commands:
+        return _classic_setup_commands(profile, s, media_length_mm)
     cmds = [
         "TG" + profile.mat_code,                       # cutting mat
         "FN0", "TB50,0",                               # portrait orientation
@@ -95,6 +97,32 @@ def setup_commands(profile: MachineProfile, settings: CutSettings,
     return cmds
 
 
+def _classic_setup_commands(profile: MachineProfile, s: CutSettings,
+                            media_length_mm: float) -> List[str]:
+    """Setup for machines that take force, speed and offset without a tool number.
+
+    The order follows what inkscape-silhouette's Curio branch sends.
+    """
+    return [
+        "TG" + profile.mat_code,                       # cutting mat
+        "FN0", "TB50,0",                               # portrait orientation
+        "\\0,0",                                       # lower-left boundary
+        "Z%d,%d" % (su(media_length_mm), su(profile.width_mm)),  # upper-right
+        "FW300",                                       # media: custom
+        "J1",                                          # left tool holder
+        "!%d" % s.speed,
+        "FX%d" % s.force,
+        "FC%d" % (0 if s.pen else su(s.blade_offset_mm)),
+        "FY1",                                         # no track enhancing
+        "FN0", "TB50,0",
+        "\\0,0",                                       # boundary again, before drawing
+        "Z%d,%d" % (su(media_length_mm), su(profile.width_mm)),
+        "L0",                                          # solid line
+        "FE0,0",
+        "FF0,0,0",                                     # no corner sharpening
+    ]
+
+
 def path_commands(paths: Iterable[Path]) -> List[str]:
     """Move/draw commands for polylines given in mm. Repeated points are dropped."""
     cmds: List[str] = []
@@ -112,9 +140,9 @@ def path_commands(paths: Iterable[Path]) -> List[str]:
     return cmds
 
 
-def force_command(force: int) -> str:
+def force_command(force: int, classic: bool = False) -> str:
     """Change the tool force mid-job (as SangalaStudio does between passes)."""
-    return "FX%d,1" % max(1, min(33, int(force)))
+    return ("FX%d" if classic else "FX%d,1") % max(1, min(33, int(force)))
 
 
 def depth_commands(depth: int) -> List[str]:
@@ -122,7 +150,9 @@ def depth_commands(depth: int) -> List[str]:
     return ["FY1", "TF%d,1" % max(1, min(10, int(depth)))]
 
 
-def end_commands(return_to_start: bool, max_y_mm: float) -> List[str]:
+def end_commands(return_to_start: bool, max_y_mm: float, classic: bool = False) -> List[str]:
+    if classic:
+        return ["H"]                                   # back to the start
     if return_to_start:
         return ["L0", "\\0,0", "M0,0", "J0", "FN0", "TB50,0"]
     # Move clear of the cut. Do not send SO0: it re-homes the origin
