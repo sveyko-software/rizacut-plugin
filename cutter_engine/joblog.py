@@ -8,7 +8,7 @@ replies and the Windows version. It is written to the temp folder and sent nowhe
 from __future__ import annotations
 
 import os
-import platform
+import sys
 import tempfile
 import time
 from typing import Optional, Tuple
@@ -23,6 +23,13 @@ MAX_BYTES = 2_000_000        # a longer log is started again
 def _text(data: bytes) -> str:
     text = data.replace(gpgl.CMD_INIT, b"<INIT>").replace(gpgl.CMD_STATUS, b"<STATUS>")
     return text.replace(gpgl.ETX, b" | ").decode("ascii", "backslashreplace").strip()
+
+
+def _system() -> str:
+    """The Windows version. Not platform.platform(), which may start another program."""
+    if sys.platform == "win32":
+        return "Windows %d.%d.%d" % sys.getwindowsversion()[:3]
+    return sys.platform
 
 
 class LoggingTransport(Transport):
@@ -74,19 +81,20 @@ class LoggingTransport(Transport):
             self._file.close()
         except OSError:
             pass
-        self._inner.close()
+        finally:
+            self._inner.close()
 
 
 def start(transport: Transport, model: str,
           folder: Optional[str] = None) -> Tuple[Transport, Optional[str]]:
     """Wrap ``transport`` with a log. Returns it unchanged, and None, if no file can be written."""
     from . import __version__
-    path = os.path.join(folder or tempfile.gettempdir(), LOG_NAME)
     try:
+        path = os.path.join(folder or tempfile.gettempdir(), LOG_NAME)
         fresh = not os.path.exists(path) or os.path.getsize(path) > MAX_BYTES
         f = open(path, "w" if fresh else "a", encoding="utf-8")
         f.write("\n=== RizaCut %s, %s, %s, %s\n" % (
-            __version__, model, platform.platform(), time.strftime("%Y-%m-%d %H:%M:%S")))
+            __version__, model, _system(), time.strftime("%Y-%m-%d %H:%M:%S")))
     except OSError:
         return transport, None
     return LoggingTransport(transport, f), path

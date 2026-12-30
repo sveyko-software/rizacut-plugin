@@ -7,7 +7,9 @@
   Not verified on a real machine yet.
 - Jobs on experimental models are logged to `rizacut-log.txt` in the Windows temp
   folder, so testers can send us the file. RizaCut itself sends it nowhere.
-- Nothing changes for the Portrait 3 and 4.
+- A drawing exactly as large as the mat is no longer refused because of rounding
+  (all models).
+- The commands sent to the Portrait 3 and 4 are unchanged.
 
 ## 1.0.0 (December 2026)
 

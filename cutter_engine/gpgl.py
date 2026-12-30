@@ -115,7 +115,11 @@ def _classic_setup_commands(profile: MachineProfile, s: CutSettings,
         "FC%d" % (0 if s.pen else su(s.blade_offset_mm)),
         "FY1",                                         # no track enhancing
         "FN0", "TB50,0",
+        "\\0,0",                                       # boundary again, before drawing
+        "Z%d,%d" % (su(media_length_mm), su(profile.width_mm)),
+        "L0",                                          # solid line
         "FE0,0",
+        "FF0,0,0",                                     # no corner sharpening
     ]
 
 

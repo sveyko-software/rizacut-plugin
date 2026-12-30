@@ -206,7 +206,7 @@ msgstr ""
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr ""
 
-#: cutter_engine/cutter.py:179 cutter_engine/cutter.py:204 extension/rizacut_send.py:308
+#: cutter_engine/cutter.py:181 cutter_engine/cutter.py:206 extension/rizacut_send.py:308
 msgid "Nothing to cut."
 msgstr ""
 
@@ -242,7 +242,7 @@ msgstr ""
 msgid "The cutter did not become ready (last status: %s)."
 msgstr ""
 
-#: cutter_engine/cutter.py:168
+#: cutter_engine/cutter.py:170
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr ""
 

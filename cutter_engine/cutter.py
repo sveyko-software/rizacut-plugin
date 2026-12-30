@@ -161,9 +161,11 @@ class Cutter:
         self.wait_ready()
 
     def check_bounds(self, paths: Sequence[Path], media_length_mm: float) -> None:
+        eps = 0.01    # mm; a point exactly on the mat's edge may be off by a rounding error
         for path in paths:
             for x, y in path:
-                if x < 0 or y < 0 or x > self.profile.width_mm or y > media_length_mm:
+                if (x < -eps or y < -eps or x > self.profile.width_mm + eps
+                        or y > media_length_mm + eps):
                     raise CutterError(
                         _("Point (%.1f mm, %.1f mm) is outside the cutting area "
                           "(%.0f x %.0f mm).") % (x, y, self.profile.width_mm, media_length_mm))

@@ -208,7 +208,7 @@ msgstr "Помилка обміну через USB (помилка Windows %d)."
 msgid "Short write to the cutter (%d of %d bytes)."
 msgstr "На плотер записано не все (%d з %d байтів)."
 
-#: cutter_engine/cutter.py:179 cutter_engine/cutter.py:204 extension/rizacut_send.py:308
+#: cutter_engine/cutter.py:181 cutter_engine/cutter.py:206 extension/rizacut_send.py:308
 msgid "Nothing to cut."
 msgstr "Нема чого різати."
 
@@ -244,7 +244,7 @@ msgstr "Довідка: %s"
 msgid "The cutter did not become ready (last status: %s)."
 msgstr "Плотер не перейшов у стан готовності (останній стан: %s)."
 
-#: cutter_engine/cutter.py:168
+#: cutter_engine/cutter.py:170
 msgid "Point (%.1f mm, %.1f mm) is outside the cutting area (%.0f x %.0f mm)."
 msgstr "Точка (%.1f мм, %.1f мм) поза зоною різання (%.0f x %.0f мм)."
 

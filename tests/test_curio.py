@@ -3,6 +3,7 @@
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from cutter_engine import gpgl, joblog
 from cutter_engine.cutter import Cutter, CutterError
@@ -23,7 +24,8 @@ class CurioCommands(unittest.TestCase):
     def test_setup_sequence(self):
         self.assertEqual(gpgl.setup_commands(CURIO, BLADE, CURIO.mat_length_mm), [
             "TG1", "FN0", "TB50,0", "\\0,0", "Z3048,4318", "FW300", "J1", "!8", "FX6", "FC18",
-            "FY1", "FN0", "TB50,0", "FE0,0"])
+            "FY1", "FN0", "TB50,0",
+            "\\0,0", "Z3048,4318", "L0", "FE0,0", "FF0,0,0"])
 
     def test_pen_has_no_blade_offset(self):
         cmds = gpgl.setup_commands(CURIO, CutSettings(force=12, speed=8, depth=None, pen=True), 152.4)
@@ -41,7 +43,7 @@ class CurioCommands(unittest.TestCase):
         self.assertIn(b"FX4", cmds)
         self.assertEqual(cmds[-2], b"H")
         for c in cmds:
-            self.assertFalse(c.startswith((b"TF", b"TJ", b"FF")), c)
+            self.assertFalse(c.startswith((b"TF", b"TJ")), c)
             self.assertFalse(c.startswith((b"FX", b"!", b"FC")) and b"," in c, c)
 
     def test_drawing_beyond_the_small_mat_is_refused(self):
@@ -53,6 +55,20 @@ class CurioCommands(unittest.TestCase):
         Cutter(fake, CURIO.with_mat("8.5x12"), poll_interval_s=0).cut(path, BLADE)
         self.assertIn(b"TG2\x03", fake.all_bytes)
         self.assertIn(b"Z6096,4318\x03", fake.all_bytes)
+
+
+class MatEdge(unittest.TestCase):
+    def test_drawing_as_large_as_the_mat_is_accepted(self):
+        # Inches converted to mm are not exact: 6 in is 152.39999999999998 mm.
+        frame = [[(0, 0), (215.9, 0), (215.9, 152.4), (0, 152.4), (0, 0)]]
+        fake = FakeTransport(curio_reply)
+        Cutter(fake, CURIO, poll_interval_s=0).cut(frame, CutSettings(force=5, speed=5, depth=None, pen=True))
+        self.assertIn(b"D3048,4318\x03", fake.all_bytes)
+
+    def test_beyond_the_edge_is_still_refused(self):
+        with self.assertRaises(CutterError):
+            Cutter(FakeTransport(curio_reply), CURIO, poll_interval_s=0).cut(
+                [[(10, 10), (10, 152.5)]], BLADE)
 
 
 class CurioProfile(unittest.TestCase):
@@ -123,6 +139,11 @@ class JobLog(unittest.TestCase):
             transport.write(b"FG\x03")
         transport.close()
         self.assertIn("write failed: unplugged", self.read(path))
+
+    def test_missing_temp_folder_means_no_log(self):
+        fake = FakeTransport()
+        with mock.patch("tempfile.gettempdir", side_effect=FileNotFoundError):
+            self.assertEqual(joblog.start(fake, "x"), (fake, None))
 
     def test_no_writable_folder_means_no_log(self):
         fake = FakeTransport()
