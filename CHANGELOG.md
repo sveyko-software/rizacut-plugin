@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (in development)
+
+- Experimental support for the first Silhouette **Curio** (not the Curio 2): pen
+  and plain cutting with the left tool holder, on the 8.5 x 6 or 8.5 x 12 inch mat.
+  Not verified on a real machine yet.
+- Jobs on experimental models are logged to `rizacut-log.txt` in the Windows temp
+  folder, so testers can send us the file. RizaCut itself sends it nowhere.
+- Nothing changes for the Portrait 3 and 4.
+
 ## 1.0.0 (December 2026)
 
 First release. (Development builds were called "Kroy"; installing RizaCut replaces them.)

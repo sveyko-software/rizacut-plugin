@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
-from . import gpgl
+from . import gpgl, joblog
 from .i18n import _
 from .geometry import add_overcut
 from .gpgl import CutSettings, Path
@@ -51,6 +51,7 @@ class Cutter:
         # does. False: stop at once with a clear message. Inkscape shows messages
         # only after the extension ends, so waiting there looks like a hang.
         self.wait_for_mat = True
+        self.log_path: Optional[str] = None   # set when the job is logged (experimental models)
 
     # ------------------------------------------------------------ connect
     @classmethod
@@ -71,9 +72,15 @@ class Cutter:
         if profile is None:
             raise UnsupportedMachineError(
                 _("Found a Silhouette device with product id %s, which this version "
-                  "does not support yet (supported: Portrait 3, Portrait 4).")
+                  "does not support yet (supported: Portrait 3, Portrait 4; experimental: Curio).")
                 % ("%04X" % dev.product_id if dev.product_id is not None else "unknown"))
-        return cls(open_device(dev.path), profile, notify)
+        transport = open_device(dev.path)
+        if not profile.experimental:
+            return cls(transport, profile, notify)
+        transport, log_path = joblog.start(transport, profile.name)
+        cutter = cls(transport, profile, notify)
+        cutter.log_path = log_path
+        return cutter
 
     def close(self) -> None:
         self.transport.close()
@@ -139,7 +146,7 @@ class Cutter:
         if not self.firmware_version:
             return
         fw_profile = profile_from_firmware(self.firmware_version)
-        if fw_profile is not None and fw_profile != self.profile:
+        if fw_profile is not None and fw_profile.product_id != self.profile.product_id:
             self.notify(_("Note: USB id says %s but firmware says %r.")
                         % (self.profile.name, self.firmware_version))
 
@@ -204,7 +211,7 @@ class Cutter:
                     and self.profile.autoblade):
                 commands += gpgl.depth_commands(depth)
                 current_depth = depth
-            commands.append(gpgl.force_command(force))
+            commands.append(gpgl.force_command(force, self.profile.classic_commands))
             commands += gpgl.path_commands(paths) * max(1, settings.passes)
         self._send_job(commands, all_paths, False, progress)
 
@@ -220,5 +227,5 @@ class Cutter:
                 progress(int(100 * sent / len(data)))
 
         max_y = max(y for p in paths for _, y in p)
-        self._send(gpgl.end_commands(return_to_start, max_y))
+        self._send(gpgl.end_commands(return_to_start, max_y, self.profile.classic_commands))
         self.wait_ready()

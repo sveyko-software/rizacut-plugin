@@ -39,6 +39,10 @@
         <option value="info">Show cutter info</option>
         <option value="test">Test cut</option>
       </param>
+      <param name="curio_mat" type="optiongroup" appearance="combo" gui-text="Mat (Curio only):">
+        <option value="8.5x6">8.5 x 6 in</option>
+        <option value="8.5x12">8.5 x 12 in</option>
+      </param>
       <separator/>
       <label appearance="header">Test cut: check or tune a material</label>
       <label>1. Choose the material on the Cut tab.</label>
@@ -49,9 +53,9 @@
       <label>Load and unload the mat with the buttons on the cutter. Close Silhouette Studio first.</label>
     </page>
     <page name="about" gui-text="About">
-      <label appearance="header">RizaCut 1.0</label>
+      <label appearance="header">RizaCut 1.1</label>
       <label>Author: Valeriy Sveyko</label>
-      <label>Cuts Inkscape drawings on Silhouette Portrait 3 cutters (Portrait 4: not yet tested). Free software, GPL-2.0-or-later.</label>
+      <label>Cuts Inkscape drawings on Silhouette Portrait 3 cutters (Portrait 4: not yet tested; Curio: experimental). Free software, GPL-2.0-or-later.</label>
       <label>"Silhouette" and "Portrait" are trademarks of Silhouette America, Inc. Not affiliated with them.</label>
     </page>
   </param>

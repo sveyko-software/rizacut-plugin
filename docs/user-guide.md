@@ -106,6 +106,24 @@ only once. If all squares are too weak (or all cut the backing), enter a higher
 (or lower) force on the Advanced tab and run the test again: it is centred on
 that value.
 
+### Curio (experimental)
+
+RizaCut can draw and cut on the first Silhouette Curio (not the Curio 2), but we
+have not been able to verify it on a real machine yet. It uses the **left** tool
+holder only. Embossing and the right holder are not supported.
+
+- On the **Cutter** tab, choose your mat under **Mat (Curio only)**: 8.5 x 6 inches
+  (the default) or 8.5 x 12 inches.
+- Start with a pen and the **Pen (draw)** material. If the head hits something,
+  switch the cutter off.
+- The materials' settings were made for the Portrait. Do a test cut first. The
+  speed is limited to 10, and you set the blade by hand.
+- Every job is written to a log file; the message at the end shows where it is.
+  It holds the commands sent (including the drawing's coordinates), the cutter's
+  replies and your Windows version. RizaCut does not send it anywhere. If
+  something goes wrong, please attach it to a
+  [GitHub issue](https://github.com/sveyko-software/rizacut-plugin/issues).
+
 ---
 
 ## Українська
@@ -215,3 +233,20 @@ Inkscape запам'ятовує всі змінені в діалозі пар�
 лише раз. Якщо всі квадрати заслабкі (або всі прорізають підкладку), введіть
 більший (або менший) тиск на вкладці «Додатково» і повторіть тест: він
 будується навколо цього значення.
+
+### Curio (експериментально)
+
+RizaCut може малювати й різати на першому Silhouette Curio (не Curio 2), але ми
+ще не змогли перевірити це на справжньому плотері. Використовується лише **лівий**
+тримач. Тиснення і правий тримач не підтримуються.
+
+- На вкладці **Плотер** виберіть свій килимок у полі **Килимок (лише для Curio)**:
+  8,5 x 6 дюймів (типово) або 8,5 x 12 дюймів.
+- Почніть з ручки й матеріалу для малювання. Якщо головка у щось впирається,
+  вимкніть плотер.
+- Параметри матеріалів підібрано для Portrait. Спершу зробіть тестове різання.
+  Швидкість обмежено до 10, а лезо ви налаштовуєте вручну.
+- Кожне завдання записується у файл журналу; повідомлення наприкінці показує, де
+  він. У ньому надіслані команди (зокрема координати малюнка), відповіді плотера
+  та версія Windows. RizaCut нікуди його не надсилає. Якщо щось пішло не так,
+  додайте його до [GitHub issue](https://github.com/sveyko-software/rizacut-plugin/issues).
